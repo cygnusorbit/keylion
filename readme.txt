@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.04
+Stable tag: 0.1.05
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ In your database, encrypted. Add a `KEYLION_SECRET` constant to wp-config.php to
 Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is plain, readable code.
 
 == Changelog ==
+
+= 0.1.05 =
+* Fixed Plugin Release
 
 = 0.1.04 =
 * Fixed Plugin Release
