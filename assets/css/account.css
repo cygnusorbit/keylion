@@ -1,0 +1,10 @@
+/* My Account license keys. Loads after keylion-theme.css and inherits its tokens. */
+.kl-account .kl-card { margin-bottom: 16px; }
+.kl-account__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.kl-account__name { margin: 0; font-size: 15px; font-weight: 600; }
+.kl-account__meta { display: flex; flex-wrap: wrap; gap: 20px; margin: 0 0 12px; font-size: 13px; color: var(--kl-muted); }
+.kl-account__meta strong { color: var(--kl-ink); font-weight: 500; }
+.kl-account .kl-key { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kl-account__sites { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--kl-border); }
+.kl-account__sites li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--kl-border); font-size: 13px; }
+.kl-account__sites li:last-child { border-bottom: 0; }

@@ -1,0 +1,11 @@
+# Files that must not ship in the WordPress.org zip
+.patch-backups
+.git
+.gitignore
+.DS_Store
+metronic-tailwind-html-starter-kit
+tests
+bin
+.distignore
+scripts
+.wp-env.json

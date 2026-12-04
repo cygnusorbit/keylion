@@ -1,0 +1,4 @@
+.DS_Store
+.patch-backups/
+node_modules/
+*.zip
