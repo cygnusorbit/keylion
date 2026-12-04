@@ -234,14 +234,14 @@ class KeyLion_Theme {
 			$vars['--kl-font'] = $fonts[ $v['font'] ][1];
 		}
 
-		$selector = '.kl-wrap, .kl-account, .kl-modal';
+		$selector = '.kl-wrap, .kl-account, .kl-account-licenses, .kl-modal';
 		$css      = '';
 		if ( $vars ) {
 			$decl = '';
 			foreach ( $vars as $name => $value ) {
 				$decl .= $name . ': ' . $value . '; ';
 			}
-			$css .= '.kl-wrap, .kl-account, .kl-modal, body.kl-app { ' . $decl . '}';
+			$css .= '.kl-wrap, .kl-account, .kl-account-licenses, .kl-modal, body.kl-app { ' . $decl . '}';
 		}
 		if ( (int) $v['font_size'] !== (int) $d['font_size'] ) {
 			$css .= $selector . ' { font-size: ' . (int) $v['font_size'] . 'px; }';

@@ -108,6 +108,15 @@
 		var copy = target.closest('[data-kl-copy]');
 		if (copy) {
 			event.preventDefault();
+			if (copy.hasAttribute('data-kl-icon')) {
+				var tip = copy.getAttribute('title');
+				copyText(copy.getAttribute('data-kl-copy'), function () {
+					copy.classList.add('is-done');
+					copy.setAttribute('title', copy.getAttribute('data-kl-copied') || 'Copied');
+					setTimeout(function () { copy.classList.remove('is-done'); copy.setAttribute('title', tip); }, 1500);
+				});
+				return;
+			}
 			var label = copy.textContent;
 			copyText(copy.getAttribute('data-kl-copy'), function () {
 				copy.textContent = copy.getAttribute('data-kl-copied') || 'Copied';
@@ -125,6 +134,12 @@
 				var shown = code.getAttribute('data-shown') === '1';
 				code.textContent = shown ? code.getAttribute('data-mask') : code.getAttribute('data-key');
 				code.setAttribute('data-shown', shown ? '0' : '1');
+				if (reveal.hasAttribute('data-kl-icon')) {
+					reveal.classList.toggle('is-on', !shown);
+					reveal.setAttribute('aria-pressed', shown ? 'false' : 'true');
+					var name = reveal.getAttribute(shown ? 'data-kl-label-off' : 'data-kl-label-on');
+					if (name) { reveal.setAttribute('title', name); reveal.setAttribute('aria-label', name); }
+				}
 			}
 			return;
 		}
@@ -171,19 +186,31 @@
 	});
 
 	doc.addEventListener('change', refreshDepends);
+	/* Account: show or hide a changelog row */
+	doc.addEventListener('click', function (e) {
+		var b = e.target.closest ? e.target.closest('[data-kl-notes]') : null;
+		if (!b) { return; }
+		var row = doc.getElementById(b.getAttribute('data-kl-notes'));
+		if (!row) { return; }
+		var opening = row.hasAttribute('hidden');
+		if (opening) { row.removeAttribute('hidden'); } else { row.setAttribute('hidden', ''); }
+		b.setAttribute('aria-expanded', opening ? 'true' : 'false');
+	});
+
 	/* Collapsible cards (All Access passes) */
 	function initCollapsibles() {
 		qsa('.kl-card[data-kl-ms-target]').forEach(function (card) {
 			var title = card.querySelector('.kl-card__title');
-			var body = title ? title.nextElementSibling : null;
+			var head = card.querySelector('.kl-card__head') || title;
+			var body = head ? head.nextElementSibling : null;
 			if (!title || !body) { return; }
 			var sum = doc.createElement('span');
 			sum.className = 'kl-card__sum';
 			title.appendChild(sum);
 			card.classList.add('is-collapsible', 'is-collapsed');
-			title.setAttribute('role', 'button');
-			title.setAttribute('tabindex', '0');
-			title.setAttribute('aria-expanded', 'false');
+			head.setAttribute('role', 'button');
+			head.setAttribute('tabindex', '0');
+			head.setAttribute('aria-expanded', 'false');
 			function field(suffix) { return card.querySelector('[name$="' + suffix + '"]'); }
 			function opt(sel) { return sel && sel.options && sel.selectedIndex > -1 ? sel.options[sel.selectedIndex].text : ''; }
 			function summary() {
@@ -193,10 +220,10 @@
 			}
 			function set(open) {
 				card.classList.toggle('is-collapsed', !open);
-				title.setAttribute('aria-expanded', open ? 'true' : 'false');
+				head.setAttribute('aria-expanded', open ? 'true' : 'false');
 			}
-			title.addEventListener('click', function () { set(card.classList.contains('is-collapsed')); });
-			title.addEventListener('keydown', function (e) {
+			head.addEventListener('click', function () { set(card.classList.contains('is-collapsed')); });
+			head.addEventListener('keydown', function (e) {
 				var k = e.key || e.keyCode;
 				if (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 13 || k === 32) { e.preventDefault(); set(card.classList.contains('is-collapsed')); }
 			});

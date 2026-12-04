@@ -4,6 +4,7 @@
 
 .kl-wrap,
 .kl-account,
+.kl-account-licenses,
 .kl-modal {
 	/* Metronic tokens (config.ktui.css) */
 	--kl-background: #ffffff;
@@ -494,3 +495,86 @@ a.kl-pager__btn:focus { outline: 0; box-shadow: 0 0 0 3px var(--kl-ring); }
 .kl-row { gap: 12px; }
 .kl-row > .kl-field { flex: 1 1 120px; max-width: 170px; }
 .kl-card p.kl-muted { margin: 0 0 10px; }
+
+/* License detail (demo10) */
+.kl-backlink { margin: 0 0 12px; }
+.kl-card--table .kl-table.kl-dl th, .kl-card--table .kl-table.kl-dl td { height: auto; padding: 14px 20px; border-right: 0; border-bottom: 1px solid var(--kl-border); background: transparent; vertical-align: middle; }
+.kl-card--table .kl-table.kl-dl tr:last-child th, .kl-card--table .kl-table.kl-dl tr:last-child td { border-bottom: 0; }
+.kl-card--table .kl-table.kl-dl th { width: 224px; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; text-align: left; color: var(--kl-muted); white-space: nowrap; }
+.rtl .kl-card--table .kl-table.kl-dl th { text-align: right; }
+.kl-card--table .kl-table.kl-dl td { font-size: 14px; }
+.kl-card--detail .kl-card__tools .kl-btn { margin: 0; }
+.kl-card__body { padding: 8px 20px; }
+.kl-form-rows .kl-field { display: grid; grid-template-columns: 224px minmax(0, 1fr); column-gap: 24px; row-gap: 4px; align-items: center; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--kl-border); }
+.kl-form-rows .kl-field:last-child { border-bottom: 0; }
+.kl-form-rows .kl-field > .kl-label { grid-column: 1; margin: 0; font-size: 14px; font-weight: 500; color: var(--kl-muted); }
+.kl-form-rows .kl-field > :not(.kl-label) { grid-column: 2; min-width: 0; }
+.kl-form-rows .kl-field > .kl-desc { margin: 0; }
+.kl-form-rows .kl-field--toggle { display: block; padding-left: 248px; }
+.rtl .kl-form-rows .kl-field--toggle { padding-left: 0; padding-right: 248px; }
+.kl-form-rows .kl-input.kl-input, .kl-form-rows .kl-select.kl-select { max-width: 420px; }
+.kl-form-rows .kl-input--small.kl-input, .kl-form-rows .kl-input.kl-input[type="number"] { max-width: 140px; }
+.kl-card__footer--end { justify-content: flex-end; border-top: 1px solid var(--kl-border); background: var(--kl-bg); }
+@media (max-width: 782px) {
+	.kl-form-rows .kl-field { display: block; }
+	.kl-form-rows .kl-field > .kl-label { display: block; margin-bottom: 6px; }
+	.kl-form-rows .kl-field--toggle, .rtl .kl-form-rows .kl-field--toggle { padding-left: 0; padding-right: 0; }
+	.kl-card--table .kl-table.kl-dl th { width: auto; }
+}
+
+/* Card head divider */
+.kl-card--table > .kl-card__head { border-bottom: 1px solid var(--kl-input); }
+.kl-card--table .kl-table thead th { border-top: 0; }
+
+/* Terms card matches License */
+.kl-card--form .kl-card__body { padding: 0; }
+.kl-form-rows .kl-field { padding: 10px 20px; border-bottom: 1px solid var(--kl-border); }
+.kl-form-rows .kl-field:last-child { border-bottom: 0; }
+.kl-form-rows .kl-field > .kl-label, .kl-form-rows .kl-toggle__label { font-size: 14px; font-weight: 500; color: var(--kl-muted); }
+.kl-form-rows .kl-field--toggle { display: block; padding: 10px 20px; }
+.rtl .kl-form-rows .kl-field--toggle { padding: 10px 20px; }
+.kl-form-rows .kl-field--toggle > .kl-toggle { display: grid; grid-template-columns: 224px auto; column-gap: 24px; align-items: center; justify-content: start; width: 100%; }
+.kl-form-rows .kl-toggle__text { grid-column: 1; grid-row: 1; }
+.kl-form-rows .kl-toggle__track { grid-column: 2; grid-row: 1; }
+.kl-card__footer--end { background: transparent; border-top: 1px solid var(--kl-border); }
+@media (max-width: 782px) {
+	.kl-form-rows .kl-field--toggle > .kl-toggle { grid-template-columns: auto 1fr; column-gap: 12px; }
+	.kl-form-rows .kl-toggle__text { grid-column: 2; }
+	.kl-form-rows .kl-toggle__track { grid-column: 1; }
+}
+.kl-form-rows .kl-field { min-height: 54px; box-sizing: border-box; align-content: center; }
+.kl-form-rows .kl-field--toggle { display: flex; align-items: center; }
+
+/* License values align with Terms */
+.kl-card--table .kl-table.kl-dl th { width: 249px; }
+@media (max-width: 782px) { .kl-card--table .kl-table.kl-dl th { width: auto; } }
+.kl-form-rows .kl-toggle__track { margin-left: 1px; }
+
+/* Product edit (demo10 form rows) */
+.kl-card__body--pad { padding: 16px 20px; }
+.kl-form-rows .kl-row { display: contents; }
+.kl-form-rows > .kl-muted, .kl-form-rows > p { margin: 0; padding: 12px 20px; font-size: 14px; color: var(--kl-muted); border-bottom: 1px solid var(--kl-border); }
+.kl-form-rows .kl-field:has(textarea) { align-items: start; }
+.kl-form-rows .kl-field:has(textarea) > .kl-label { padding-top: 8px; }
+.kl-form-rows textarea.kl-textarea.kl-textarea { width: 100%; max-width: 560px; }
+.kl-actions-end { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 16px; }
+.kl-form-rows .kl-row > .kl-field { max-width: none; flex: none; }
+.kl-form-rows .kl-input.kl-input.kl-input--sm { max-width: 200px; }
+
+/* Modals (demo10) */
+.kl-modal__box { padding: 0; max-width: 520px; overflow: hidden; display: flex; flex-direction: column; }
+.kl-modal__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--kl-border); }
+.kl-modal__title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.4px; color: var(--kl-ink); }
+.kl-modal__close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; color: var(--kl-muted); background: transparent; border: 0; border-radius: var(--kl-radius-sm); cursor: pointer; }
+.kl-modal__close:hover { color: var(--kl-ink); background: var(--kl-secondary); }
+.kl-modal__close:focus-visible { outline: 2px solid var(--kl-primary); outline-offset: 1px; box-shadow: none; }
+.kl-modal__body { padding: 16px 20px 0; overflow-y: auto; min-height: 0; }
+.kl-modal__body > form { margin: 0; }
+.kl-modal .kl-field { margin: 0 0 14px; }
+.kl-modal .kl-label { margin: 0 0 6px; font-size: 13px; font-weight: 500; color: var(--kl-ink); }
+.kl-modal .kl-input.kl-input, .kl-modal .kl-select.kl-select, .kl-modal .kl-textarea.kl-textarea { display: block; width: 100%; max-width: none; box-sizing: border-box; }
+.kl-modal .kl-input.kl-input, .kl-modal .kl-select.kl-select { height: 34px; }
+.kl-modal .kl-field--toggle { margin-bottom: 14px; }
+.kl-modal .kl-desc { display: block; margin-top: 4px; font-size: 12px; }
+.kl-modal__actions { margin: 6px -20px 0; padding: 12px 20px; border-top: 1px solid var(--kl-border); background: transparent; }
+.kl-card--form .kl-card__body.kl-card__body--pad { padding: 16px 20px; }

@@ -8,3 +8,92 @@
 .kl-account__sites { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--kl-border); }
 .kl-account__sites li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--kl-border); font-size: 13px; }
 .kl-account__sites li:last-child { border-bottom: 0; }
+
+/* Software downloads */
+.kl-dlcard__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 4px; }
+.kl-dlcard__more { margin-top: 12px; border-top: 1px solid var(--kl-border); padding-top: 12px; font-size: 13px; }
+.kl-dlcard__more > summary { cursor: pointer; font-weight: 500; color: var(--kl-ink); }
+.kl-dlcard__log { margin-top: 8px; color: var(--kl-muted); }
+.kl-dlcard__log p { margin: 0 0 8px; }
+.kl-dlcard .kl-btn--disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+/* Downloads: disabled button */
+.kl-account .kl-btn.kl-btn--disabled { opacity: .45; background: var(--kl-bg); color: var(--kl-muted); cursor: not-allowed; pointer-events: none; }
+
+/* License keys (WooCommerce table) */
+.kl-account .license-sites-row td { padding-top: 0; }
+.kl-account .license-sites-row .kl-account__sites { margin: 0; border-top: 0; }
+.kl-account .license-sites-row .kl-account__sites li { border-bottom: 0; padding: 4px 0; }
+.kl-account .license-key .kl-key { flex-wrap: nowrap; }
+/* License keys: theme font */
+.kl-account-licenses .kl-key { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.kl-account-licenses .kl-key code { white-space: nowrap; }
+.kl-account-licenses .license-sites-row .kl-account__sites { margin: 0; padding: 0; list-style: none; border-top: 0; }
+.kl-account-licenses .license-sites-row .kl-account__sites li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; }
+.kl-account-licenses .license-sites-row td { padding-top: 0; }
+/* License keys: inherit font */
+.kl-account-licenses { font-size: inherit; font-family: inherit; line-height: inherit; color: inherit; }
+.kl-account-licenses .kl-key code { font-size: .85em; }
+.kl-account-licenses .license-sites-row td::before { display: none; }
+.kl-account-licenses .license-sites-row td { text-align: left; }
+@media (max-width: 768px) {
+	.kl-account-licenses .license-sites-row .kl-account__sites li { flex-direction: column; align-items: flex-start; }
+}
+/* License keys: fit */
+@media (min-width: 769px) {
+	.kl-account-licenses table { table-layout: auto; width: 100%; }
+	.kl-account-licenses .license-key .kl-key { flex-wrap: wrap; row-gap: 6px; }
+	.kl-account-licenses th, .kl-account-licenses td { padding-left: 10px; padding-right: 10px; }
+}
+/* Downloads: notes row */
+.woocommerce-table--software-downloads tr[hidden] { display: none; }
+.kl-linkbtn { background: none; border: 0; padding: 0; margin: 4px 0 0; font: inherit; font-size: .85em; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; box-shadow: none; }
+.kl-linkbtn::after { content: ""; display: inline-block; width: .45em; height: .45em; margin-left: .45em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s ease; }
+.kl-linkbtn[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-1px); }
+.woocommerce-table--software-downloads .license-notes-row td { font-size: .9em; padding-top: 12px; padding-bottom: 12px; text-align: left; }
+.woocommerce-table--software-downloads .license-notes-row td::before { display: none; }
+.woocommerce-table--software-downloads .license-notes-row ul { margin: 6px 0 0; padding-left: 1.2em; }
+.woocommerce-table--software-downloads .license-notes-row p { margin: 6px 0 0; }
+/* Downloads: notes polish */
+.kl-linkbtn { white-space: nowrap; display: inline-flex; align-items: center; }
+.kl-linkbtn::after { flex: none; margin-top: -2px; }
+.woocommerce-table--software-downloads .license-notes-row td { display: block; text-align: left !important; }
+.woocommerce-table--software-downloads .license-notes-row ul { text-align: left; }
+.woocommerce-table--software-downloads .license-notes-row li { text-align: left; }
+/* Downloads: notes layout */
+.woocommerce-table--software-downloads .license-notes-row td { display: table-cell; text-align: left !important; }
+.woocommerce-table--software-downloads .kl-notes { text-align: left; }
+.woocommerce-table--software-downloads .kl-notes strong { display: block; }
+@media (max-width: 768px) {
+	.woocommerce-table--software-downloads .license-notes-row td { display: block; }
+}
+/* Key icon buttons */
+.kl-account-licenses .kl-key { --kl-key-h: 36px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.kl-account-licenses .kl-key .kl-code { display: inline-flex; align-items: center; height: var(--kl-key-h); box-sizing: border-box; padding: 0 12px; margin: 0; }
+.kl-account-licenses .kl-btn--icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--kl-key-h); height: var(--kl-key-h); padding: 0; margin: 0; box-sizing: border-box; line-height: 1; cursor: pointer; }
+.kl-btn--icon .kl-i { display: block; width: 16px; height: 16px; }
+.kl-btn--icon .kl-i--eye-off, .kl-btn--icon .kl-i--check { display: none; }
+.kl-btn--icon.is-on .kl-i--eye { display: none; }
+.kl-btn--icon.is-on .kl-i--eye-off { display: block; }
+.kl-btn--icon.is-done .kl-i--copy { display: none; }
+.kl-btn--icon.is-done .kl-i--check { display: block; }
+@media (min-width: 769px) {
+	.kl-account-licenses .license-key .kl-key { flex-wrap: nowrap; }
+}
+/* Key icons: fit */
+.kl-account-licenses .kl-key { --kl-key-h: 34px; gap: 4px; }
+.kl-account-licenses .kl-key .kl-code { padding: 0 8px; font-size: .8em; }
+@media (min-width: 769px) {
+	.kl-account-licenses th, .kl-account-licenses td { padding-left: 8px; padding-right: 8px; }
+}
+/* Key icons: reveal fit */
+@media (min-width: 769px) {
+	.kl-account-licenses .kl-key, .kl-account-licenses .license-key .kl-key { display: flex; flex-wrap: wrap; row-gap: 4px; }
+	.kl-account-licenses .kl-key .kl-code { box-sizing: content-box; flex: 0 0 auto; width: 19ch; padding: 0 5px; font-size: .56em; }
+	.kl-account-licenses table.shop_table td.license-key, .kl-account-licenses table.shop_table th.license-key { padding-left: 8px; padding-right: 8px; }
+	.kl-account-licenses table { table-layout: fixed; width: 100%; }
+	.kl-account-licenses thead th:nth-child(1) { width: 18%; }
+	.kl-account-licenses thead th:nth-child(2) { width: 40%; }
+	.kl-account-licenses thead th:nth-child(3) { width: 14%; }
+	.kl-account-licenses thead th:nth-child(4) { width: 18%; }
+	.kl-account-licenses thead th:nth-child(5) { width: 10%; }
+}

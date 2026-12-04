@@ -294,6 +294,22 @@ class KeyLion_Releases {
 		}
 		KeyLion_Logger::log( 'info', 'api', 'download ' . $version['version'], array( 'site' => $activation['site_url'] ), $license['id'], 'download' );
 		do_action( 'keylion_download_served', $license, $version, $activation );
+		return self::send( $version, $license );
+	}
+
+	/**
+	 * Stream a release zip to the browser and exit. Returns a WP_Error only when the file is missing.
+	 *
+	 * @param array $version Version row.
+	 * @param array $license License row.
+	 * @return WP_Error
+	 */
+	public static function send( $version, $license ) {
+		$file = self::file_of( $version );
+		if ( ! is_file( $file ) ) {
+			KeyLion_Logger::log( 'error', 'release', 'Release file is missing', array( 'version' => $version['version'] ), $license['id'], 'download' );
+			return new WP_Error( 'missing_file', __( 'The file could not be found.', 'keylion' ), array( 'status' => 404 ) );
+		}
 		while ( ob_get_level() ) {
 			ob_end_clean();
 		}

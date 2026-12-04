@@ -171,7 +171,7 @@ class KeyLion_Generators {
 		$page    = KeyLion_UI::clamp_page( KeyLion_UI::page_number(), $total, $per );
 		$rows    = KeyLion_UI::slice( $rows, $page, $per );
 
-		echo '<div class="kl-card kl-card--table"><h2 class="kl-card__title">' . esc_html__( 'Key formats', 'keylion' ) . '</h2>';
+		echo '<div class="kl-card kl-card--table"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Key formats', 'keylion' ) . '</h2></div>';
 		if ( ! $rows ) {
 			KeyLion_UI::empty_state( __( 'No generators yet. Products use the default format until you add one.', 'keylion' ) );
 		} else {
@@ -187,13 +187,14 @@ class KeyLion_Generators {
 		}
 		echo '</div>';
 
-		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html( $editing ? __( 'Edit generator', 'keylion' ) : __( 'Add generator', 'keylion' ) ) . '</h2>';
+		echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html( $editing ? __( 'Edit generator', 'keylion' ) : __( 'Add generator', 'keylion' ) ) . '</h2></div>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		KeyLion_Admin::nonce_fields( 'generator_save' );
 		echo '<input type="hidden" name="generator_id" value="' . esc_attr( $edit_id ) . '" />';
+		echo '<div class="kl-card__body kl-card__body--pad">';
 		KeyLion_UI::input( 'name', $editing ? $editing['name'] : '', __( 'Name', 'keylion' ), '', array( 'required' => true ) );
 		self::render_format_fields( 'format', $format );
-		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save generator', 'keylion' ) . '</button>';
+		echo '</div><div class="kl-card__footer kl-card__footer--end"><button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save generator', 'keylion' ) . '</button></div>';
 		echo '</form></div>';
 	}
 

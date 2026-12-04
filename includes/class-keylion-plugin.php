@@ -51,6 +51,7 @@ final class KeyLion_Plugin {
 			'KeyLion_Rest',
 			'KeyLion_Abuse',
 			'KeyLion_Account',
+			'KeyLion_Downloads',
 			'KeyLion_Tools',
 		);
 		return apply_filters( 'keylion_modules', $modules );

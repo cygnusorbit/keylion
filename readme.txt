@@ -2,10 +2,10 @@
 Contributors: keylion
 Tags: license keys, woocommerce, software licensing, activation, updates
 Requires at least: 6.2
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.01
+Stable tag: 0.1.02
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,8 +46,16 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 
 == Changelog ==
 
+= 0.1.02 =
+* First Dev
+
 = 0.1.01 =
 * First Dev
 
 = 0.1.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 0.1.01 =
+First development release.

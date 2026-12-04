@@ -17,6 +17,7 @@ class KeyLion_Admin {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'keylion_admin_pages', array( __CLASS__, 'core_pages' ) );
 		add_filter( 'admin_body_class', array( __CLASS__, 'body_class' ) );
+		add_action( 'in_admin_header', array( __CLASS__, 'hide_foreign_notices' ), 1000 );
 		add_filter( 'plugin_action_links_' . plugin_basename( KEYLION_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -79,6 +80,21 @@ class KeyLion_Admin {
 		return static function () use ( $slug ) {
 			KeyLion_Admin::render_page( $slug );
 		};
+	}
+
+	/**
+	 * KeyLion screens are full-page apps, so notices other plugins print on every admin page
+	 * (promos, upgrade prompts) are removed here, on KeyLion screens only. Return false from
+	 * keylion_hide_foreign_notices to keep them.
+	 */
+	public static function hide_foreign_notices() {
+		if ( ! self::is_keylion_screen() || ! apply_filters( 'keylion_hide_foreign_notices', true ) ) {
+			return;
+		}
+		remove_all_actions( 'admin_notices' );
+		remove_all_actions( 'all_admin_notices' );
+		remove_all_actions( 'user_admin_notices' );
+		remove_all_actions( 'network_admin_notices' );
 	}
 
 	public static function is_keylion_screen() {
@@ -269,7 +285,7 @@ class KeyLion_Admin {
 		call_user_func( $pages[ $slug ]['cb'] );
 
 		echo '</div></main>';
-		echo '<footer class="kl-footer"><div class="kl-container"><span>KeyLion ' . esc_html( KEYLION_VERSION ) . '</span><span>' . esc_html( get_bloginfo( 'name' ) ) . '</span></div></footer>';
+		echo '<footer class="kl-footer"><div class="kl-container"><span>KeyLion ' . esc_html( KEYLION_VERSION ) . '</span></div></footer>';
 		echo '</div></div>';
 	}
 

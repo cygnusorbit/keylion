@@ -106,15 +106,21 @@ class KeyLion_UI {
 	/** Open a modal (closed by default). Close it with self::modal_end(). */
 	public static function modal_start( $id, $title, $open = false ) {
 		echo '<div class="kl-modal" id="' . esc_attr( $id ) . '" role="dialog" aria-modal="true" aria-labelledby="' . esc_attr( $id ) . '-title"' . ( $open ? ' data-kl-autoopen="1"' : ' hidden="hidden"' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		echo '<div class="kl-modal__box"><h2 class="kl-modal__title" id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2>';
+		echo '<div class="kl-modal__box"><div class="kl-modal__head"><h2 class="kl-modal__title" id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2>';
+		echo '<button type="button" class="kl-modal__close" data-kl-close="1" aria-label="' . esc_attr__( 'Close', 'keylion' ) . '"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+		echo '<div class="kl-modal__body">';
 	}
 
 	public static function modal_end() {
-		echo '</div></div>';
+		echo '</div></div></div>';
 	}
 
 	/** A masked key with reveal and copy buttons. */
-	public static function key( $key, $obscure = true ) {
+	public static function key( $key, $obscure = true, $icons = false ) {
+		if ( $icons ) {
+			self::key_icons( $key, $obscure );
+			return;
+		}
 		$mask = str_repeat( '•', 8 ) . substr( $key, -4 );
 		if ( ! $obscure ) {
 			echo '<span class="kl-key"><code class="kl-code">' . esc_html( $key ) . '</code> <button type="button" class="kl-btn kl-btn--sm" data-kl-copy="' . esc_attr( $key ) . '" data-kl-copied="' . esc_attr__( 'Copied', 'keylion' ) . '">' . esc_html__( 'Copy', 'keylion' ) . '</button></span>';
@@ -123,6 +129,30 @@ class KeyLion_UI {
 		echo '<span class="kl-key"><code class="kl-code kl-key__value kl-key__mask" data-shown="0" data-mask="' . esc_attr( $mask ) . '" data-key="' . esc_attr( $key ) . '">' . esc_html( $mask ) . '</code> ';
 		echo '<button type="button" class="kl-btn kl-btn--sm" data-kl-reveal="1">' . esc_html__( 'Show', 'keylion' ) . '</button> ';
 		echo '<button type="button" class="kl-btn kl-btn--sm" data-kl-copy="' . esc_attr( $key ) . '" data-kl-copied="' . esc_attr__( 'Copied', 'keylion' ) . '">' . esc_html__( 'Copy', 'keylion' ) . '</button></span>';
+	}
+
+	/** Inline SVG for the key buttons (stroke icons, inherit the text colour). */
+	private static function icon( $name ) {
+		$paths = array(
+			'eye'     => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+			'eye-off' => '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+			'copy'    => '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+			'check'   => '<polyline points="20 6 9 17 4 12"/>',
+		);
+		return '<svg class="kl-i kl-i--' . esc_attr( $name ) . '" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+	}
+
+	/** The key with icon buttons (show/hide and copy), each as tall as the key field. */
+	private static function key_icons( $key, $obscure ) {
+		$copy = '<button type="button" class="kl-btn kl-btn--icon" data-kl-copy="' . esc_attr( $key ) . '" data-kl-icon="1" data-kl-copied="' . esc_attr__( 'Copied', 'keylion' ) . '" aria-label="' . esc_attr__( 'Copy key', 'keylion' ) . '" title="' . esc_attr__( 'Copy key', 'keylion' ) . '">' . self::icon( 'copy' ) . self::icon( 'check' ) . '</button>';
+		if ( ! $obscure ) {
+			echo '<span class="kl-key"><code class="kl-code">' . esc_html( $key ) . '</code>' . $copy . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			return;
+		}
+		$mask = str_repeat( '•', 8 ) . substr( $key, -4 );
+		echo '<span class="kl-key"><code class="kl-code kl-key__value kl-key__mask" data-shown="0" data-mask="' . esc_attr( $mask ) . '" data-key="' . esc_attr( $key ) . '">' . esc_html( $mask ) . '</code>';
+		echo '<button type="button" class="kl-btn kl-btn--icon" data-kl-reveal="1" data-kl-icon="1" data-kl-label-on="' . esc_attr__( 'Hide key', 'keylion' ) . '" data-kl-label-off="' . esc_attr__( 'Show key', 'keylion' ) . '" aria-pressed="false" aria-label="' . esc_attr__( 'Show key', 'keylion' ) . '" title="' . esc_attr__( 'Show key', 'keylion' ) . '">' . self::icon( 'eye' ) . self::icon( 'eye-off' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo $copy . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
 	/* ------------------------------------------------------------ pagination */

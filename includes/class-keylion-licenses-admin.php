@@ -189,17 +189,9 @@ class KeyLion_Licenses_Admin {
 		$status = KeyLion_Licenses::effective_status( $license );
 		$key    = KeyLion_Licenses::key_of( $license );
 
-		echo '<p><a href="' . esc_url( KeyLion_Admin::url( 'licenses' ) ) . '">&larr; ' . esc_html__( 'All licenses', 'keylion' ) . '</a></p>';
+		echo '<p class="kl-backlink"><a class="kl-btn kl-btn--sm" href="' . esc_url( KeyLion_Admin::url( 'licenses' ) ) . '">&larr; ' . esc_html__( 'All licenses', 'keylion' ) . '</a></p>';
 
-		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'License', 'keylion' ) . '</h2><table class="kl-table"><tbody>';
-		echo '<tr><th>' . esc_html__( 'Key', 'keylion' ) . '</th><td>';
-		KeyLion_UI::key( $key, KeyLion_Settings::on( 'obscure_keys' ) );
-		echo '</td></tr>';
-		echo '<tr><th>' . esc_html__( 'Status', 'keylion' ) . '</th><td>' . KeyLion_UI::badge( $status ) . ( $license['flagged'] ? ' ' . KeyLion_UI::badge( 'bad', __( 'Flagged: looks shared', 'keylion' ) ) : '' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		echo '<tr><th>' . esc_html__( 'Product', 'keylion' ) . '</th><td>' . esc_html( self::product_name( $license['product_id'], $license['variation_id'] ) ) . '</td></tr>';
-		echo '<tr><th>' . esc_html__( 'Order', 'keylion' ) . '</th><td>' . ( self::order_link( $license['order_id'] ) ?: '&mdash;' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		echo '<tr><th>' . esc_html__( 'Created', 'keylion' ) . '</th><td>' . esc_html( get_date_from_gmt( $license['created_at'], get_option( 'date_format' ) ) ) . '</td></tr>';
-		echo '</tbody></table><p class="kl-toolbar__actions">';
+		ob_start();
 		if ( 'disabled' === $license['status'] ) {
 			echo '<a class="kl-btn kl-btn--primary" href="' . esc_url( KeyLion_Admin::action_url( 'license_status', array( 'id' => $id, 'to' => 'inactive' ) ) ) . '">' . esc_html__( 'Enable license', 'keylion' ) . '</a>';
 		} else {
@@ -209,21 +201,31 @@ class KeyLion_Licenses_Admin {
 			echo '<a class="kl-btn" href="' . esc_url( KeyLion_Admin::action_url( 'license_unflag', array( 'id' => $id ) ) ) . '">' . esc_html__( 'Clear flag', 'keylion' ) . '</a>';
 		}
 		echo '<a class="kl-btn kl-btn--danger" data-kl-confirm="' . esc_attr__( 'Delete this license and all its sites? This cannot be undone.', 'keylion' ) . '" href="' . esc_url( KeyLion_Admin::action_url( 'license_delete', array( 'id' => $id ) ) ) . '">' . esc_html__( 'Delete', 'keylion' ) . '</a>';
-		echo '</p></div>';
+		$actions = ob_get_clean();
+		echo '<div class="kl-card kl-card--table kl-card--detail"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'License', 'keylion' ) . '</h2><div class="kl-card__tools">' . $actions . '</div></div><div class="kl-table-wrap"><table class="kl-table kl-dl"><tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $actions is built from escaped parts above.
+		echo '<tr><th>' . esc_html__( 'Key', 'keylion' ) . '</th><td>';
+		KeyLion_UI::key( $key, KeyLion_Settings::on( 'obscure_keys' ) );
+		echo '</td></tr>';
+		echo '<tr><th>' . esc_html__( 'Status', 'keylion' ) . '</th><td>' . KeyLion_UI::badge( $status ) . ( $license['flagged'] ? ' ' . KeyLion_UI::badge( 'bad', __( 'Flagged: looks shared', 'keylion' ) ) : '' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<tr><th>' . esc_html__( 'Product', 'keylion' ) . '</th><td>' . esc_html( self::product_name( $license['product_id'], $license['variation_id'] ) ) . '</td></tr>';
+		echo '<tr><th>' . esc_html__( 'Order', 'keylion' ) . '</th><td>' . ( self::order_link( $license['order_id'] ) ?: '&mdash;' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<tr><th>' . esc_html__( 'Created', 'keylion' ) . '</th><td>' . esc_html( get_date_from_gmt( $license['created_at'], get_option( 'date_format' ) ) ) . '</td></tr>';
+		echo '</tbody></table></div></div>';
 
 		// Edit form.
-		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Terms', 'keylion' ) . '</h2>';
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Terms', 'keylion' ) . '</h2></div>';
+		echo '<form class="kl-form-rows" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		KeyLion_Admin::nonce_fields( 'license_save' );
 		echo '<input type="hidden" name="id" value="' . esc_attr( $id ) . '" />';
+		echo '<div class="kl-card__body">';
 		KeyLion_UI::input( 'email', $license['email'], __( 'Customer email', 'keylion' ), '', array( 'type' => 'email' ) );
 		KeyLion_UI::input( 'activation_limit', $license['activation_limit'], __( 'Activation limit (0 = unlimited)', 'keylion' ), '', array( 'type' => 'number', 'min' => 0, 'small' => true ) );
 		KeyLion_UI::toggle( 'lifetime', empty( $license['expires_at'] ), __( 'Lifetime license', 'keylion' ) );
 		KeyLion_UI::input( 'expires', $license['expires_at'] ? get_date_from_gmt( $license['expires_at'], 'Y-m-d' ) : gmdate( 'Y-m-d', strtotime( '+1 year' ) ), __( 'Expires on', 'keylion' ), '', array( 'type' => 'date', 'depends' => 'lifetime=0' ) );
-		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save changes', 'keylion' ) . '</button></form></div>';
+		echo '</div><div class="kl-card__footer kl-card__footer--end"><button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save changes', 'keylion' ) . '</button></div></form></div>';
 
 		// Sites.
-		echo '<div class="kl-card kl-card--table"><h2 class="kl-card__title">' . esc_html__( 'Sites', 'keylion' ) . '</h2>';
+		echo '<div class="kl-card kl-card--table"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Sites', 'keylion' ) . '</h2></div>';
 		$sites = KeyLion_Licenses::activations( $id );
 		if ( ! $sites ) {
 			KeyLion_UI::empty_state( __( 'Not activated anywhere yet.', 'keylion' ) );
@@ -247,7 +249,7 @@ class KeyLion_Licenses_Admin {
 		}
 		echo '</div>';
 
-		echo '<div class="kl-card kl-card--table"><h2 class="kl-card__title">' . esc_html__( 'History', 'keylion' ) . '</h2>';
+		echo '<div class="kl-card kl-card--table"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'History', 'keylion' ) . '</h2></div>';
 		$hper  = KeyLion_UI::per_page( 15, 'hper' );
 		$hpage = KeyLion_UI::page_number( 'hpaged' );
 		$log   = KeyLion_Logger::query( array( 'license_id' => $id, 'per_page' => $hper, 'page' => $hpage ) );

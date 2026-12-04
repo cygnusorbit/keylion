@@ -70,33 +70,46 @@ class KeyLion_Account {
 
 	public static function render() {
 		$user = wp_get_current_user();
-		echo '<div class="kl-account">';
+		echo '<div class="kl-account-licenses">';
 		if ( ! empty( $_GET['kl_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			echo '<div class="kl-notice kl-notice--ok">' . esc_html__( 'The site was removed. You can use that slot again.', 'keylion' ) . '</div>';
+			wc_print_notice( __( 'The site was removed. You can use that slot again.', 'keylion' ), 'success' );
 		}
 		if ( ! empty( $_GET['kl_error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-			echo '<div class="kl-notice kl-notice--error">' . esc_html__( 'That could not be done.', 'keylion' ) . '</div>';
+			wc_print_notice( __( 'That could not be done.', 'keylion' ), 'error' );
 		}
 		$rows = KeyLion_Licenses::for_customer( $user->ID, $user->user_email );
 		if ( ! $rows ) {
-			echo '<div class="kl-empty">' . esc_html__( 'You do not have any license keys yet.', 'keylion' ) . '</div></div>';
+			echo '<div class="woocommerce-message woocommerce-message--info woocommerce-Message woocommerce-Message--info woocommerce-info">';
+			echo '<a class="woocommerce-Button button" href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">' . esc_html__( 'Browse products', 'keylion' ) . '</a> ';
+			echo esc_html__( 'You do not have any license keys yet.', 'keylion' ) . '</div></div>';
 			return;
 		}
 		$self = KeyLion_Settings::on( 'self_service' );
+		echo '<table class="woocommerce-table woocommerce-table--license-keys shop_table shop_table_responsive"><thead><tr>';
+		echo '<th class="license-product"><span class="nobr">' . esc_html__( 'Product', 'keylion' ) . '</span></th>';
+		echo '<th class="license-key"><span class="nobr">' . esc_html__( 'License key', 'keylion' ) . '</span></th>';
+		echo '<th class="license-status"><span class="nobr">' . esc_html__( 'Status', 'keylion' ) . '</span></th>';
+		echo '<th class="license-expires"><span class="nobr">' . esc_html__( 'Expires', 'keylion' ) . '</span></th>';
+		echo '<th class="license-sites"><span class="nobr">' . esc_html__( 'Sites', 'keylion' ) . '</span></th>';
+		echo '</tr></thead><tbody>';
 		foreach ( $rows as $row ) {
 			$status = KeyLion_Licenses::effective_status( $row );
 			$limit  = (int) $row['activation_limit'];
-			echo '<div class="kl-card"><div class="kl-account__head"><h3 class="kl-account__name">' . esc_html( KeyLion_Orders::line_name( $row ) ) . '</h3>';
-			echo KeyLion_UI::badge( $status, ucfirst( $status ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
-			echo '<p>';
-			KeyLion_UI::key( KeyLion_Licenses::key_of( $row ), KeyLion_Settings::on( 'obscure_keys' ) );
-			echo '</p><div class="kl-account__meta">';
-			echo '<span>' . esc_html__( 'Expires', 'keylion' ) . ': <strong>' . esc_html( $row['expires_at'] ? get_date_from_gmt( $row['expires_at'], get_option( 'date_format' ) ) : __( 'Lifetime', 'keylion' ) ) . '</strong></span>';
-			echo '<span>' . esc_html__( 'Sites', 'keylion' ) . ': <strong>' . esc_html( KeyLion_Licenses::slots_used( $row['id'] ) . ' / ' . ( $limit ? $limit : __( 'Unlimited', 'keylion' ) ) ) . '</strong></span>';
+			echo '<tr>';
+			echo '<td class="license-product" data-title="' . esc_attr__( 'Product', 'keylion' ) . '">' . esc_html( KeyLion_Orders::line_name( $row ) );
 			if ( $row['order_id'] ) {
-				echo '<span>' . esc_html__( 'Order', 'keylion' ) . ': <strong>#' . (int) $row['order_id'] . '</strong></span>';
+				/* translators: %d: order number. */
+				echo '<br><small>' . esc_html( sprintf( __( 'Order #%d', 'keylion' ), (int) $row['order_id'] ) ) . '</small>';
 			}
-			echo '</div>';
+			echo '</td>';
+			echo '<td class="license-key" data-title="' . esc_attr__( 'License key', 'keylion' ) . '">';
+			KeyLion_UI::key( KeyLion_Licenses::key_of( $row ), KeyLion_Settings::on( 'obscure_keys' ), true );
+			echo '</td>';
+			echo '<td class="license-status" data-title="' . esc_attr__( 'Status', 'keylion' ) . '">' . esc_html( ucfirst( $status ) ) . '</td>';
+			echo '<td class="license-expires" data-title="' . esc_attr__( 'Expires', 'keylion' ) . '">' . esc_html( $row['expires_at'] ? get_date_from_gmt( $row['expires_at'], get_option( 'date_format' ) ) : __( 'Lifetime', 'keylion' ) ) . '</td>';
+			echo '<td class="license-sites" data-title="' . esc_attr__( 'Sites', 'keylion' ) . '">' . esc_html( KeyLion_Licenses::slots_used( $row['id'] ) . ' / ' . ( $limit ? $limit : __( 'Unlimited', 'keylion' ) ) ) . '</td>';
+			echo '</tr>';
+
 			$sites = array_filter(
 				(array) KeyLion_Licenses::activations( $row['id'] ),
 				static function ( $a ) {
@@ -104,21 +117,27 @@ class KeyLion_Account {
 				}
 			);
 			if ( $sites ) {
-				echo '<ul class="kl-account__sites">';
+				echo '<tr class="license-sites-row"><td colspan="5" data-title="' . esc_attr__( 'Activated sites', 'keylion' ) . '"><ul class="kl-account__sites">';
 				foreach ( $sites as $site ) {
-					echo '<li><span>' . esc_html( $site['site_url'] ) . ( $site['is_staging'] ? ' ' . KeyLion_UI::badge( 'info', __( 'Staging', 'keylion' ) ) : '' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+					echo '<li><span>' . esc_html( $site['site_url'] ) . ( $site['is_staging'] ? ' (' . esc_html__( 'Staging', 'keylion' ) . ')' : '' ) . '</span>';
 					if ( $self ) {
 						$url = wp_nonce_url( add_query_arg( array( 'action' => 'keylion_account_remove', 'activation' => (int) $site['id'] ), admin_url( 'admin-post.php' ) ), 'keylion_account_remove_' . (int) $site['id'], '_kl_nonce' );
-						echo '<a class="kl-btn kl-btn--sm kl-btn--danger" data-kl-confirm="' . esc_attr__( 'Remove this site from your license?', 'keylion' ) . '" href="' . esc_url( $url ) . '">' . esc_html__( 'Remove', 'keylion' ) . '</a>';
+						echo '<a class="woocommerce-button wp-element-button button" data-kl-confirm="' . esc_attr__( 'Remove this site from your license?', 'keylion' ) . '" href="' . esc_url( $url ) . '">' . esc_html__( 'Remove', 'keylion' ) . '</a>';
 					}
 					echo '</li>';
 				}
-				echo '</ul>';
+				echo '</ul></td></tr>';
 			}
+
+			// Add-ons (renewals, all-access) print their own extras for a license here.
+			ob_start();
 			do_action( 'keylion_account_license', $row );
-			echo '</div>';
+			$extra = trim( (string) ob_get_clean() );
+			if ( '' !== $extra ) {
+				echo '<tr class="license-extra-row"><td colspan="5">' . $extra . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
 		}
-		echo '</div>';
+		echo '</tbody></table></div>';
 	}
 
 	public static function handle_remove() {

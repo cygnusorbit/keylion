@@ -71,6 +71,9 @@ class KeyLion_Settings {
 
 			'account_tab'            => array( 'section' => 'account', 'type' => 'bool', 'default' => 1, 'label' => __( 'Show a license keys tab in My Account', 'keylion' ) ),
 			'account_tab_title'      => array( 'section' => 'account', 'type' => 'text', 'default' => __( 'License Keys', 'keylion' ), 'label' => __( 'Tab title', 'keylion' ), 'depends' => 'account_tab' ),
+			'account_downloads'      => array( 'section' => 'account', 'type' => 'bool', 'default' => 1, 'label' => __( 'Show a software downloads tab in My Account', 'keylion' ), 'desc' => __( 'Lists the release files each license may download.', 'keylion' ) ),
+			'account_downloads_title' => array( 'section' => 'account', 'type' => 'text', 'default' => __( 'Software', 'keylion' ), 'label' => __( 'Downloads tab title', 'keylion' ), 'depends' => 'account_downloads' ),
+			'account_hide_wc_downloads' => array( 'section' => 'account', 'type' => 'bool', 'default' => 0, 'label' => __( 'Hide the WooCommerce Downloads tab', 'keylion' ), 'desc' => __( 'Removes the default Downloads tab from My Account. Use it when customers get their files from the Software tab.', 'keylion' ) ),
 
 			'log_level'              => array( 'section' => 'logs', 'type' => 'select', 'default' => 'info', 'label' => __( 'Log level', 'keylion' ), 'options' => array( 'error' => __( 'Errors only', 'keylion' ), 'warning' => __( 'Warnings and errors', 'keylion' ), 'info' => __( 'Activity (recommended)', 'keylion' ), 'debug' => __( 'Everything', 'keylion' ) ) ),
 			'log_retention'          => array( 'section' => 'logs', 'type' => 'int', 'default' => 30, 'min' => 1, 'max' => 3650, 'label' => __( 'Keep logs for (days)', 'keylion' ) ),

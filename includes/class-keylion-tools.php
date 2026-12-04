@@ -17,7 +17,7 @@ class KeyLion_Tools {
 		}
 		add_filter( 'keylion_admin_pages', array( __CLASS__, 'register_page' ) );
 		add_filter( 'keylion_notice_messages', array( __CLASS__, 'messages' ) );
-		foreach ( array( 'tools_preview', 'tools_import', 'tools_cancel', 'tools_export', 'tools_backfill' ) as $action ) {
+		foreach ( array( 'tools_preview', 'tools_import', 'tools_cancel', 'tools_export', 'tools_backfill', 'tools_edd_import' ) as $action ) {
 			add_action( 'admin_post_keylion_' . $action, array( __CLASS__, 'handle_' . $action ) );
 		}
 	}
@@ -38,6 +38,9 @@ class KeyLion_Tools {
 		/* translators: %d: number of orders. */
 		$m['tools_backfill'] = sprintf( _n( '%d order checked and updated.', '%d orders checked and updated.', $n, 'keylion' ), $n );
 		$m['tools_cancel']   = __( 'Import cancelled.', 'keylion' );
+		$skipped            = isset( $_GET['s'] ) ? (int) $_GET['s'] : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		/* translators: 1: versions imported, 2: files skipped. */
+		$m['tools_edd']      = sprintf( __( '%1$d version(s) imported from Easy Digital Downloads, %2$d file(s) skipped.', 'keylion' ), $n, $skipped );
 		return $m;
 	}
 
@@ -76,6 +79,8 @@ class KeyLion_Tools {
 			echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Preview import', 'keylion' ) . '</button></form>';
 		}
 		echo '</div>';
+
+		self::render_edd_card();
 
 		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Export', 'keylion' ) . '</h2>';
 		echo '<p class="kl-muted">' . esc_html__( 'Downloads every license as a CSV, including the keys. Keep the file private.', 'keylion' ) . '</p>';
@@ -172,6 +177,117 @@ class KeyLion_Tools {
 		}
 		KeyLion_Logger::log( 'info', 'activity', 'Keys imported', array( 'count' => $count, 'product' => (int) $preview['target'] ) );
 		KeyLion_Admin::redirect( 'tools', array( 'kl_notice' => 'tools_imported', 'n' => $count ) );
+	}
+
+	/* ------------------------------------------------- Easy Digital Downloads */
+
+	/** EDD downloads that have at least one file: id => title. */
+	private static function edd_downloads() {
+		if ( ! post_type_exists( 'download' ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( get_posts( array( 'post_type' => 'download', 'post_status' => array( 'publish', 'draft', 'private' ), 'numberposts' => 200, 'orderby' => 'title', 'order' => 'ASC' ) ) as $post ) {
+			$files = get_post_meta( $post->ID, 'edd_download_files', true );
+			if ( is_array( $files ) && $files ) {
+				$out[ (int) $post->ID ] = $post->post_title . ' (#' . $post->ID . ')';
+			}
+		}
+		return $out;
+	}
+
+	/** Parent products that can hold releases: id => label. */
+	private static function release_targets() {
+		$out = array();
+		foreach ( KeyLion_Products::managed() as $row ) {
+			$product = wc_get_product( $row['product_id'] );
+			if ( $product ) {
+				$out[ (int) $row['product_id'] ] = wp_strip_all_tags( $product->get_formatted_name() );
+			}
+		}
+		return $out;
+	}
+
+	private static function render_edd_card() {
+		$downloads = self::edd_downloads();
+		$targets   = self::release_targets();
+		if ( ! $downloads || ! $targets ) {
+			return;
+		}
+		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Import files from Easy Digital Downloads', 'keylion' ) . '</h2>';
+		echo '<p class="kl-muted">' . esc_html__( 'Copies the zip files attached to an EDD download into KeyLion as releases. The version is read from the zip. Files stored on other sites and versions KeyLion already has are skipped. Your EDD files are left untouched.', 'keylion' ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		KeyLion_Admin::nonce_fields( 'tools_edd_import' );
+		KeyLion_UI::select( 'edd_download', '', $downloads, __( 'EDD download', 'keylion' ) );
+		KeyLion_UI::select( 'edd_target', '', $targets, __( 'Import into product', 'keylion' ) );
+		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Import files', 'keylion' ) . '</button></form></div>';
+	}
+
+	/** Local path of an EDD file, or an empty string if it is not in this site's uploads. */
+	private static function edd_local_path( $file ) {
+		if ( ! empty( $file['attachment_id'] ) ) {
+			$path = get_attached_file( (int) $file['attachment_id'] );
+			if ( $path && is_file( $path ) ) {
+				return $path;
+			}
+		}
+		$url    = isset( $file['file'] ) ? (string) $file['file'] : '';
+		$upload = wp_get_upload_dir();
+		if ( '' !== $url && 0 === strpos( $url, $upload['baseurl'] . '/' ) ) {
+			$rel = (string) strtok( substr( $url, strlen( $upload['baseurl'] ) + 1 ), '?#' );
+			if ( '' !== $rel && false === strpos( $rel, '..' ) && is_file( $upload['basedir'] . '/' . $rel ) ) {
+				return $upload['basedir'] . '/' . $rel;
+			}
+		}
+		return '';
+	}
+
+	public static function handle_tools_edd_import() {
+		KeyLion_Admin::verify( 'tools_edd_import' );
+		$edd    = isset( $_POST['edd_download'] ) ? (int) $_POST['edd_download'] : 0;
+		$target = isset( $_POST['edd_target'] ) ? (int) $_POST['edd_target'] : 0;
+		if ( ! $edd || 'download' !== get_post_type( $edd ) || ! isset( self::release_targets()[ $target ] ) ) {
+			KeyLion_Admin::redirect( 'tools', array( 'kl_error' => __( 'Choose a download and a product.', 'keylion' ) ) );
+		}
+		$files    = (array) get_post_meta( $edd, 'edd_download_files', true );
+		$existing = wp_list_pluck( KeyLion_Releases::history( $target ), 'version' );
+		$found    = array();
+		$skipped  = 0;
+		foreach ( $files as $file ) {
+			$path = is_array( $file ) ? self::edd_local_path( $file ) : '';
+			$temp = ( '' !== $path && '.zip' === strtolower( substr( $path, -4 ) ) ) ? wp_tempnam( basename( $path ) ) : '';
+			if ( '' === $temp || ! copy( $path, $temp ) ) {
+				++$skipped;
+				continue;
+			}
+			$info = KeyLion_Releases::inspect( $temp );
+			if ( is_wp_error( $info ) || in_array( $info['version'], $existing, true ) ) {
+				wp_delete_file( $temp );
+				++$skipped;
+				continue;
+			}
+			$existing[] = $info['version'];
+			$found[]    = array( 'info' => $info, 'temp' => $temp );
+		}
+		// Oldest first, so the newest version ends up as the current release.
+		usort(
+			$found,
+			static function ( $a, $b ) {
+				return version_compare( $a['info']['version'], $b['info']['version'] );
+			}
+		);
+		$count = 0;
+		foreach ( $found as $item ) {
+			$result = KeyLion_Releases::add( $target, $item['temp'], $item['info'] );
+			if ( is_wp_error( $result ) ) {
+				wp_delete_file( $item['temp'] );
+				++$skipped;
+			} else {
+				++$count;
+			}
+		}
+		KeyLion_Logger::log( 'info', 'activity', 'Files imported from Easy Digital Downloads', array( 'download' => $edd, 'product' => $target, 'count' => $count ) );
+		KeyLion_Admin::redirect( 'tools', array( 'kl_notice' => 'tools_edd', 'n' => $count, 's' => $skipped ) );
 	}
 
 	public static function handle_tools_cancel() {

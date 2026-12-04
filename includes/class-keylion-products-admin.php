@@ -178,9 +178,9 @@ class KeyLion_Products_Admin {
 		$downloads   = $product ? $product->get_downloads() : array();
 		$download    = $downloads ? reset( $downloads ) : null;
 
-		echo '<p><a href="' . esc_url( KeyLion_Admin::url( 'products' ) ) . '">&larr; ' . esc_html__( 'All products', 'keylion' ) . '</a>';
+		echo '<p class="kl-backlink"><a class="kl-btn kl-btn--sm" href="' . esc_url( KeyLion_Admin::url( 'products' ) ) . '">&larr; ' . esc_html__( 'All products', 'keylion' ) . '</a>';
 		if ( $product ) {
-			echo ' &nbsp; <a href="' . esc_url( get_edit_post_link( $id, 'raw' ) ) . '">' . esc_html__( 'Open in WooCommerce', 'keylion' ) . '</a>';
+			echo ' <a class="kl-btn kl-btn--sm" href="' . esc_url( get_edit_post_link( $id, 'raw' ) ) . '">' . esc_html__( 'Open in WooCommerce', 'keylion' ) . '</a>';
 		}
 		echo '</p>';
 
@@ -188,7 +188,7 @@ class KeyLion_Products_Admin {
 		KeyLion_Admin::nonce_fields( 'product_save' );
 		echo '<input type="hidden" name="id" value="' . esc_attr( $id ) . '" />';
 
-		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Product', 'keylion' ) . '</h2>';
+		echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Product', 'keylion' ) . '</h2></div><div class="kl-card__body kl-form-rows">';
 		KeyLion_UI::input( 'p[name]', $product ? $product->get_name() : '', __( 'Name', 'keylion' ), '', array( 'required' => true ) );
 		if ( $id ) {
 			echo '<p class="kl-muted">' . esc_html( $is_variable ? __( 'This product sells in tiers.', 'keylion' ) : __( 'This product has a single price.', 'keylion' ) ) . '</p>';
@@ -205,10 +205,10 @@ class KeyLion_Products_Admin {
 			echo '</div>';
 		}
 		KeyLion_UI::input( 'p[download_url]', $download ? $download->get_file() : '', __( 'Download file URL (optional)', 'keylion' ), __( 'A file customers can download after buying. Plugin updates are uploaded under Releases.', 'keylion' ), array( 'type' => 'url' ) );
-		echo '</div>';
+		echo '</div></div>';
 
 		if ( ! $id || $is_variable ) {
-			echo '<div class="kl-card" data-kl-depends="p[type]=variable"' . ( $id ? '' : ' hidden' ) . '><h2 class="kl-card__title">' . esc_html__( 'Tiers', 'keylion' ) . '</h2>';
+			echo '<div class="kl-card kl-card--table kl-card--form" data-kl-depends="p[type]=variable"' . ( $id ? '' : ' hidden' ) . '><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Tiers', 'keylion' ) . '</h2></div><div class="kl-card__body kl-card__body--pad">';
 			echo '<div data-kl-repeat="1" data-kl-next="' . esc_attr( self::tier_count( $product ) ) . '"><div data-kl-repeat-list="1">';
 			$index = 0;
 			foreach ( self::tiers_for_form( $product ) as $tier ) {
@@ -216,32 +216,32 @@ class KeyLion_Products_Admin {
 			}
 			echo '</div><template data-kl-repeat-template="1">';
 			self::render_tier( '__i__', self::blank_tier() );
-			echo '</template><button type="button" class="kl-btn" data-kl-repeat-add="1">' . esc_html__( 'Add tier', 'keylion' ) . '</button></div></div>';
+			echo '</template><button type="button" class="kl-btn" data-kl-repeat-add="1">' . esc_html__( 'Add tier', 'keylion' ) . '</button></div></div></div>';
 		}
 
-		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html( $is_variable ? __( 'License settings (defaults for every tier)', 'keylion' ) : __( 'License settings', 'keylion' ) ) . '</h2>';
+		echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html( $is_variable ? __( 'License settings (defaults for every tier)', 'keylion' ) : __( 'License settings', 'keylion' ) ) . '</h2></div><div class="kl-card__body kl-form-rows">';
 		self::render_license_fields( 's', $settings );
-		echo '</div>';
+		echo '</div></div>';
 
-		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Software and updates', 'keylion' ) . '</h2>';
+		echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Software and updates', 'keylion' ) . '</h2></div><div class="kl-card__body kl-form-rows">';
 		KeyLion_UI::select( 's[software_type]', $settings['software_type'], array( 'plugin' => __( 'WordPress plugin', 'keylion' ), 'theme' => __( 'WordPress theme', 'keylion' ), 'other' => __( 'Other software', 'keylion' ) ), __( 'What do you sell?', 'keylion' ) );
 		KeyLion_UI::input( 's[software_slug]', $settings['software_slug'], __( 'Plugin file or theme folder', 'keylion' ), __( 'For a plugin, the path WordPress uses, for example my-plugin/my-plugin.php.', 'keylion' ) );
 		echo '<div class="kl-row">';
 		KeyLion_UI::input( 's[requires_wp]', $settings['requires_wp'], __( 'Requires WordPress', 'keylion' ), '', array( 'small' => true ) );
 		KeyLion_UI::input( 's[requires_php]', $settings['requires_php'], __( 'Requires PHP', 'keylion' ), '', array( 'small' => true ) );
 		KeyLion_UI::input( 's[tested_wp]', $settings['tested_wp'], __( 'Tested up to', 'keylion' ), '', array( 'small' => true ) );
-		echo '</div></div>';
+		echo '</div></div></div>';
 
 		$others = self::other_products( $id );
 		if ( $others ) {
-			echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'What this key also unlocks', 'keylion' ) . '</h2><p class="kl-muted">' . esc_html__( 'Add-ons or other products covered by this license (used for passes and KeyLion Pro).', 'keylion' ) . '</p>';
+			echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'What this key also unlocks', 'keylion' ) . '</h2></div><div class="kl-card__body kl-form-rows"><p class="kl-muted">' . esc_html__( 'Add-ons or other products covered by this license (used for passes and KeyLion Pro).', 'keylion' ) . '</p>';
 			foreach ( $others as $other_id => $name ) {
 				KeyLion_UI::toggle( 's[covers][' . $other_id . ']', in_array( $other_id, (array) $settings['covers'], true ), $name );
 			}
-			echo '</div>';
+			echo '</div></div>';
 		}
 
-		echo '<p><button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save product', 'keylion' ) . '</button></p></form>';
+		echo '<p class="kl-actions-end"><button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save product', 'keylion' ) . '</button></p></form>';
 	}
 
 	private static function other_products( $exclude ) {
