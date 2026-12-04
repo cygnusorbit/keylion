@@ -74,6 +74,50 @@ class KeyLion_Releases {
 	}
 
 	/**
+	 * The folder name every zip of this product must use: the product's plugin path or theme folder
+	 * when it is set, otherwise the folder of the version already published. '' means nothing to compare yet.
+	 */
+	public static function expected_folder( $product_id ) {
+		$settings = KeyLion_Products::get_settings( $product_id );
+		$slug     = isset( $settings['software_slug'] ) ? trim( (string) $settings['software_slug'], '/' ) : '';
+		if ( '' !== $slug ) {
+			$slash = strpos( $slug, '/' );
+			if ( false !== $slash ) {
+				return substr( $slug, 0, $slash );
+			}
+			if ( '.php' !== strtolower( substr( $slug, -4 ) ) ) {
+				return $slug; // A theme folder.
+			}
+		}
+		$current = self::current_version( $product_id );
+		if ( $current && is_file( self::file_of( $current ) ) ) {
+			$info = self::inspect( self::file_of( $current ) );
+			if ( ! is_wp_error( $info ) ) {
+				return (string) $info['folder'];
+			}
+		}
+		return '';
+	}
+
+	/** A zip whose folder differs from the product's earlier releases would install as a second, different plugin. */
+	public static function check_folder( $product_id, $info ) {
+		$expected = self::expected_folder( $product_id );
+		$folder   = isset( $info['folder'] ) ? (string) $info['folder'] : '';
+		if ( '' === $expected || $expected === $folder ) {
+			return true;
+		}
+		return new WP_Error(
+			'wrong_folder',
+			sprintf(
+				/* translators: 1: folder in the uploaded zip, 2: folder this product uses */
+				__( 'Not published: the zip folder is "%1$s" but this product uses "%2$s". Upload the right plugin zip.', 'keylion' ),
+				'' !== $folder ? $folder : __( '(none)', 'keylion' ),
+				$expected
+			)
+		);
+	}
+
+	/**
 	 * Read version details from a zip: plugin or theme header, and readme.txt for the rest.
 	 *
 	 * @return array|WP_Error version, name, requires_wp, requires_php, tested_wp, changelog, type, size, checksum.
@@ -87,14 +131,27 @@ class KeyLion_Releases {
 			return new WP_Error( 'bad_zip', __( 'That file is not a valid zip.', 'keylion' ) );
 		}
 		$info = array(
-			'type' => '', 'name' => '', 'version' => '', 'requires_wp' => '', 'requires_php' => '', 'tested_wp' => '', 'changelog' => '',
+			'type' => '', 'name' => '', 'version' => '', 'requires_wp' => '', 'requires_php' => '', 'tested_wp' => '', 'changelog' => '', 'folder' => '',
 		);
+		$folders    = array();
+		$root_files = false;
 		$readme = '';
 		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
 			$name = (string) $zip->getNameIndex( $i );
 			if ( false !== strpos( $name, '..' ) || 0 === strpos( $name, '/' ) || false !== strpos( $name, '\\' ) ) {
 				$zip->close();
 				return new WP_Error( 'unsafe_zip', __( 'The zip contains unsafe file paths.', 'keylion' ) );
+			}
+			$trimmed = trim( $name, '/' );
+			if ( '' !== $trimmed && 0 !== strpos( $trimmed, '__MACOSX' ) ) {
+				$slash = strpos( $trimmed, '/' );
+				if ( false !== $slash ) {
+					$folders[ substr( $trimmed, 0, $slash ) ] = true;
+				} elseif ( '/' === substr( $name, -1 ) ) {
+					$folders[ $trimmed ] = true;
+				} else {
+					$root_files = true;
+				}
 			}
 			if ( substr_count( trim( $name, '/' ), '/' ) > 1 ) {
 				continue; // Only the top folder is read.
@@ -119,6 +176,7 @@ class KeyLion_Releases {
 			}
 		}
 		$zip->close();
+		$info['folder'] = ( ! $root_files && 1 === count( $folders ) ) ? sanitize_text_field( (string) key( $folders ) ) : '';
 
 		if ( '' === $info['version'] ) {
 			return new WP_Error( 'no_version', __( 'No plugin or theme header with a Version was found in the zip.', 'keylion' ) );

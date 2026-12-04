@@ -170,6 +170,11 @@ class KeyLion_Releases_Admin {
 			wp_delete_file( $temp );
 			$fail( $info->get_error_message() );
 		}
+		$same = KeyLion_Releases::check_folder( $product_id, $info );
+		if ( is_wp_error( $same ) ) {
+			wp_delete_file( $temp );
+			$fail( $same->get_error_message() );
+		}
 		set_transient( 'keylion_pending_' . $token, array( 'product_id' => $product_id, 'info' => $info, 'file' => $temp ), HOUR_IN_SECONDS );
 		self::back( $product_id, array( 'pending' => $token ) );
 	}
@@ -186,6 +191,11 @@ class KeyLion_Releases_Admin {
 		$pending = self::take_pending( isset( $_POST['pending'] ) ? wp_unslash( $_POST['pending'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		if ( ! $pending || ! is_file( $pending['file'] ) ) {
 			KeyLion_Admin::redirect( 'releases', array( 'kl_error' => __( 'That upload expired. Please upload the file again.', 'keylion' ) ) );
+		}
+		$same = KeyLion_Releases::check_folder( $pending['product_id'], $pending['info'] );
+		if ( is_wp_error( $same ) ) {
+			wp_delete_file( $pending['file'] );
+			self::back( $pending['product_id'], array( 'kl_error' => $same->get_error_message() ) );
 		}
 		$result = KeyLion_Releases::add( $pending['product_id'], $pending['file'], $pending['info'] );
 		if ( is_wp_error( $result ) ) {
