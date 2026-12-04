@@ -3,7 +3,7 @@
  * Plugin Name:       KeyLion
  * Plugin URI:        https://keylion.com
  * Description:       License manager for WooCommerce. Sell software, issue license keys, limit activations and deliver updates, all from one admin.
- * Version:           0.1.02
+ * Version:           0.1.03
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KEYLION_VERSION', '0.1.02' );
+define( 'KEYLION_VERSION', '0.1.03' );
 define( 'KEYLION_DB_VERSION', '1' );
 define( 'KEYLION_FILE', __FILE__ );
 define( 'KEYLION_PATH', plugin_dir_path( __FILE__ ) );

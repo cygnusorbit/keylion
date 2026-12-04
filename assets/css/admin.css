@@ -284,3 +284,34 @@ body.kl-app .kl-wrap.kl-shell { margin: 0; max-width: none; min-height: 100vh; }
 .kl-card:has(.kl-ms) { overflow: visible; }
 .kl-card.is-collapsible .kl-card__title { display: flex; align-items: center; gap: 10px; }
 .kl-card__sum { margin-left: 2px; }
+
+/* Tier fields grid */
+.kl-repeat__item { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 16px; align-items: start; }
+.kl-repeat__item > .kl-repeat__bar, .kl-repeat__item > .kl-notice, .kl-repeat__item > .kl-row:not([data-kl-depends]) { grid-column: 1 / -1; }
+.kl-repeat__item > .kl-repeat__bar { margin: 0; }
+.kl-repeat__item .kl-field { margin: 0; min-width: 0; }
+.kl-repeat__item > .kl-field, .kl-repeat__item > .kl-row[data-kl-depends] { grid-column: span 2; }
+.kl-repeat__item .kl-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 16px; margin: 0; }
+.kl-repeat__item .kl-row[data-kl-depends] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kl-repeat__item .kl-row[hidden], .kl-repeat__item .kl-field[hidden] { display: none; }
+.kl-repeat__item .kl-row > .kl-field { max-width: none; }
+.kl-repeat__item .kl-input.kl-input, .kl-repeat__item .kl-select.kl-select { width: 100%; max-width: none; box-sizing: border-box; }
+@media (max-width: 782px) {
+	.kl-repeat__item, .kl-repeat__item .kl-row, .kl-repeat__item .kl-row[data-kl-depends] { grid-template-columns: minmax(0, 1fr); }
+	.kl-repeat__item > .kl-field, .kl-repeat__item > .kl-row[data-kl-depends] { grid-column: 1 / -1; }
+}
+
+/* Generator form grid */
+.kl-genform { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.kl-genform > .kl-row { display: contents; }
+.kl-genform .kl-field { margin: 0; min-width: 0; max-width: none; }
+.kl-genform > .kl-field:nth-child(1) { grid-column: span 3; }
+.kl-genform > .kl-field:nth-child(2) { grid-column: span 2; }
+.kl-genform > .kl-field:nth-child(3) { grid-column: 1 / -1; }
+.kl-genform > .kl-field[hidden] { display: none; }
+.kl-genform > .kl-muted { grid-column: 1 / -1; margin: 0; }
+.kl-genform .kl-input.kl-input, .kl-genform .kl-select.kl-select { width: 100%; max-width: none; box-sizing: border-box; }
+@media (max-width: 782px) {
+	.kl-genform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.kl-genform > .kl-field:nth-child(1), .kl-genform > .kl-field:nth-child(2), .kl-genform > .kl-field:nth-child(3) { grid-column: 1 / -1; }
+}

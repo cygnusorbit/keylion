@@ -191,7 +191,7 @@ class KeyLion_Generators {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		KeyLion_Admin::nonce_fields( 'generator_save' );
 		echo '<input type="hidden" name="generator_id" value="' . esc_attr( $edit_id ) . '" />';
-		echo '<div class="kl-card__body kl-card__body--pad">';
+		echo '<div class="kl-card__body kl-card__body--pad kl-genform">';
 		KeyLion_UI::input( 'name', $editing ? $editing['name'] : '', __( 'Name', 'keylion' ), '', array( 'required' => true ) );
 		self::render_format_fields( 'format', $format );
 		echo '</div><div class="kl-card__footer kl-card__footer--end"><button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save generator', 'keylion' ) . '</button></div>';

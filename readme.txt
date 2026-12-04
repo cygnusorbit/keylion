@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.02
+Stable tag: 0.1.03
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,9 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 
 == Changelog ==
 
+= 0.1.03 =
+* New: keylion_before_notices action, so add-ons can show a notice bar at the top of KeyLion screens.
+
 = 0.1.02 =
 * First Dev
 
@@ -56,6 +59,9 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 * First release.
 
 == Upgrade Notice ==
+
+= 0.1.03 =
+Adds a hook that lets KeyLion Pro show its activation reminder inside KeyLion screens.
 
 = 0.1.01 =
 First development release.

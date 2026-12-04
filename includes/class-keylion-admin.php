@@ -146,6 +146,7 @@ class KeyLion_Admin {
 		}
 		echo '</nav>';
 
+		do_action( 'keylion_before_notices', $slug );
 		self::render_notices();
 		call_user_func( $pages[ $slug ]['cb'] );
 		echo '</div>';
@@ -281,6 +282,7 @@ class KeyLion_Admin {
 		do_action( 'keylion_header_actions', $slug );
 		echo '</div></div><hr class="wp-header-end" />';
 
+		do_action( 'keylion_before_notices', $slug );
 		self::render_notices();
 		call_user_func( $pages[ $slug ]['cb'] );
 
