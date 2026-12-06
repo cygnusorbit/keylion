@@ -97,12 +97,14 @@ class KeyLion_Releases_Admin {
 			KeyLion_UI::empty_state( __( 'No versions uploaded yet.', 'keylion' ) );
 		} else {
 			echo '<div class="kl-table-wrap"><table class="kl-table"><thead><tr>';
-			foreach ( array( __( 'Version', 'keylion' ), __( 'Uploaded (UTC)', 'keylion' ), __( 'Size', 'keylion' ), __( 'Requires', 'keylion' ), '' ) as $heading ) {
+			foreach ( array( __( 'Name', 'keylion' ), __( 'Version', 'keylion' ), __( 'Uploaded (UTC)', 'keylion' ), __( 'Size', 'keylion' ), __( 'Requires', 'keylion' ), '' ) as $heading ) {
 				echo '<th>' . esc_html( $heading ) . '</th>';
 			}
 			echo '</tr></thead><tbody>';
 			foreach ( $history as $row ) {
-				echo '<tr><td><strong>' . esc_html( $row['version'] ) . '</strong> ' . ( $row['is_current'] ? KeyLion_UI::badge( 'active', __( 'Current', 'keylion' ) ) : '' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				$folder_name = KeyLion_Releases::folder_of( $row );
+				echo '<tr><td>' . ( '' !== $folder_name ? '<code>' . esc_html( $folder_name ) . '</code>' : '&mdash;' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<td><strong>' . esc_html( $row['version'] ) . '</strong> ' . ( $row['is_current'] ? KeyLion_UI::badge( 'active', __( 'Current', 'keylion' ) ) : '' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
 				echo '<td>' . esc_html( $row['uploaded_at'] ) . '</td><td>' . esc_html( size_format( (int) $row['file_size'] ) ) . '</td>';
 				echo '<td>' . esc_html( trim( ( $row['requires_wp'] ? 'WP ' . $row['requires_wp'] : '' ) . ' ' . ( $row['requires_php'] ? 'PHP ' . $row['requires_php'] : '' ) ) ) . '</td><td>';
 				if ( ! $row['is_current'] ) {

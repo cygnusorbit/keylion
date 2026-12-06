@@ -73,6 +73,38 @@ class KeyLion_Releases {
 		return self::dir() . '/' . basename( $row['file_path'] );
 	}
 
+	/** The single top folder inside a stored release zip, or '' when the zip has none or several. */
+	public static function folder_of( $row ) {
+		$file = self::file_of( $row );
+		if ( ! is_file( $file ) || ! class_exists( 'ZipArchive' ) ) {
+			return '';
+		}
+		$zip = new ZipArchive();
+		if ( true !== $zip->open( $file ) ) {
+			return '';
+		}
+		$folders    = array();
+		$root_files = false;
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+			$name    = (string) $zip->getNameIndex( $i );
+			$trimmed = trim( $name, '/' );
+			if ( '' === $trimmed || 0 === strpos( $trimmed, '__MACOSX' ) ) {
+				continue;
+			}
+			$slash = strpos( $trimmed, '/' );
+			if ( false !== $slash ) {
+				$folders[ substr( $trimmed, 0, $slash ) ] = true;
+			} elseif ( '/' === substr( $name, -1 ) ) {
+				$folders[ $trimmed ] = true;
+			} else {
+				$root_files = true;
+				break;
+			}
+		}
+		$zip->close();
+		return ( ! $root_files && 1 === count( $folders ) ) ? sanitize_text_field( (string) key( $folders ) ) : '';
+	}
+
 	/**
 	 * The folder name every zip of this product must use: the product's plugin path or theme folder
 	 * when it is set, otherwise the folder of the version already published. '' means nothing to compare yet.

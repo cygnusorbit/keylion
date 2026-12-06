@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.05
+Stable tag: 0.1.06
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,14 +46,20 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 
 == Changelog ==
 
+= 0.1.06 =
+* New: Releases > Version history has a "Name" column before Version. It shows the folder name inside each uploaded zip, so you can see at a glance which plugin or theme folder a release installs into. It shows a dash when the zip has no single top folder.
+
 = 0.1.05 =
-* Fixed Plugin Release
+* Maintenance release: no code changes. The version was raised to match KeyLion Pro 0.1.05.
 
 = 0.1.04 =
-* Fixed Plugin Release
+* Fix: a release zip whose top folder differs from the product's earlier releases (or from the plugin path or theme folder set on the product) is now refused with a clear message, so it can no longer install as a second plugin next to the original.
+* Change: the upload review screen runs the same folder check before anything is published.
 
 = 0.1.03 =
 * New: keylion_before_notices action, so add-ons can show a notice bar at the top of KeyLion screens.
+* Change: the tiers editor on the product screen is laid out in an aligned four-column grid with full-width fields, and stacks into one column on narrow screens.
+* Change: the generator add and edit form uses an aligned grid instead of stacked fields of mixed widths.
 
 = 0.1.02 =
 * First Dev
@@ -65,6 +71,12 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 * First release.
 
 == Upgrade Notice ==
+
+= 0.1.06 =
+Adds a Name column to the Releases page, showing each zip's folder name.
+
+= 0.1.04 =
+Release uploads are now refused when the zip folder does not match the product's earlier releases.
 
 = 0.1.03 =
 Adds a hook that lets KeyLion Pro show its activation reminder inside KeyLion screens.
