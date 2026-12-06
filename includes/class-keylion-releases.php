@@ -288,14 +288,23 @@ class KeyLion_Releases {
 	public static function delete( $version_id ) {
 		global $wpdb;
 		$row = self::get( $version_id );
-		if ( ! $row || $row['is_current'] ) {
+		if ( ! $row ) {
 			return false;
 		}
 		$file = self::file_of( $row );
 		if ( is_file( $file ) ) {
 			wp_delete_file( $file );
 		}
-		$wpdb->delete( KeyLion_DB::t( 'versions' ), array( 'id' => (int) $row['id'] ), array( '%d' ) ); // phpcs:ignore WordPress.DB
+		$table = KeyLion_DB::t( 'versions' );
+		$wpdb->delete( $table, array( 'id' => (int) $row['id'] ), array( '%d' ) ); // phpcs:ignore WordPress.DB
+		KeyLion_Logger::log( 'info', 'release', 'Version deleted: ' . $row['version'], array( 'product_id' => (int) $row['product_id'] ) );
+		if ( $row['is_current'] ) {
+			// The newest remaining version takes over, so sites are never offered a deleted release.
+			$next = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . $table . ' WHERE product_id = %d ORDER BY id DESC LIMIT 1', (int) $row['product_id'] ) ); // phpcs:ignore WordPress.DB
+			if ( $next ) {
+				self::make_current( $next );
+			}
+		}
 		return true;
 	}
 

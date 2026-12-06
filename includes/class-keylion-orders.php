@@ -71,6 +71,8 @@ class KeyLion_Orders {
 			}
 			$product_id   = (int) $item->get_product_id();
 			$variation_id = (int) $item->get_variation_id();
+			$product_id   = KeyLion_Products::original_id( $product_id );
+			$variation_id = KeyLion_Products::original_id( $variation_id );
 			$lookup_id    = $variation_id ? $variation_id : $product_id;
 			$settings     = KeyLion_Products::get_settings( $lookup_id );
 			if ( empty( $settings['enabled'] ) ) {

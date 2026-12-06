@@ -109,8 +109,15 @@ class KeyLion_Releases_Admin {
 				echo '<td>' . esc_html( trim( ( $row['requires_wp'] ? 'WP ' . $row['requires_wp'] : '' ) . ' ' . ( $row['requires_php'] ? 'PHP ' . $row['requires_php'] : '' ) ) ) . '</td><td>';
 				if ( ! $row['is_current'] ) {
 					echo '<a class="kl-btn kl-btn--sm" data-kl-confirm="' . esc_attr__( 'Make this the current version? Sites will be offered it as their update.', 'keylion' ) . '" href="' . esc_url( KeyLion_Admin::action_url( 'release_current', array( 'id' => (int) $row['id'] ) ) ) . '">' . esc_html__( 'Roll back to this', 'keylion' ) . '</a> ';
-					echo '<a class="kl-btn kl-btn--sm kl-btn--danger" data-kl-confirm="' . esc_attr__( 'Delete this version and its file?', 'keylion' ) . '" href="' . esc_url( KeyLion_Admin::action_url( 'release_delete', array( 'id' => (int) $row['id'] ) ) ) . '">' . esc_html__( 'Delete', 'keylion' ) . '</a>';
 				}
+				if ( $row['is_current'] ) {
+					$delete_note = $total > 1
+						? __( 'Delete the current version and its file? The newest remaining version becomes current and sites will be offered it as their update.', 'keylion' )
+						: __( 'Delete the only version and its file? Sites will be offered no update until you upload a new one.', 'keylion' );
+				} else {
+					$delete_note = __( 'Delete this version and its file?', 'keylion' );
+				}
+				echo '<a class="kl-btn kl-btn--sm kl-btn--danger" data-kl-confirm="' . esc_attr( $delete_note ) . '" href="' . esc_url( KeyLion_Admin::action_url( 'release_delete', array( 'id' => (int) $row['id'] ) ) ) . '">' . esc_html__( 'Delete', 'keylion' ) . '</a>';
 				echo '</td></tr>';
 			}
 			echo '</tbody></table></div>';

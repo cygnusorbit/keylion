@@ -102,11 +102,29 @@ class KeyLion_Products {
 	}
 
 	/**
+	 * The original-language ID of a product or variation. With WPML a translation has its own ID, but
+	 * license settings and keys belong to the original. Without WPML the ID is returned unchanged.
+	 */
+	public static function original_id( $product_id ) {
+		$product_id = (int) $product_id;
+		if ( ! $product_id || ! has_filter( 'wpml_object_id' ) ) {
+			return $product_id;
+		}
+		$type    = get_post_type( $product_id );
+		$default = apply_filters( 'wpml_default_language', null );
+		if ( ! $type || ! $default ) {
+			return $product_id;
+		}
+		$original = apply_filters( 'wpml_object_id', $product_id, $type, true, $default );
+		return $original ? (int) $original : $product_id;
+	}
+
+	/**
 	 * Effective settings for a product or variation. A variation falls back to its parent's settings.
 	 * A product KeyLion does not manage comes back with enabled = 0.
 	 */
 	public static function get_settings( $product_id ) {
-		$product_id = (int) $product_id;
+		$product_id = self::original_id( $product_id );
 		$row        = self::row( $product_id );
 		$parent     = $row ? (int) $row['parent_id'] : self::parent_of( $product_id );
 		$base       = self::defaults();
@@ -224,7 +242,7 @@ class KeyLion_Products {
 		if ( ! $purchasable || ! is_object( $product ) || ! $product->is_type( 'variation' ) ) {
 			return $purchasable;
 		}
-		$prow = self::row( $product->get_parent_id() );
+		$prow = self::row( self::original_id( $product->get_parent_id() ) );
 		if ( ! $prow || 'archived' === $prow['status'] ) {
 			return $purchasable;
 		}
@@ -232,7 +250,7 @@ class KeyLion_Products {
 		if ( empty( $parent_settings['enabled'] ) ) {
 			return $purchasable;
 		}
-		$row = self::row( $product->get_id() );
+		$row = self::row( self::original_id( $product->get_id() ) );
 		if ( ! $row || in_array( $row['status'], array( 'needs_settings', 'archived' ), true ) ) {
 			return false;
 		}

@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.06
+Stable tag: 0.1.07
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,12 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 
 == Changelog ==
 
+= 0.1.07 =
+* New: multilingual stores. With WPML, a translated product or tier uses the original product's license settings and keys, so translated orders always get a key and translated tiers are not blocked from sale.
+* Feature set at this release (V1): a key for every paid order line, issued exactly once; keys in the order email, order note, thank-you page and My Account; products and tiers with their own activation limit, expiry and key format; generated or imported keys; per-site activations that customers can free themselves; a signed REST API to activate, deactivate, check and get the latest version; release management with version history and rollback; signed, short-lived download links; a WordPress client SDK; refunds, partial refunds and cancellations that update keys; shared-key detection; an activity log; add-on hooks; High-Performance Order Storage and block checkout support.
+
 = 0.1.06 =
+* New: any version on the Releases page can be deleted, including the current one. Deleting the current version makes the newest remaining version current, so sites are never offered a deleted release. Deleting the only version leaves the product with no update to serve until you upload a new zip.
 * New: Releases > Version history has a "Name" column before Version. It shows the folder name inside each uploaded zip, so you can see at a glance which plugin or theme folder a release installs into. It shows a dash when the zip has no single top folder.
 
 = 0.1.05 =
@@ -71,6 +76,9 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 * First release.
 
 == Upgrade Notice ==
+
+= 0.1.07 =
+Adds WPML support: translated products now use the original product's license settings. Keys, activations and releases are kept.
 
 = 0.1.06 =
 Adds a Name column to the Releases page, showing each zip's folder name.
