@@ -11,6 +11,9 @@ defined( 'ABSPATH' ) || exit;
 
 class KeyLion_Releases {
 
+	/** Add-ons check for this to know the release hooks (keylion_release_is_current, keylion_update_release) exist. */
+	const FILTERS = 1;
+
 	const LINK_TTL = 900; // A download link works for 15 minutes.
 
 	public static function boot() {
@@ -51,6 +54,11 @@ class KeyLion_Releases {
 	}
 
 	/* ---------------------------------------------------------------- records */
+
+	/** Minutes a customer site waits before asking this store for the latest version again (set on the Releases page). */
+	public static function update_wait() {
+		return max( 5, min( 1440, (int) get_option( 'keylion_update_wait', 15 ) ) );
+	}
 
 	public static function current_version( $product_id ) {
 		global $wpdb;
@@ -248,7 +256,11 @@ class KeyLion_Releases {
 			return new WP_Error( 'move_failed', __( 'The file could not be saved to the release folder.', 'keylion' ) );
 		}
 		$table = KeyLion_DB::t( 'versions' );
-		$wpdb->update( $table, array( 'is_current' => 0 ), array( 'product_id' => (int) $product_id ) ); // phpcs:ignore WordPress.DB
+		// A pre-release can ask not to become the version everyone is offered (the Betas add-on does).
+		$make_current = apply_filters( 'keylion_release_is_current', true, $info, (int) $product_id ) ? 1 : 0;
+		if ( $make_current ) {
+			$wpdb->update( $table, array( 'is_current' => 0 ), array( 'product_id' => (int) $product_id ) ); // phpcs:ignore WordPress.DB
+		}
 		$wpdb->insert( // phpcs:ignore WordPress.DB
 			$table,
 			array(
@@ -263,7 +275,7 @@ class KeyLion_Releases {
 				'tested_wp'    => $info['tested_wp'],
 				'uploaded_by'  => get_current_user_id(),
 				'uploaded_at'  => KeyLion_DB::now(),
-				'is_current'   => 1,
+				'is_current'   => $make_current,
 			)
 		);
 		$id = (int) $wpdb->insert_id;
@@ -282,6 +294,7 @@ class KeyLion_Releases {
 		$wpdb->update( $table, array( 'is_current' => 0 ), array( 'product_id' => (int) $row['product_id'] ) ); // phpcs:ignore WordPress.DB
 		$wpdb->update( $table, array( 'is_current' => 1 ), array( 'id' => (int) $row['id'] ) ); // phpcs:ignore WordPress.DB
 		KeyLion_Logger::log( 'info', 'release', 'Current version set: ' . $row['version'], array( 'product_id' => (int) $row['product_id'] ) );
+		do_action( 'keylion_release_current', (int) $row['id'], (int) $row['product_id'] );
 		return true;
 	}
 
@@ -298,6 +311,7 @@ class KeyLion_Releases {
 		$table = KeyLion_DB::t( 'versions' );
 		$wpdb->delete( $table, array( 'id' => (int) $row['id'] ), array( '%d' ) ); // phpcs:ignore WordPress.DB
 		KeyLion_Logger::log( 'info', 'release', 'Version deleted: ' . $row['version'], array( 'product_id' => (int) $row['product_id'] ) );
+		do_action( 'keylion_release_deleted', (int) $row['id'], (int) $row['product_id'] );
 		if ( $row['is_current'] ) {
 			// The newest remaining version takes over, so sites are never offered a deleted release.
 			$next = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . $table . ' WHERE product_id = %d ORDER BY id DESC LIMIT 1', (int) $row['product_id'] ) ); // phpcs:ignore WordPress.DB

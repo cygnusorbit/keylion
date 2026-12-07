@@ -137,19 +137,56 @@ class KeyLion_Admin {
 		do_action( 'keylion_header_actions', $slug );
 		echo '</div></div><hr class="wp-header-end" />';
 
-		echo '<nav class="kl-nav" aria-label="KeyLion">';
-		foreach ( $pages as $nav_slug => $page ) {
-			if ( ! empty( $page['hidden'] ) ) {
-				continue;
-			}
-			echo '<a href="' . esc_url( self::url( $nav_slug ) ) . '"' . ( $nav_slug === $slug ? ' class="is-current" aria-current="page"' : '' ) . '>' . esc_html( $page['title'] ) . '</a>';
-		}
-		echo '</nav>';
+		self::render_nav( $slug, $pages );
 
 		do_action( 'keylion_before_notices', $slug );
 		self::render_notices();
 		call_user_func( $pages[ $slug ]['cb'] );
 		echo '</div>';
+	}
+
+	/** Pages that belong to KeyLion itself. Any other visible page comes from an add-on. */
+	private static function own_slugs() {
+		return (array) apply_filters( 'keylion_own_nav_pages', array( 'dashboard', 'products', 'licenses', 'generators', 'releases', 'tools', 'logs', 'theme', 'settings', 'addons' ) );
+	}
+
+	/** One tab link. */
+	private static function nav_link( $nav_slug, $page, $current ) {
+		echo '<a href="' . esc_url( self::url( $nav_slug ) ) . '"' . ( $current ? ' class="is-current" aria-current="page"' : '' ) . '>' . esc_html( $page['title'] ) . '</a>';
+	}
+
+	/**
+	 * Main tab bar, plus a second row of add-on tabs under it. The second row shows on the Add-ons page and on
+	 * every add-on page. With no Add-ons page to open it from, add-on tabs stay in the main row.
+	 */
+	private static function render_nav( $slug, $pages ) {
+		$own = self::own_slugs();
+		$hub = isset( $pages['addons'] ) && empty( $pages['addons']['hidden'] );
+		$top = array();
+		$sub = array();
+		foreach ( $pages as $nav_slug => $page ) {
+			if ( ! empty( $page['hidden'] ) ) {
+				continue;
+			}
+			if ( $hub && ! in_array( $nav_slug, $own, true ) ) {
+				$sub[ $nav_slug ] = $page;
+			} else {
+				$top[ $nav_slug ] = $page;
+			}
+		}
+		$on_sub = isset( $sub[ $slug ] );
+		echo '<nav class="kl-nav" aria-label="KeyLion">';
+		foreach ( $top as $nav_slug => $page ) {
+			self::nav_link( $nav_slug, $page, $nav_slug === $slug || ( $on_sub && 'addons' === $nav_slug ) );
+		}
+		echo '</nav>';
+		if ( $sub && ( $on_sub || 'addons' === $slug ) ) {
+			echo '<nav class="kl-nav kl-nav--sub" aria-label="' . esc_attr__( 'KeyLion add-ons', 'keylion' ) . '">';
+			foreach ( $sub as $nav_slug => $page ) {
+				self::nav_link( $nav_slug, $page, $nav_slug === $slug );
+			}
+			echo '</nav>';
+		}
 	}
 
 	/** True on KeyLion screens when the full-screen layout is on (Theme > Full-screen layout). */

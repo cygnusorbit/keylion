@@ -2,10 +2,10 @@
 Contributors: keylion
 Tags: license keys, woocommerce, software licensing, activation, updates
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.1.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.07
+Stable tag: 0.1.08
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,19 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 
 == Changelog ==
 
+= 0.1.08 =
+* New: two hooks for add-ons that offer pre-release versions. keylion_release_is_current lets an add-on keep a new upload from becoming the current release, and keylion_update_release lets it offer a different version to a license (for example a beta it opted in to). Nothing changes unless an add-on uses them. The KeyLion Betas add-on needs this release.
+* Fix: add-on pages: text inside table cards now has side padding, long dropdown labels fit, sub-headings in table cards are styled, and the Save row has the same spacing as a card.
+* Change: add-on pages (All Access, Upgrades, Reports and the rest) now sit in a second row of tabs under the main tab bar. The row shows on the Add-ons page and on every add-on page.
+
 = 0.1.07 =
+* Fix: the client SDK (sdk/keylion-sdk.php) no longer offers an older version as an update. It compares the store's version with the installed one.
+* Fix: the client SDK can update a plugin on the same site that runs your store. The file is downloaded and checked before WordPress enters maintenance mode.
+* Change: the client SDK now says why an update could not be downloaded (no key saved, license not active, store refused, store in maintenance) instead of always blaming the license.
+* New: the client SDK refreshes when you click "Check again" on Dashboard > Updates, and has a form() method so a plugin can show the license form inside its own screen.
+* Change: tested with WordPress 7.1.5 and WooCommerce 11.3.
+* New: rolling back to a version or deleting one now tells add-ons on the same site (KeyLion Pro uses this to refresh its update notice at once).
+* New: KeyLion > Releases has an "Update check wait time" setting (5 minutes to 24 hours, default 15). Customer sites running KeyLion Pro 0.1.09 or later wait this long before asking your store for the latest version again.
 * New: multilingual stores. With WPML, a translated product or tier uses the original product's license settings and keys, so translated orders always get a key and translated tiers are not blocked from sale.
 * Feature set at this release (V1): a key for every paid order line, issued exactly once; keys in the order email, order note, thank-you page and My Account; products and tiers with their own activation limit, expiry and key format; generated or imported keys; per-site activations that customers can free themselves; a signed REST API to activate, deactivate, check and get the latest version; release management with version history and rollback; signed, short-lived download links; a WordPress client SDK; refunds, partial refunds and cancellations that update keys; shared-key detection; an activity log; add-on hooks; High-Performance Order Storage and block checkout support.
 
@@ -77,8 +89,11 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 
 == Upgrade Notice ==
 
+= 0.1.08 =
+Add-on pages move to a second row of tabs under the main tab bar. Nothing else changes.
+
 = 0.1.07 =
-Adds WPML support: translated products now use the original product's license settings. Keys, activations and releases are kept.
+Copy the new sdk/keylion-sdk.php into the plugins you sell to get the update fixes. Adds WPML support (translated products use the original product's license settings) and an update check wait time setting on KeyLion > Releases. Keys, activations and releases are kept.
 
 = 0.1.06 =
 Adds a Name column to the Releases page, showing each zip's folder name.

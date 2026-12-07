@@ -37,6 +37,9 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 		/** @var string */
 		private $opt;
 
+		/** @var string Why the last update lookup came back empty. Shown instead of a guess. */
+		private $last_error = '';
+
 		public function __construct( $cfg ) {
 			$this->cfg      = wp_parse_args(
 				$cfg,
@@ -60,7 +63,15 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 			add_filter( 'pre_set_site_transient_update_plugins', array( $this, 'inject_update' ) );
 			add_filter( 'plugins_api', array( $this, 'plugin_info' ), 20, 3 );
 			add_filter( 'upgrader_pre_download', array( $this, 'fresh_download' ), 10, 3 );
+			// Fetch the file before WordPress enters maintenance mode (see stage_update()).
+			add_action( 'wp_ajax_update-plugin', array( $this, 'stage_update' ), 1 );
+			add_action( 'load-update.php', array( $this, 'stage_update' ), 1 );
 			add_action( 'admin_init', array( $this, 'maybe_check' ) );
+			// "Check again" on Dashboard > Updates, and release changes on a store that runs this plugin.
+			add_action( 'load-update-core.php', array( $this, 'refresh_on_check_again' ), 1 );
+			foreach ( array( 'keylion_release_published', 'keylion_release_current', 'keylion_release_deleted' ) as $hook ) {
+				add_action( $hook, array( $this, 'forget_latest' ) );
+			}
 		}
 
 		/* ---------------------------------------------------------------- state */
@@ -119,8 +130,19 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 				return $result;
 			}
 			$raw = json_decode( wp_remote_retrieve_body( $result ), true );
+			if ( is_array( $raw ) && empty( $raw['payload'] ) && ! empty( $raw['code'] ) && ! empty( $raw['message'] ) ) {
+				// The store refused before it could sign (route off, HTTPS required, rate limited).
+				return new WP_Error( 'keylion_server_' . sanitize_key( (string) $raw['code'] ), sanitize_text_field( (string) $raw['message'] ) );
+			}
 			if ( ! is_array( $raw ) || empty( $raw['payload'] ) || empty( $raw['signature'] ) ) {
-				return new WP_Error( 'keylion_unsigned', __( 'The license server sent an answer that could not be verified.', 'keylion' ) );
+				return new WP_Error(
+					'keylion_unsigned',
+					sprintf(
+						/* translators: %d: HTTP status code */
+						__( 'The license server sent an answer that could not be verified (HTTP %d).', 'keylion' ),
+						(int) wp_remote_retrieve_response_code( $result )
+					) . ( 503 === (int) wp_remote_retrieve_response_code( $result ) ? ' ' . __( 'The store site was in maintenance mode or unavailable. Try the update again in a minute.', 'keylion' ) : '' )
+				);
 			}
 			if ( ! $this->verify( $raw['payload'], $raw['signature'] ) ) {
 				return new WP_Error( 'keylion_bad_signature', __( 'The license server answer failed its signature check.', 'keylion' ) );
@@ -156,6 +178,9 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 		/* ---------------------------------------------------------- license page */
 
 		public function menu() {
+			if ( empty( $this->cfg['menu'] ) ) {
+				return; // The plugin shows the license form inside its own screen.
+			}
 			add_submenu_page(
 				$this->cfg['menu'],
 				$this->cfg['name'],
@@ -193,7 +218,39 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 			echo '</form></div>';
 		}
 
+		/**
+		 * The license form, for plugins that show it inside their own screen.
+		 * $return is the admin address to come back to after activating or deactivating.
+		 */
+		public function form( $return = '' ) {
+			$s      = $this->state();
+			$active = 'active' === $s['status'];
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="kl-sdk-form">';
+			echo '<p><strong>' . esc_html__( 'Status', 'keylion' ) . ':</strong> ' . esc_html( $active ? __( 'Active', 'keylion' ) : ucfirst( $s['status'] ) );
+			if ( $active && $s['expires'] ) {
+				echo ' &middot; ' . esc_html( 'lifetime' === $s['expires'] ? __( 'Lifetime', 'keylion' ) : sprintf( /* translators: %s: date */ __( 'Expires %s', 'keylion' ), wp_date( get_option( 'date_format' ), strtotime( $s['expires'] ) ) ) );
+			}
+			echo '</p>';
+			if ( $active ) {
+				echo '<p><strong>' . esc_html__( 'License key', 'keylion' ) . ':</strong> <code>' . esc_html( str_repeat( '•', 12 ) . substr( $s['key'], -4 ) ) . '</code></p>';
+			} else {
+				echo '<p><label for="kl-sdk-key-inline"><strong>' . esc_html__( 'License key', 'keylion' ) . '</strong></label></p>';
+				echo '<p><input type="text" id="kl-sdk-key-inline" name="license_key" class="kl-input" autocomplete="off" required style="max-width:420px;width:100%" /></p>';
+			}
+			echo '<input type="hidden" name="action" value="' . esc_attr( $this->action( $active ? 'deactivate' : 'activate' ) ) . '" />';
+			echo '<input type="hidden" name="kl_return" value="' . esc_url( $return ) . '" />';
+			wp_nonce_field( $this->action( $active ? 'deactivate' : 'activate' ) );
+			echo '<button type="submit" class="kl-btn ' . ( $active ? '' : 'kl-btn--primary' ) . '">' . esc_html( $active ? __( 'Deactivate on this site', 'keylion' ) : __( 'Activate', 'keylion' ) ) . '</button>';
+			echo '</form>';
+		}
+
 		private function back( $ok, $message ) {
+			// Nonce and capability were checked by the handler that called us.
+			$return = isset( $_POST['kl_return'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['kl_return'] ) ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+			if ( '' !== $return ) {
+				wp_safe_redirect( add_query_arg( array( 'kl_ok' => $ok ? 1 : 0, 'kl_msg' => rawurlencode( $message ) ), $return ) );
+				exit;
+			}
 			wp_safe_redirect( add_query_arg( array( 'page' => 'keylion-sdk-' . md5( $this->basename ), 'kl_ok' => $ok ? 1 : 0, 'kl_msg' => rawurlencode( $message ) ), admin_url( $this->cfg['menu'] ) ) );
 			exit;
 		}
@@ -265,20 +322,48 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 
 		/* -------------------------------------------------------------- updates */
 
+		/** WordPress's own "Check again" (Dashboard > Updates) must also drop our stored answer. */
+		public function refresh_on_check_again() {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress core's own "Check again" link carries no nonce.
+			if ( isset( $_GET['force-check'] ) && current_user_can( 'update_plugins' ) ) {
+				delete_site_transient( $this->opt . '_latest' );
+			}
+		}
+
+		/** A release changed on a store that runs this plugin too: forget the old answer so the notice shows at once. */
+		public function forget_latest() {
+			delete_site_transient( $this->opt . '_latest' );
+			delete_site_transient( 'update_plugins' );
+		}
+
 		private function latest() {
 			$cache = get_site_transient( $this->opt . '_latest' );
-			if ( is_array( $cache ) ) {
+			if ( is_array( $cache ) && isset( $cache['client_version'] ) && (string) $cache['client_version'] === (string) $this->cfg['version'] ) {
 				return $cache;
 			}
-			$s = $this->state();
-			if ( '' === $s['key'] || 'active' !== $s['status'] ) {
+			$this->last_error = '';
+			$s                = $this->state();
+			if ( '' === $s['key'] ) {
+				$this->last_error = __( 'No license key is saved on this site.', 'keylion' );
+				return array();
+			}
+			if ( 'active' !== $s['status'] ) {
+				/* translators: %s: license status */
+				$this->last_error = sprintf( __( 'The license on this site is not active (status: %s).', 'keylion' ), $s['status'] );
 				return array();
 			}
 			$data = $this->call( 'version' );
-			if ( is_wp_error( $data ) || empty( $data['success'] ) ) {
+			if ( is_wp_error( $data ) ) {
+				$this->last_error = $data->get_error_message();
 				return array();
 			}
-			set_site_transient( $this->opt . '_latest', $data, 6 * HOUR_IN_SECONDS );
+			if ( empty( $data['success'] ) ) {
+				$this->last_error = ! empty( $data['message'] ) ? (string) $data['message'] : ( ! empty( $data['code'] ) ? (string) $data['code'] : __( 'The license server refused the request.', 'keylion' ) );
+				return array();
+			}
+			$data['client_version'] = (string) $this->cfg['version']; // The cached answer is only valid for this installed version.
+			$wait = isset( $data['cache_minutes'] ) ? max( 5, min( 1440, (int) $data['cache_minutes'] ) ) : 15; // The store decides how long to wait.
+			set_site_transient( $this->opt . '_latest', $data, $wait * MINUTE_IN_SECONDS );
 			return $data;
 		}
 
@@ -301,7 +386,7 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 				'requires'     => isset( $data['requires'] ) ? $data['requires'] : '',
 				'requires_php' => isset( $data['requires_php'] ) ? $data['requires_php'] : '',
 			);
-			if ( ! empty( $data['update'] ) ) {
+			if ( version_compare( (string) $data['version'], (string) $this->cfg['version'], '>' ) ) {
 				$transient->response[ $this->basename ] = $item;
 			} else {
 				$transient->no_update[ $this->basename ] = $item;
@@ -337,11 +422,31 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 			if ( 'keylion-sdk://' . $this->basename !== $package ) {
 				return $reply;
 			}
+			$staged = get_site_transient( $this->opt . '_staged' );
+			delete_site_transient( $this->opt . '_staged' );
+			if ( is_array( $staged ) && ! empty( $staged['file'] ) && is_readable( $staged['file'] ) && hash_equals( (string) $staged['checksum'], hash_file( 'sha256', $staged['file'] ) ) ) {
+				return $staged['file']; // Fetched and verified before maintenance mode began.
+			}
 			delete_site_transient( $this->opt . '_latest' );
 			$data = $this->latest();
 			if ( empty( $data['download_url'] ) || empty( $data['checksum'] ) ) {
-				return new WP_Error( 'keylion_no_download', __( 'Your license does not include this update.', 'keylion' ) );
+				if ( '' !== $this->last_error ) {
+					$why = $this->last_error;
+				} elseif ( ! empty( $data['message'] ) ) {
+					$why = (string) $data['message'];
+				} elseif ( ! empty( $data['download_url'] ) ) {
+					$why = __( 'The store has no checksum saved for this release.', 'keylion' );
+				} else {
+					$why = __( 'Your license does not include this update.', 'keylion' );
+				}
+				/* translators: %s: reason the update could not be downloaded */
+				return new WP_Error( 'keylion_no_download', sprintf( __( 'Could not get the update: %s', 'keylion' ), $why ) );
 			}
+			return $this->download_verified( $data );
+		}
+
+		/** Download the release and check it against the signed SHA-256. Returns the temp file or a WP_Error. */
+		private function download_verified( $data ) {
 			if ( ! function_exists( 'download_url' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/file.php';
 			}
@@ -354,6 +459,52 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 				return new WP_Error( 'keylion_checksum', __( 'The downloaded update did not match its checksum and was discarded.', 'keylion' ) );
 			}
 			return $file;
+		}
+
+		/** Is the current admin request an update of THIS plugin, sent by someone allowed to do it? */
+		private function update_requested() {
+			if ( ! current_user_can( 'update_plugins' ) ) {
+				return false;
+			}
+			// phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput
+			if ( wp_doing_ajax() ) {
+				$plugin = isset( $_REQUEST['plugin'] ) ? wp_unslash( $_REQUEST['plugin'] ) : '';
+				return $this->basename === $plugin && isset( $_REQUEST['_ajax_nonce'] ) && wp_verify_nonce( wp_unslash( $_REQUEST['_ajax_nonce'] ), 'updates' );
+			}
+			$action = isset( $_REQUEST['action'] ) ? wp_unslash( $_REQUEST['action'] ) : '';
+			$nonce  = isset( $_REQUEST['_wpnonce'] ) ? wp_unslash( $_REQUEST['_wpnonce'] ) : '';
+			if ( 'upgrade-plugin' === $action ) {
+				$plugin = isset( $_REQUEST['plugin'] ) ? wp_unslash( $_REQUEST['plugin'] ) : '';
+				return $this->basename === $plugin && wp_verify_nonce( $nonce, 'upgrade-plugin_' . $this->basename );
+			}
+			if ( 'update-selected' === $action ) {
+				$checked = isset( $_REQUEST['plugins'] ) ? explode( ',', (string) wp_unslash( $_REQUEST['plugins'] ) ) : ( isset( $_POST['checked'] ) ? (array) wp_unslash( $_POST['checked'] ) : array() );
+				return in_array( $this->basename, $checked, true ) && ( wp_verify_nonce( $nonce, 'bulk-update-plugins' ) || wp_verify_nonce( $nonce, 'bulk-plugins' ) );
+			}
+			// phpcs:enable
+			return false;
+		}
+
+		/**
+		 * Runs at the very start of an update request, before WordPress turns maintenance mode on.
+		 * On a site that is also the store, maintenance mode would block the store's own REST route
+		 * and download link, so the signed link is fetched and the file downloaded and verified here.
+		 */
+		public function stage_update() {
+			if ( ! $this->update_requested() ) {
+				return;
+			}
+			delete_site_transient( $this->opt . '_staged' );
+			delete_site_transient( $this->opt . '_latest' );
+			$data = $this->latest();
+			if ( empty( $data['download_url'] ) || empty( $data['checksum'] ) ) {
+				return; // fresh_download() reports the reason.
+			}
+			$file = $this->download_verified( $data );
+			if ( is_wp_error( $file ) ) {
+				return;
+			}
+			set_site_transient( $this->opt . '_staged', array( 'file' => $file, 'checksum' => (string) $data['checksum'] ), 15 * MINUTE_IN_SECONDS );
 		}
 	}
 

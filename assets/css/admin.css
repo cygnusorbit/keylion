@@ -19,6 +19,34 @@
 .kl-nav a:hover { color: var(--kl-ink); background: var(--kl-bg); }
 .kl-nav a:focus { outline: 0; box-shadow: 0 0 0 3px var(--kl-ring); }
 .kl-nav a.is-current { background: var(--kl-secondary); color: var(--kl-ink); }
+/* Second row: add-on tabs, attached under the main bar. */
+.kl-nav--sub { margin-top: -12px; padding: 3px; background: var(--kl-bg); box-shadow: none; }
+.kl-nav--sub a { padding: 5px 12px; font-size: 12.5px; }
+.kl-nav--sub a.is-current { background: var(--kl-card); box-shadow: var(--kl-shadow); }
+
+/* Add-on page polish: nothing touches a card edge. */
+.kl-wrap .kl-card--table > p,
+.kl-wrap .kl-card--table > .kl-muted,
+.kl-wrap .kl-card--table > .kl-desc { margin: 0; padding: 12px 20px; line-height: 1.5; }
+.kl-wrap .kl-card--table > .kl-table-wrap + p,
+.kl-wrap .kl-card--table > .kl-table-wrap + .kl-muted { border-top: 1px solid var(--kl-border); }
+.kl-wrap .kl-card--table > h3,
+.kl-wrap .kl-card--table > h4 { margin: 0; padding: 16px 20px 10px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--kl-ink); }
+.kl-wrap .kl-card--table > .kl-table-wrap + h3,
+.kl-wrap .kl-card--table > .kl-table-wrap + h4 { border-top: 1px solid var(--kl-border); }
+.kl-wrap .kl-select { width: auto; min-width: 240px; max-width: 100%; }
+.kl-wrap .kl-actions-end { margin: 0 0 20px; }
+.kl-wrap .kl-subcard { margin: 0 0 16px; padding: 16px 20px; border: 1px solid var(--kl-border); border-radius: var(--kl-radius); background: var(--kl-bg); }
+.kl-wrap .kl-subcard > h3 { margin: 0 0 12px; padding: 0; font-size: 14px; font-weight: 600; color: var(--kl-ink); }
+.kl-wrap .kl-subcard > .kl-field:last-child { margin-bottom: 0; }
+.kl-wrap .kl-card .kl-setting { padding: 16px 0; border-top: 1px solid var(--kl-border); }
+.kl-wrap .kl-card .kl-card__title + .kl-setting { border-top: 0; padding-top: 4px; }
+.kl-wrap .kl-card .kl-setting > .kl-field { margin: 0; }
+.kl-wrap .kl-card .kl-setting:last-child { padding-bottom: 4px; }
+.kl-wrap .kl-toggle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px 24px; margin: 0 0 4px; }
+.kl-wrap .kl-toggle-grid > .kl-field { margin: 0; }
+.kl-wrap .kl-toggle-grid .kl-desc { font-size: 11px; }
+.kl-wrap .kl-toggle-grid__label { margin: 16px 0 10px; padding-top: 14px; border-top: 1px solid var(--kl-border); font-size: 13px; font-weight: 600; color: var(--kl-ink); }
 
 .kl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 20px; }
 .kl-stat { padding: 18px 20px; border: 1px solid var(--kl-border); border-radius: var(--kl-radius-lg); background: var(--kl-card); box-shadow: var(--kl-shadow); }

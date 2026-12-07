@@ -22,7 +22,7 @@ foreach ( array( 'licenses', 'activations', 'products', 'generators', 'versions'
 	$wpdb->query( 'DROP TABLE IF EXISTS `' . esc_sql( $wpdb->prefix . 'keylion_' . $keylion_table ) . '`' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 }
 
-foreach ( array( 'keylion_settings', 'keylion_theme', 'keylion_db_version', 'keylion_secret', 'keylion_sign_secret', 'keylion_sign_public' ) as $keylion_option ) {
+foreach ( array( 'keylion_settings', 'keylion_theme', 'keylion_db_version', 'keylion_secret', 'keylion_sign_secret', 'keylion_sign_public', 'keylion_update_wait' ) as $keylion_option ) {
 	delete_option( $keylion_option );
 }
 

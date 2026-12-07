@@ -1,4 +1,35 @@
+# macOS / Windows
 .DS_Store
+**/.DS_Store
+Thumbs.db
+
+# KeyLion working files
 .patch-backups/
-node_modules/
+_to_delete/
 *.zip
+/zi??????
+
+# Backups and patch leftovers
+*.bak
+*.bak2
+*.orig
+*.rej
+*.pre0*
+*.superseded
+*.tmp
+*.swp
+*~
+
+# Python and Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Local settings, secrets and logs
+.env
+.env.*
+*.log
+*.pem
+*.key
+.idea/
+.vscode/

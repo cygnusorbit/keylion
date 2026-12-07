@@ -270,6 +270,8 @@ class KeyLion_Rest {
 		$asked   = (int) self::param( $request, 'product_id' );
 		$target  = ( $asked && in_array( $asked, self::covered_ids( $license ), true ) ) ? $asked : (int) $license['product_id'];
 		$current = method_exists( 'KeyLion_Releases', 'current_version' ) ? KeyLion_Releases::current_version( $target ) : null;
+		// An add-on may offer this license a different version (for example a beta it opted in to).
+		$current = apply_filters( 'keylion_update_release', $current, $target, $license, $activation );
 		if ( ! $current ) {
 			return self::reply( array( 'success' => true, 'update' => false, 'license' => KeyLion_Licenses::summary( $license ) ), $request );
 		}
@@ -285,6 +287,7 @@ class KeyLion_Rest {
 			'tested'       => $current['tested_wp'],
 			'changelog'    => wp_kses_post( (string) $current['changelog'] ),
 			'checksum'     => $current['checksum'],
+			'cache_minutes' => KeyLion_Releases::update_wait(),
 			'license'      => KeyLion_Licenses::summary( $license ),
 		);
 		if ( KeyLion_Releases::may_download( $license, $current ) ) {

@@ -12,7 +12,7 @@ class KeyLion_Releases_Admin {
 	public static function boot() {
 		add_filter( 'keylion_admin_pages', array( __CLASS__, 'register_page' ) );
 		add_filter( 'keylion_notice_messages', array( __CLASS__, 'messages' ) );
-		foreach ( array( 'release_upload', 'release_confirm', 'release_cancel', 'release_current', 'release_delete' ) as $action ) {
+		foreach ( array( 'release_upload', 'release_confirm', 'release_cancel', 'release_current', 'release_delete', 'release_wait' ) as $action ) {
 			add_action( 'admin_post_keylion_' . $action, array( __CLASS__, 'handle_' . $action ) );
 		}
 	}
@@ -22,6 +22,7 @@ class KeyLion_Releases_Admin {
 		$m['release_current'] = __( 'That version is now the current release.', 'keylion' );
 		$m['release_removed'] = __( 'Version removed.', 'keylion' );
 		$m['release_cancel']  = __( 'Upload cancelled.', 'keylion' );
+		$m['release_wait']    = __( 'Update check wait time saved.', 'keylion' );
 		return $m;
 	}
 
@@ -76,6 +77,13 @@ class KeyLion_Releases_Admin {
 			echo '<option value="' . (int) $id . '"' . selected( $product_id, $id, false ) . '>' . esc_html( $name ) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		echo '</select></form></div>';
+
+		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Update check wait time', 'keylion' ) . '</h2>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		KeyLion_Admin::nonce_fields( 'release_wait' );
+		echo '<input type="hidden" name="product_id" value="' . (int) $product_id . '" />';
+		KeyLion_UI::input( 'update_wait', KeyLion_Releases::update_wait(), __( 'Minutes between update checks', 'keylion' ), __( 'How long a customer site waits before asking this store for the latest version again. From 5 to 1440 minutes (24 hours). It applies to every product. KeyLion Pro 0.1.09 and later follow it; older versions use their own built-in wait.', 'keylion' ), array( 'type' => 'number', 'min' => 5, 'max' => 1440, 'step' => 1, 'small' => true, 'required' => true ) );
+		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save', 'keylion' ) . '</button></form></div>';
 
 		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Upload a new version', 'keylion' ) . '</h2>';
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
@@ -220,6 +228,16 @@ class KeyLion_Releases_Admin {
 			wp_delete_file( $pending['file'] );
 		}
 		self::back( $pending ? $pending['product_id'] : 0, array( 'kl_notice' => 'release_cancel' ) );
+	}
+
+	public static function handle_release_wait() {
+		KeyLion_Admin::verify( 'release_wait' );
+		// phpcs:disable WordPress.Security.NonceVerification -- verified in KeyLion_Admin::verify() above.
+		$minutes    = isset( $_POST['update_wait'] ) ? (int) $_POST['update_wait'] : 15;
+		$product_id = isset( $_POST['product_id'] ) ? (int) $_POST['product_id'] : 0;
+		// phpcs:enable
+		update_option( 'keylion_update_wait', max( 5, min( 1440, $minutes ) ), false );
+		self::back( $product_id, array( 'kl_notice' => 'release_wait' ) );
 	}
 
 	public static function handle_release_current() {
