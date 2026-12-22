@@ -47,6 +47,7 @@ final class KeyLion_Plugin {
 			'KeyLion_Licenses',
 			'KeyLion_Orders',
 			'KeyLion_Products',
+			'KeyLion_Product_Groups',
 			'KeyLion_Releases',
 			'KeyLion_Rest',
 			'KeyLion_Abuse',

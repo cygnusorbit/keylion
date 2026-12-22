@@ -1,0 +1,8 @@
+.kl-wrap .kl-table .kl-group__head th { padding: 0; text-align: left; background: #e2e4ea; border-top: 1px solid var(--kl-border); }
+.kl-wrap .kl-group__btn { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 12px 20px; border: 0; background: transparent; color: var(--kl-ink); font: inherit; font-weight: 600; text-align: left; text-transform: none; letter-spacing: normal; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.kl-wrap .kl-group__btn:focus-visible { outline: 2px solid var(--kl-primary); outline-offset: -2px; }
+.kl-wrap .kl-group__arrow { width: 7px; height: 7px; border-right: 2px solid var(--kl-ink); border-bottom: 2px solid var(--kl-ink); transform: rotate(45deg); }
+.kl-wrap .kl-group__count { padding: 1px 8px; border: 1px solid var(--kl-border); border-radius: 999px; background: #fff; color: var(--kl-ink); font-size: 11px; }
+.kl-wrap .kl-group.is-collapsed .kl-group__arrow { transform: rotate(-45deg); }
+.kl-wrap .kl-group.is-collapsed > tr:not(.kl-group__head) { display: none; }
+.rtl .kl-wrap .kl-table .kl-group__head th, .rtl .kl-wrap .kl-group__btn { text-align: right; }

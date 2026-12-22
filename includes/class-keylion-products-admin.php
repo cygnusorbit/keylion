@@ -54,11 +54,7 @@ class KeyLion_Products_Admin {
 		echo '<div class="kl-card kl-card--table"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Products', 'keylion' ) . '</h2><span class="kl-muted kl-card__sub">' . esc_html__( 'Products you sell with license keys. KeyLion creates and keeps the WooCommerce product in sync.', 'keylion' ) . '</span>';
 		echo '<a class="kl-btn kl-btn--primary" href="' . esc_url( KeyLion_Admin::url( 'product' ) ) . '">' . esc_html__( 'Add product', 'keylion' ) . '</a></div>';
 
-		$rows  = KeyLion_Products::managed();
-		$total = count( (array) $rows );
-		$per   = KeyLion_UI::per_page( 20 );
-		$page  = KeyLion_UI::clamp_page( KeyLion_UI::page_number(), $total, $per );
-		$rows  = KeyLion_UI::slice( $rows, $page, $per );
+		$rows = KeyLion_Products::managed();
 		if ( ! $rows ) {
 			KeyLion_UI::empty_state( __( 'No products yet. Add your first one to start selling keys.', 'keylion' ) );
 			echo '</div>';
@@ -68,26 +64,29 @@ class KeyLion_Products_Admin {
 		foreach ( array( __( 'Product', 'keylion' ), __( 'Type', 'keylion' ), __( 'Price', 'keylion' ), __( 'Keys sold', 'keylion' ), __( 'Latest version', 'keylion' ), '' ) as $heading ) {
 			echo '<th>' . esc_html( $heading ) . '</th>';
 		}
-		echo '</tr></thead><tbody>';
-		foreach ( $rows as $row ) {
-			$product = wc_get_product( $row['product_id'] );
-			if ( ! $product ) {
-				continue;
+		echo '</tr></thead>';
+		foreach ( KeyLion_Product_Groups::group( $rows ) as $group ) {
+		KeyLion_Product_Groups::open( $group, 6 );
+			foreach ( $group['rows'] as $row ) {
+				$product = wc_get_product( $row['product_id'] );
+				if ( ! $product ) {
+					continue;
+				}
+				$sold    = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . KeyLion_DB::t( 'licenses' ) . ' WHERE product_id = %d', (int) $row['product_id'] ) ); // phpcs:ignore WordPress.DB
+				$version = class_exists( 'KeyLion_Releases', false ) ? KeyLion_Releases::current_version( $row['product_id'] ) : null;
+				echo '<tr><td><strong>' . esc_html( $product->get_name() ) . '</strong></td>';
+				echo '<td>' . esc_html( $product->is_type( 'variable' ) ? __( 'Tiers', 'keylion' ) : __( 'Single price', 'keylion' ) ) . '</td>';
+				echo '<td>' . wp_kses_post( $product->get_price_html() ) . '</td>';
+				echo '<td>' . esc_html( number_format_i18n( $sold ) ) . '</td>';
+				echo '<td>' . ( $version ? esc_html( $version['version'] ) : '&mdash;' ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<a class="kl-btn kl-btn--sm" href="' . esc_url( KeyLion_Admin::url( 'product', array( 'id' => (int) $row['product_id'] ) ) ) . '">' . esc_html__( 'Edit', 'keylion' ) . '</a> ';
+				echo '<a class="kl-btn kl-btn--sm" href="' . esc_url( get_edit_post_link( $row['product_id'], 'raw' ) ) . '">' . esc_html__( 'Open in WooCommerce', 'keylion' ) . '</a> ';
+				echo '<a class="kl-btn kl-btn--sm kl-btn--danger" data-kl-confirm="' . esc_attr__( 'Archive this product? It is hidden from the shop. Keys already sold keep working.', 'keylion' ) . '" href="' . esc_url( KeyLion_Admin::action_url( 'product_archive', array( 'id' => (int) $row['product_id'] ) ) ) . '">' . esc_html__( 'Archive', 'keylion' ) . '</a>';
+				echo '</td></tr>';
 			}
-			$sold    = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . KeyLion_DB::t( 'licenses' ) . ' WHERE product_id = %d', (int) $row['product_id'] ) ); // phpcs:ignore WordPress.DB
-			$version = class_exists( 'KeyLion_Releases', false ) ? KeyLion_Releases::current_version( $row['product_id'] ) : null;
-			echo '<tr><td><strong>' . esc_html( $product->get_name() ) . '</strong></td>';
-			echo '<td>' . esc_html( $product->is_type( 'variable' ) ? __( 'Tiers', 'keylion' ) : __( 'Single price', 'keylion' ) ) . '</td>';
-			echo '<td>' . wp_kses_post( $product->get_price_html() ) . '</td>';
-			echo '<td>' . esc_html( number_format_i18n( $sold ) ) . '</td>';
-			echo '<td>' . ( $version ? esc_html( $version['version'] ) : '&mdash;' ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput
-			echo '<a class="kl-btn kl-btn--sm" href="' . esc_url( KeyLion_Admin::url( 'product', array( 'id' => (int) $row['product_id'] ) ) ) . '">' . esc_html__( 'Edit', 'keylion' ) . '</a> ';
-			echo '<a class="kl-btn kl-btn--sm" href="' . esc_url( get_edit_post_link( $row['product_id'], 'raw' ) ) . '">' . esc_html__( 'Open in WooCommerce', 'keylion' ) . '</a> ';
-			echo '<a class="kl-btn kl-btn--sm kl-btn--danger" data-kl-confirm="' . esc_attr__( 'Archive this product? It is hidden from the shop. Keys already sold keep working.', 'keylion' ) . '" href="' . esc_url( KeyLion_Admin::action_url( 'product_archive', array( 'id' => (int) $row['product_id'] ) ) ) . '">' . esc_html__( 'Archive', 'keylion' ) . '</a>';
-			echo '</td></tr>';
+		echo '</tbody>';
 		}
-		echo '</tbody></table></div>';
-		KeyLion_UI::pager( $total, $page, $per );
+		echo '</table></div>';
 		echo '</div>';
 	}
 

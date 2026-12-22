@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.09
+Stable tag: 0.1.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,10 @@ In your database, encrypted. Add a `KEYLION_SECRET` constant to wp-config.php to
 Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is plain, readable code.
 
 == Changelog ==
+
+= 0.1.10 =
+* New: the Products screen groups your products by WooCommerce product category. Click a category to collapse it; your browser remembers which ones you closed.
+* Change: the Products screen lists all products on one page, so a category is never split.
 
 = 0.1.09 =
 * Fix: publishing a pre-release version now says it was saved and is not the current release, instead of saying it is the current release.
