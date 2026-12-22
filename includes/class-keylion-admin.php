@@ -14,6 +14,9 @@ class KeyLion_Admin {
 	public static function boot() {
 		KeyLion_Plugin::load_class( 'KeyLion_UI' );
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_filter( 'custom_menu_order', '__return_true' );
+		// Late, so it runs after WooCommerce has arranged its own menu items.
+		add_filter( 'menu_order', array( __CLASS__, 'below_woocommerce' ), PHP_INT_MAX );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'keylion_admin_pages', array( __CLASS__, 'core_pages' ) );
 		add_filter( 'admin_body_class', array( __CLASS__, 'body_class' ) );
@@ -74,6 +77,16 @@ class KeyLion_Admin {
 			return 'dashicons-admin-network';
 		}
 		return 'data:image/svg+xml;base64,' . base64_encode( str_replace( '#fff', '#a7aaad', $svg ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- the documented way to pass an SVG menu icon.
+	}
+
+	/** Keeps the KeyLion menu directly under WooCommerce. */
+	public static function below_woocommerce( $order ) {
+		if ( ! is_array( $order ) || ! in_array( 'woocommerce', $order, true ) || ! in_array( 'keylion', $order, true ) ) {
+			return $order;
+		}
+		$order = array_values( array_diff( $order, array( 'keylion' ) ) );
+		array_splice( $order, array_search( 'woocommerce', $order, true ) + 1, 0, 'keylion' );
+		return $order;
 	}
 
 	public static function menu() {

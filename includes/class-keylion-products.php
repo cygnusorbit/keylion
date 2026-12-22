@@ -141,6 +141,11 @@ class KeyLion_Products {
 			$found = true;
 			$base  = array_merge( $base, (array) json_decode( (string) $row['settings'], true ) );
 		}
+		// Covered add-ons are set on the product only; a tier has no field for them.
+		if ( $parent && ! empty( $prow ) && 'archived' !== $prow['status'] ) {
+			$saved          = (array) json_decode( (string) $prow['settings'], true );
+			$base['covers'] = isset( $saved['covers'] ) ? (array) $saved['covers'] : array();
+		}
 		if ( ! $found ) {
 			$base['enabled'] = 0;
 		}

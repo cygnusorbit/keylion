@@ -401,6 +401,7 @@ class KeyLion_Products_Admin {
 			$seen[]   = $saved_id;
 
 			$tier_settings = KeyLion_Products::sanitize_settings( array_merge( $parent_settings, isset( $tier['s'] ) && is_array( $tier['s'] ) ? $tier['s'] : array() ) );
+			$tier_settings['covers'] = $parent_settings['covers']; // Already a clean list of IDs.
 			KeyLion_Products::save_settings( $saved_id, $tier_settings, $product_id, 'active' );
 		}
 

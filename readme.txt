@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.11
+Stable tag: 0.1.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,10 @@ In your database, encrypted. Add a `KEYLION_SECRET` constant to wp-config.php to
 Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is plain, readable code.
 
 == Changelog ==
+
+= 0.1.12 =
+* Fix: a license for a tiered product now unlocks the add-ons ticked on the product. Already saved products are corrected without saving them again.
+* Change: the KeyLion menu sits directly under WooCommerce.
 
 = 0.1.11 =
 * New: long dropdowns in the KeyLion admin, such as "Assign to", have a search field and a short, scrolling list.
@@ -104,6 +108,9 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 * First release.
 
 == Upgrade Notice ==
+
+= 0.1.12 =
+Important if you sell tiers that unlock add-ons: license keys on a tier now unlock the right add-ons.
 
 = 0.1.08 =
 Add-on pages move to a second row of tabs under the main tab bar. Nothing else changes.
