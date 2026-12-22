@@ -127,7 +127,7 @@ class KeyLion_UI {
 			return;
 		}
 		echo '<span class="kl-key"><code class="kl-code kl-key__value kl-key__mask" data-shown="0" data-mask="' . esc_attr( $mask ) . '" data-key="' . esc_attr( $key ) . '">' . esc_html( $mask ) . '</code> ';
-		echo '<button type="button" class="kl-btn kl-btn--sm" data-kl-reveal="1">' . esc_html__( 'Show', 'keylion' ) . '</button> ';
+		echo '<button type="button" class="kl-btn kl-btn--sm" data-kl-reveal="1" data-kl-label-on="' . esc_attr__( 'Hide', 'keylion' ) . '" data-kl-label-off="' . esc_attr__( 'Show', 'keylion' ) . '" aria-pressed="false">' . esc_html__( 'Show', 'keylion' ) . '</button> ';
 		echo '<button type="button" class="kl-btn kl-btn--sm" data-kl-copy="' . esc_attr( $key ) . '" data-kl-copied="' . esc_attr__( 'Copied', 'keylion' ) . '">' . esc_html__( 'Copy', 'keylion' ) . '</button></span>';
 	}
 

@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.10
+Stable tag: 0.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,12 @@ In your database, encrypted. Add a `KEYLION_SECRET` constant to wp-config.php to
 Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is plain, readable code.
 
 == Changelog ==
+
+= 0.1.11 =
+* New: long dropdowns in the KeyLion admin, such as "Assign to", have a search field and a short, scrolling list.
+* Change: on the Dashboard, "Setup health" and "Connect your software" sit side by side on wide screens.
+* Change: on the Products screen, product names line up with the category name.
+* Fix: the license key "Show" button changes to "Hide" while the key is visible.
 
 = 0.1.10 =
 * New: the Products screen groups your products by WooCommerce product category. Click a category to collapse it; your browser remembers which ones you closed.

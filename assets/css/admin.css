@@ -351,3 +351,13 @@ body.kl-app .kl-wrap.kl-shell { margin: 0; max-width: none; min-height: 100vh; }
 	.kl-genform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.kl-genform > .kl-field:nth-child(1), .kl-genform > .kl-field:nth-child(2), .kl-genform > .kl-field:nth-child(3) { grid-column: 1 / -1; }
 }
+
+/* Dashboard: two boxes side by side, stacked on narrow screens */
+.kl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.kl-pair > .kl-card { margin: 0; min-width: 0; }
+.kl-pair > .kl-card:only-child { grid-column: 1 / -1; }
+.kl-wrap .kl-pair .kl-table tr, .kl-wrap .kl-pair .kl-table th, .kl-wrap .kl-pair .kl-table td { display: block; width: auto; }
+.kl-wrap .kl-pair .kl-table th { padding: 10px 0 4px; border: 0; }
+.kl-wrap .kl-pair .kl-table td { padding: 0 0 10px; }
+.kl-wrap .kl-pair .kl-code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .kl-pair { grid-template-columns: minmax(0, 1fr); } }

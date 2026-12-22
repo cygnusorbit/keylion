@@ -139,6 +139,10 @@
 					reveal.setAttribute('aria-pressed', shown ? 'false' : 'true');
 					var name = reveal.getAttribute(shown ? 'data-kl-label-off' : 'data-kl-label-on');
 					if (name) { reveal.setAttribute('title', name); reveal.setAttribute('aria-label', name); }
+				} else {
+					var text = reveal.getAttribute(shown ? 'data-kl-label-off' : 'data-kl-label-on');
+					if (text) { reveal.textContent = text; }
+					reveal.setAttribute('aria-pressed', shown ? 'false' : 'true');
 				}
 			}
 			return;

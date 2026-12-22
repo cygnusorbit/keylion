@@ -1,0 +1,17 @@
+/* KeyLion searchable dropdown */
+.kl-ss { position: relative; display: inline-block; max-width: 100%; vertical-align: middle; }
+.kl-wrap .kl-ss .kl-ss__native { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; min-height: 0; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+.kl-wrap .kl-ss__btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 320px; max-width: 100%; min-height: 36px; margin: 0; padding: 6px 12px; font: inherit; font-size: 13px; text-align: left; color: var(--kl-ink); background: var(--kl-card); border: 1px solid var(--kl-input); border-radius: var(--kl-radius-sm); cursor: pointer; -webkit-appearance: none; appearance: none; }
+.kl-wrap .kl-ss__btn::after { content: ""; flex: none; width: 7px; height: 7px; margin-bottom: 3px; border-right: 2px solid var(--kl-muted); border-bottom: 2px solid var(--kl-muted); transform: rotate(45deg); }
+.kl-wrap .kl-ss__btn:focus-visible { outline: 2px solid var(--kl-primary); outline-offset: 1px; }
+.kl-ss__pop { position: absolute; z-index: 40; left: 0; top: 100%; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 8px; background: var(--kl-card); border: 1px solid var(--kl-border); border-radius: var(--kl-radius); box-shadow: var(--kl-shadow-lg); }
+.kl-ss__pop[hidden], .kl-ss__none[hidden] { display: none; }
+.kl-wrap .kl-ss__search { box-sizing: border-box; width: 100%; max-width: none; margin: 0; }
+.kl-ss__list { position: relative; max-height: 220px; margin: 8px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.kl-ss__opt { margin: 0; padding: 7px 10px; font-size: 13px; line-height: 18px; color: var(--kl-ink); border-radius: var(--kl-radius-sm); cursor: pointer; }
+.kl-ss__opt[aria-selected="true"] { font-weight: 600; }
+.kl-ss__opt:hover, .kl-ss__opt.is-active { background: var(--kl-secondary); }
+.kl-ss__none { margin: 8px 0 2px; padding: 0 10px; font-size: 13px; color: var(--kl-muted); }
+.kl-card:has(.kl-ss) { overflow: visible; }
+.rtl .kl-wrap .kl-ss__btn { text-align: right; }
+.rtl .kl-ss__pop { left: auto; right: 0; }

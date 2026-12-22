@@ -2,6 +2,10 @@
 .kl-wrap .kl-group__btn { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 12px 20px; border: 0; background: transparent; color: var(--kl-ink); font: inherit; font-weight: 600; text-align: left; text-transform: none; letter-spacing: normal; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .kl-wrap .kl-group__btn:focus-visible { outline: 2px solid var(--kl-primary); outline-offset: -2px; }
 .kl-wrap .kl-group__arrow { width: 7px; height: 7px; border-right: 2px solid var(--kl-ink); border-bottom: 2px solid var(--kl-ink); transform: rotate(45deg); }
+.kl-wrap .kl-group__arrow { box-sizing: content-box; flex: none; }
+/* Product names line up with the group name: button padding + arrow + gap. */
+.kl-wrap .kl-table .kl-group > tr:not(.kl-group__head) > :first-child { padding-left: 39px; }
+.rtl .kl-wrap .kl-table .kl-group > tr:not(.kl-group__head) > :first-child { padding-left: 20px; padding-right: 39px; }
 .kl-wrap .kl-group__count { padding: 1px 8px; border: 1px solid var(--kl-border); border-radius: 999px; background: #fff; color: var(--kl-ink); font-size: 11px; }
 .kl-wrap .kl-group.is-collapsed .kl-group__arrow { transform: rotate(-45deg); }
 .kl-wrap .kl-group.is-collapsed > tr:not(.kl-group__head) { display: none; }

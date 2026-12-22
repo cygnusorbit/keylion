@@ -128,6 +128,12 @@ class KeyLion_Admin {
 		wp_enqueue_style( 'keylion-theme', KEYLION_URL . 'assets/css/keylion-theme.css', array(), KEYLION_VERSION );
 		wp_enqueue_style( 'keylion-admin', KEYLION_URL . 'assets/css/admin.css', array( 'keylion-theme' ), KEYLION_VERSION );
 		wp_enqueue_script( 'keylion-admin', KEYLION_URL . 'assets/js/admin.js', array(), KEYLION_VERSION, true );
+		wp_enqueue_style( 'keylion-search-select', KEYLION_URL . 'assets/css/search-select.css', array( 'keylion-admin' ), KEYLION_VERSION );
+		wp_enqueue_script( 'keylion-search-select', KEYLION_URL . 'assets/js/search-select.js', array( 'keylion-admin' ), KEYLION_VERSION, true );
+		wp_localize_script( 'keylion-search-select', 'keylionSearchSelect', array(
+			'search' => __( 'Search', 'keylion' ),
+			'none'   => __( 'No matches', 'keylion' ),
+		) );
 		if ( self::app_mode() ) {
 			// The admin bar is hidden in the full-screen layout, so drop the space WordPress reserves for it.
 			wp_add_inline_style( 'keylion-admin', 'html.wp-toolbar { padding-top: 0 !important; }' );
@@ -442,6 +448,7 @@ class KeyLion_Admin {
 		}
 		echo '</div>';
 
+		echo '<div class="kl-pair">';
 		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Setup health', 'keylion' ) . '</h2><ul class="kl-health">';
 		foreach ( self::health_checks() as $check ) {
 			echo '<li>' . KeyLion_UI::badge( $check['ok'] ? 'ok' : 'warn', $check['ok'] ? __( 'OK', 'keylion' ) : __( 'Fix', 'keylion' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -461,6 +468,8 @@ class KeyLion_Admin {
 			echo '<tr><th>' . esc_html__( 'Public key', 'keylion' ) . '</th><td><code class="kl-code">' . esc_html( KeyLion_Crypto::public_key() ) . '</code> <button type="button" class="kl-btn kl-btn--sm" data-kl-copy="' . esc_attr( KeyLion_Crypto::public_key() ) . '" data-kl-copied="' . esc_attr__( 'Copied', 'keylion' ) . '">' . esc_html__( 'Copy', 'keylion' ) . '</button></td></tr>';
 			echo '</tbody></table></div>';
 		}
+
+		echo '</div>';
 
 		if ( class_exists( 'KeyLion_Logger', false ) ) {
 			echo '<div class="kl-card kl-card--table"><h2 class="kl-card__title">' . esc_html__( 'Recent activity', 'keylion' ) . '</h2>';

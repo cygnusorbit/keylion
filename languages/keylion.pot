@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: KeyLion 0.1.0\n"
+"Project-Id-Version: KeyLion 0.1.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/keylion\n"
-"POT-Creation-Date: 2026-12-04 05:03+0000\n"
+"POT-Creation-Date: 2026-12-22 08:44+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -22,141 +22,243 @@ msgstr ""
 msgid "%d failed attempts in 24 hours"
 msgstr ""
 
-#: includes/class-keylion-account.php:104 includes/class-keylion-licenses-admin.php:239
-msgid "Staging"
+#. %d: order number.
+#: includes/class-keylion-account.php:102
+msgid "Order #%d"
 msgstr ""
 
-#: includes/class-keylion-account.php:107 includes/class-keylion-licenses-admin.php:245 includes/class-keylion-products-admin.php:137
-msgid "Remove"
-msgstr ""
-
-#: includes/class-keylion-account.php:107
-msgid "Remove this site from your license?"
-msgstr ""
-
-#: includes/class-keylion-account.php:41 includes/class-keylion-settings.php:73
-msgid "License Keys"
-msgstr ""
-
-#: includes/class-keylion-account.php:70
-msgid "The site was removed. You can use that slot again."
-msgstr ""
-
-#: includes/class-keylion-account.php:73
-msgid "That could not be done."
-msgstr ""
-
-#: includes/class-keylion-account.php:77
-msgid "You do not have any license keys yet."
-msgstr ""
-
-#: includes/class-keylion-account.php:89 includes/class-keylion-licenses-admin.php:135 sdk/keylion-sdk.php:181
-msgid "Expires"
-msgstr ""
-
-#: includes/class-keylion-account.php:89 includes/class-keylion-licenses-admin.php:80 includes/class-keylion-orders.php:286 includes/class-keylion-orders.php:295 sdk/keylion-sdk.php:181
+#: includes/class-keylion-account.php:109 includes/class-keylion-licenses-admin.php:80 includes/class-keylion-orders.php:292 includes/class-keylion-orders.php:301 sdk/keylion-sdk.php:206 sdk/keylion-sdk.php:231
 msgid "Lifetime"
 msgstr ""
 
-#: includes/class-keylion-account.php:90 includes/class-keylion-licenses-admin.php:135 includes/class-keylion-licenses-admin.php:228
-msgid "Sites"
-msgstr ""
-
-#: includes/class-keylion-account.php:90
+#: includes/class-keylion-account.php:110
 msgid "Unlimited"
 msgstr ""
 
-#: includes/class-keylion-account.php:92 includes/class-keylion-licenses-admin.php:135 includes/class-keylion-licenses-admin.php:202
-msgid "Order"
+#: includes/class-keylion-account.php:120
+msgid "Activated sites"
 msgstr ""
 
-#: includes/class-keylion-admin.php:105
+#: includes/class-keylion-account.php:122 includes/class-keylion-licenses-admin.php:239
+msgid "Staging"
+msgstr ""
+
+#: includes/class-keylion-account.php:125 includes/class-keylion-licenses-admin.php:245 includes/class-keylion-products-admin.php:141 includes/class-keylion-theme.php:408 includes/class-keylion-ui.php:289
+msgid "Remove"
+msgstr ""
+
+#: includes/class-keylion-account.php:125
+msgid "Remove this site from your license?"
+msgstr ""
+
+#: includes/class-keylion-account.php:46 includes/class-keylion-settings.php:73
+msgid "License Keys"
+msgstr ""
+
+#: includes/class-keylion-account.php:75
+msgid "The site was removed. You can use that slot again."
+msgstr ""
+
+#: includes/class-keylion-account.php:78
+msgid "That could not be done."
+msgstr ""
+
+#: includes/class-keylion-account.php:83 includes/class-keylion-downloads.php:154
+msgid "Browse products"
+msgstr ""
+
+#: includes/class-keylion-account.php:84
+msgid "You do not have any license keys yet."
+msgstr ""
+
+#: includes/class-keylion-account.php:89 includes/class-keylion-account.php:99 includes/class-keylion-downloads.php:159 includes/class-keylion-downloads.php:178 includes/class-keylion-licenses-admin.php:136 includes/class-keylion-licenses-admin.php:170 includes/class-keylion-licenses-admin.php:210 includes/class-keylion-products-admin.php:34 includes/class-keylion-products-admin.php:64 includes/class-keylion-products-admin.php:190
+msgid "Product"
+msgstr ""
+
+#: includes/class-keylion-account.php:90 includes/class-keylion-account.php:105 includes/class-keylion-theme.php:464 sdk/keylion-sdk.php:208 sdk/keylion-sdk.php:235 sdk/keylion-sdk.php:237
+msgid "License key"
+msgstr ""
+
+#: includes/class-keylion-account.php:91 includes/class-keylion-account.php:108 includes/class-keylion-licenses-admin.php:136 includes/class-keylion-licenses-admin.php:209 includes/class-keylion-licenses-admin.php:234 sdk/keylion-sdk.php:204 sdk/keylion-sdk.php:229
+msgid "Status"
+msgstr ""
+
+#: includes/class-keylion-account.php:92 includes/class-keylion-account.php:109 includes/class-keylion-licenses-admin.php:136 sdk/keylion-sdk.php:206
+msgid "Expires"
+msgstr ""
+
+#: includes/class-keylion-account.php:93 includes/class-keylion-account.php:110 includes/class-keylion-licenses-admin.php:136 includes/class-keylion-licenses-admin.php:228
+msgid "Sites"
+msgstr ""
+
+#: includes/class-keylion-admin.php:134 includes/class-keylion-licenses-admin.php:127
+msgid "Search"
+msgstr ""
+
+#: includes/class-keylion-admin.php:135
+msgid "No matches"
+msgstr ""
+
+#: includes/class-keylion-admin.php:144 includes/class-keylion-settings.php:144
+msgid "Settings"
+msgstr ""
+
+#: includes/class-keylion-admin.php:151
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: includes/class-keylion-admin.php:133
+#: includes/class-keylion-admin.php:211
+msgid "KeyLion add-ons"
+msgstr ""
+
+#: includes/class-keylion-admin.php:292
+msgid "Licensing"
+msgstr ""
+
+#: includes/class-keylion-admin.php:293
+msgid "Configure"
+msgstr ""
+
+#: includes/class-keylion-admin.php:309
+msgid "Menu"
+msgstr ""
+
+#: includes/class-keylion-admin.php:333
+msgid "Back to WordPress"
+msgstr ""
+
+#: includes/class-keylion-admin.php:362
 msgid "Saved."
 msgstr ""
 
-#: includes/class-keylion-admin.php:134
+#: includes/class-keylion-admin.php:363
 msgid "Deleted."
 msgstr ""
 
-#: includes/class-keylion-admin.php:168 sdk/keylion-sdk.php:203 sdk/keylion-sdk.php:231
+#: includes/class-keylion-admin.php:397 sdk/keylion-sdk.php:260 sdk/keylion-sdk.php:288
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/class-keylion-admin.php:183
+#: includes/class-keylion-admin.php:412
 msgid "Site uses HTTPS"
 msgstr ""
 
-#: includes/class-keylion-admin.php:184
+#: includes/class-keylion-admin.php:413
 msgid ""
 "License calls should travel over HTTPS. Switch the site address to https."
 msgstr ""
 
-#: includes/class-keylion-admin.php:188
+#: includes/class-keylion-admin.php:417
 msgid "Signing library available"
 msgstr ""
 
-#: includes/class-keylion-admin.php:189
+#: includes/class-keylion-admin.php:418
 msgid "PHP sodium is needed to sign license responses."
 msgstr ""
 
-#: includes/class-keylion-admin.php:194
+#: includes/class-keylion-admin.php:423
 msgid "Signing keys created"
 msgstr ""
 
-#: includes/class-keylion-admin.php:195
+#: includes/class-keylion-admin.php:424
 msgid "Deactivate and activate KeyLion to create them."
 msgstr ""
 
-#: includes/class-keylion-admin.php:201
+#: includes/class-keylion-admin.php:430
 msgid "Release folder is private"
 msgstr ""
 
-#: includes/class-keylion-admin.php:202
+#: includes/class-keylion-admin.php:431
 msgid "KeyLion could not create a protected folder for update zips."
 msgstr ""
 
-#: includes/class-keylion-admin.php:211
+#: includes/class-keylion-admin.php:440
 msgid "Active licenses"
 msgstr ""
 
-#: includes/class-keylion-admin.php:212
+#: includes/class-keylion-admin.php:441
 msgid "Active sites"
 msgstr ""
 
-#: includes/class-keylion-admin.php:213
+#: includes/class-keylion-admin.php:442
 msgid "Expiring in 30 days"
 msgstr ""
 
-#: includes/class-keylion-admin.php:214
+#: includes/class-keylion-admin.php:443
 msgid "Flagged keys"
 msgstr ""
 
-#: includes/class-keylion-admin.php:222
+#: includes/class-keylion-admin.php:452
 msgid "Setup health"
 msgstr ""
 
-#: includes/class-keylion-admin.php:224
+#: includes/class-keylion-admin.php:454
 msgid "Fix"
 msgstr ""
 
-#: includes/class-keylion-admin.php:224
+#: includes/class-keylion-admin.php:454
 msgid "OK"
 msgstr ""
 
-#: includes/class-keylion-admin.php:234
+#: includes/class-keylion-admin.php:464
+msgid "Connect your software"
+msgstr ""
+
+#: includes/class-keylion-admin.php:465
+msgid ""
+"Put these in the plugin or theme you sell (the SDK asks for them). Your customers never see them."
+msgstr ""
+
+#: includes/class-keylion-admin.php:467 includes/class-keylion-admin.php:468 includes/class-keylion-ui.php:126 includes/class-keylion-ui.php:131 includes/class-keylion-ui.php:147
+msgid "Copied"
+msgstr ""
+
+#: includes/class-keylion-admin.php:467 includes/class-keylion-admin.php:468 includes/class-keylion-ui.php:126 includes/class-keylion-ui.php:131
+msgid "Copy"
+msgstr ""
+
+#: includes/class-keylion-admin.php:467
+msgid "Store address"
+msgstr ""
+
+#: includes/class-keylion-admin.php:468
+msgid "Public key"
+msgstr ""
+
+#: includes/class-keylion-admin.php:475
 msgid "Recent activity"
 msgstr ""
 
-#: includes/class-keylion-admin.php:46
+#: includes/class-keylion-admin.php:48
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-keylion-admin.php:98 includes/class-keylion-settings.php:141
-msgid "Settings"
+#: includes/class-keylion-downloads.php:149
+msgid "That download is not available."
+msgstr ""
+
+#: includes/class-keylion-downloads.php:155
+msgid "There are no software downloads for your licenses yet."
+msgstr ""
+
+#: includes/class-keylion-downloads.php:160 includes/class-keylion-downloads.php:179 includes/class-keylion-licenses-admin.php:234 includes/class-keylion-releases-admin.php:112
+msgid "Version"
+msgstr ""
+
+#: includes/class-keylion-downloads.php:161 includes/class-keylion-downloads.php:180
+msgid "Released"
+msgstr ""
+
+#: includes/class-keylion-downloads.php:162 includes/class-keylion-downloads.php:181 includes/class-keylion-downloads.php:183
+msgid "Download"
+msgstr ""
+
+#: includes/class-keylion-downloads.php:185
+msgid "Not available for this license"
+msgstr ""
+
+#: includes/class-keylion-downloads.php:61 includes/class-keylion-settings.php:75
+msgid "Software"
 msgstr ""
 
 #: includes/class-keylion-generators.php:116
@@ -171,72 +273,72 @@ msgstr ""
 msgid "Give the generator a name."
 msgstr ""
 
-#: includes/class-keylion-generators.php:170
+#: includes/class-keylion-generators.php:174
 msgid "Key formats"
 msgstr ""
 
-#: includes/class-keylion-generators.php:172
+#: includes/class-keylion-generators.php:176
 msgid "No generators yet. Products use the default format until you add one."
 msgstr ""
 
-#: includes/class-keylion-generators.php:174
+#: includes/class-keylion-generators.php:178
 msgid "Example"
 msgstr ""
 
-#: includes/class-keylion-generators.php:174 includes/class-keylion-generators.php:189 includes/class-keylion-products-admin.php:187
+#: includes/class-keylion-generators.php:178 includes/class-keylion-generators.php:195 includes/class-keylion-products-admin.php:191 includes/class-keylion-releases-admin.php:112
 msgid "Name"
 msgstr ""
 
-#: includes/class-keylion-generators.php:177 includes/class-keylion-products-admin.php:81
+#: includes/class-keylion-generators.php:181 includes/class-keylion-products-admin.php:82
 msgid "Edit"
 msgstr ""
 
-#: includes/class-keylion-generators.php:178 includes/class-keylion-licenses-admin.php:213 includes/class-keylion-releases-admin.php:106
+#: includes/class-keylion-generators.php:182 includes/class-keylion-licenses-admin.php:203 includes/class-keylion-releases-admin.php:132
 msgid "Delete"
 msgstr ""
 
-#: includes/class-keylion-generators.php:178
+#: includes/class-keylion-generators.php:182
 msgid ""
 "Delete this generator? Products that use it fall back to the default format."
 msgstr ""
 
-#: includes/class-keylion-generators.php:185
+#: includes/class-keylion-generators.php:190
 msgid "Add generator"
 msgstr ""
 
-#: includes/class-keylion-generators.php:185
+#: includes/class-keylion-generators.php:190
 msgid "Edit generator"
 msgstr ""
 
-#: includes/class-keylion-generators.php:191
+#: includes/class-keylion-generators.php:197
 msgid "Save generator"
 msgstr ""
 
-#: includes/class-keylion-generators.php:201
+#: includes/class-keylion-generators.php:207
 msgid "Characters"
 msgstr ""
 
-#: includes/class-keylion-generators.php:204
+#: includes/class-keylion-generators.php:210
 msgid "Chunks"
 msgstr ""
 
-#: includes/class-keylion-generators.php:205
+#: includes/class-keylion-generators.php:211
 msgid "Characters per chunk"
 msgstr ""
 
-#: includes/class-keylion-generators.php:206
+#: includes/class-keylion-generators.php:212
 msgid "Separator"
 msgstr ""
 
-#: includes/class-keylion-generators.php:208
+#: includes/class-keylion-generators.php:213
 msgid "Prefix"
 msgstr ""
 
-#: includes/class-keylion-generators.php:209
+#: includes/class-keylion-generators.php:214
 msgid "Suffix"
 msgstr ""
 
-#: includes/class-keylion-generators.php:211
+#: includes/class-keylion-generators.php:216
 msgid "Example:"
 msgstr ""
 
@@ -256,143 +358,135 @@ msgstr ""
 msgid "Numbers only"
 msgstr ""
 
-#: includes/class-keylion-generators.php:26 includes/class-keylion-generators.php:202
+#: includes/class-keylion-generators.php:26 includes/class-keylion-generators.php:208
 msgid "Custom characters"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:119
-msgid "Email, key or order number"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:121 sdk/keylion-sdk.php:179
-msgid "Active"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:121
-msgid "All statuses"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:121
-msgid "Disabled"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:121
-msgid "Expired"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:121
-msgid "Inactive"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:125
-msgid "Search"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:126
-msgid "Add license"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:132
-msgid "No licenses found."
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:135
-msgid "Customer"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:135 includes/class-keylion-licenses-admin.php:197
-msgid "Key"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:135 includes/class-keylion-licenses-admin.php:172 includes/class-keylion-licenses-admin.php:201 includes/class-keylion-products-admin.php:34 includes/class-keylion-products-admin.php:65 includes/class-keylion-products-admin.php:186
-msgid "Product"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:135 includes/class-keylion-licenses-admin.php:200 includes/class-keylion-licenses-admin.php:234 sdk/keylion-sdk.php:179
-msgid "Status"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:146
-msgid "Flagged"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:154
-msgid "Open"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:168
-msgid "Add a license"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:171 includes/class-keylion-licenses-admin.php:221
-msgid "Customer email"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:173 includes/class-keylion-licenses-admin.php:222 includes/class-keylion-products-admin.php:111
-msgid "Activation limit (0 = unlimited)"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:174 includes/class-keylion-licenses-admin.php:223
-msgid "Lifetime license"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:175 includes/class-keylion-licenses-admin.php:224
-msgid "Expires on"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:176
-msgid "Key (leave empty to generate one)"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:177 includes/class-keylion-releases-admin.php:135 includes/class-keylion-tools.php:103
-msgid "Cancel"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:177
-msgid "Create license"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:186
-msgid "License not found."
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:187
-msgid "Back to licenses"
-msgstr ""
-
-#: includes/class-keylion-licenses-admin.php:194
+#: includes/class-keylion-licenses-admin.php:120 includes/class-keylion-licenses-admin.php:192
 msgid "All licenses"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:200
-msgid "Flagged: looks shared"
+#: includes/class-keylion-licenses-admin.php:121
+msgid "Email, key or order number"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:203
-msgid "Created"
+#: includes/class-keylion-licenses-admin.php:123 includes/class-keylion-theme.php:463 sdk/keylion-sdk.php:204 sdk/keylion-sdk.php:229
+msgid "Active"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:206
+#: includes/class-keylion-licenses-admin.php:123
+msgid "All statuses"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:123 includes/class-keylion-theme.php:463
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:123 includes/class-keylion-theme.php:463
+msgid "Expired"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:123 includes/class-keylion-theme.php:463
+msgid "Inactive"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:128
+msgid "Add license"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:133
+msgid "No licenses found."
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:136
+msgid "Customer"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:136 includes/class-keylion-licenses-admin.php:206
+msgid "Key"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:136 includes/class-keylion-licenses-admin.php:211
+msgid "Order"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:147
+msgid "Flagged"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:155
+msgid "Open"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:166
+msgid "Add a license"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:169 includes/class-keylion-licenses-admin.php:221
+msgid "Customer email"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:171 includes/class-keylion-licenses-admin.php:222 includes/class-keylion-products-admin.php:115
+msgid "Activation limit (0 = unlimited)"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:172 includes/class-keylion-licenses-admin.php:223
+msgid "Lifetime license"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:173 includes/class-keylion-licenses-admin.php:224
+msgid "Expires on"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:174
+msgid "Key (leave empty to generate one)"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:175 includes/class-keylion-releases-admin.php:161 includes/class-keylion-tools.php:108
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:175
+msgid "Create license"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:184
+msgid "License not found."
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:185
+msgid "Back to licenses"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:196
 msgid "Enable license"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:208
+#: includes/class-keylion-licenses-admin.php:198
 msgid "Disable license"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:208
+#: includes/class-keylion-licenses-admin.php:198
 msgid "Disable this license? It stops working everywhere."
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:211
+#: includes/class-keylion-licenses-admin.php:201
 msgid "Clear flag"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:213
+#: includes/class-keylion-licenses-admin.php:203
 msgid "Delete this license and all its sites? This cannot be undone."
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:217
+#: includes/class-keylion-licenses-admin.php:209
+msgid "Flagged: looks shared"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:212
+msgid "Created"
+msgstr ""
+
+#: includes/class-keylion-licenses-admin.php:216
 msgid "Terms"
 msgstr ""
 
@@ -420,10 +514,6 @@ msgstr ""
 msgid "Site"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:234 includes/class-keylion-releases-admin.php:96
-msgid "Version"
-msgstr ""
-
 #: includes/class-keylion-licenses-admin.php:243
 msgid "ago"
 msgstr ""
@@ -448,19 +538,19 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:268
+#: includes/class-keylion-licenses-admin.php:275
 msgid "Enter a valid email address."
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:275
+#: includes/class-keylion-licenses-admin.php:282
 msgid "That key already exists."
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:290
+#: includes/class-keylion-licenses-admin.php:297
 msgid "Could not create the license."
 msgstr ""
 
-#: includes/class-keylion-licenses-admin.php:30 includes/class-keylion-licenses-admin.php:196 sdk/keylion-sdk.php:162 sdk/keylion-sdk.php:172
+#: includes/class-keylion-licenses-admin.php:30 includes/class-keylion-licenses-admin.php:205 sdk/keylion-sdk.php:187 sdk/keylion-sdk.php:197
 msgid "License"
 msgstr ""
 
@@ -476,7 +566,7 @@ msgstr ""
 msgid "Could not save the license."
 msgstr ""
 
-#: includes/class-keylion-licenses.php:384 includes/class-keylion-rest.php:151
+#: includes/class-keylion-licenses.php:384 includes/class-keylion-rest.php:152
 msgid "A valid site address is needed."
 msgstr ""
 
@@ -488,7 +578,7 @@ msgstr ""
 msgid "This license has expired."
 msgstr ""
 
-#: includes/class-keylion-licenses.php:403 includes/class-keylion-rest.php:158
+#: includes/class-keylion-licenses.php:403 includes/class-keylion-rest.php:159
 msgid "This site has been suspended."
 msgstr ""
 
@@ -496,7 +586,7 @@ msgstr ""
 msgid "This license has reached its activation limit."
 msgstr ""
 
-#: includes/class-keylion-licenses.php:464 includes/class-keylion-rest.php:155 includes/class-keylion-rest.php:161
+#: includes/class-keylion-licenses.php:464 includes/class-keylion-rest.php:156 includes/class-keylion-rest.php:162
 msgid "This site is not activated."
 msgstr ""
 
@@ -524,7 +614,7 @@ msgstr ""
 msgid "Time (UTC)"
 msgstr ""
 
-#: includes/class-keylion-logger.php:155 includes/class-keylion-products-admin.php:65
+#: includes/class-keylion-logger.php:155 includes/class-keylion-products-admin.php:64
 msgid "Type"
 msgstr ""
 
@@ -532,275 +622,292 @@ msgstr ""
 msgid "ms"
 msgstr ""
 
-#: includes/class-keylion-logger.php:175
+#: includes/class-keylion-logger.php:178
+msgid "Activity log"
+msgstr ""
+
+#: includes/class-keylion-logger.php:180
 msgid "API"
 msgstr ""
 
-#: includes/class-keylion-logger.php:175
+#: includes/class-keylion-logger.php:180
 msgid "Activity"
 msgstr ""
 
-#: includes/class-keylion-logger.php:175
+#: includes/class-keylion-logger.php:180
 msgid "All types"
 msgstr ""
 
-#: includes/class-keylion-logger.php:175
+#: includes/class-keylion-logger.php:180
 msgid "Errors"
 msgstr ""
 
-#: includes/class-keylion-logger.php:175
+#: includes/class-keylion-logger.php:180
 msgid "Orders"
 msgstr ""
 
-#: includes/class-keylion-logger.php:175 includes/class-keylion-releases-admin.php:30
+#: includes/class-keylion-logger.php:180 includes/class-keylion-releases-admin.php:32
 msgid "Releases"
 msgstr ""
 
-#: includes/class-keylion-logger.php:175
+#: includes/class-keylion-logger.php:180
 msgid "Security"
 msgstr ""
 
-#: includes/class-keylion-logger.php:182
+#: includes/class-keylion-logger.php:187
 msgid "Clear logs"
 msgstr ""
 
-#: includes/class-keylion-logger.php:182
+#: includes/class-keylion-logger.php:187
 msgid "Delete every log row?"
 msgstr ""
 
-#: includes/class-keylion-orders.php:284 includes/class-keylion-orders.php:292
-msgid "Your license keys"
-msgstr ""
-
-#: includes/class-keylion-orders.php:95
+#: includes/class-keylion-orders.php:101
 msgid "KeyLion issued license keys:"
 msgstr ""
 
-#: includes/class-keylion-plugin.php:110
+#: includes/class-keylion-orders.php:290 includes/class-keylion-orders.php:298
+msgid "Your license keys"
+msgstr ""
+
+#: includes/class-keylion-plugin.php:113
 msgid "KeyLion needs WooCommerce to be installed and active."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:102
-msgid "Generate keys"
+#: includes/class-keylion-product-groups.php:36
+msgid "Uncategorized"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:103
-msgid "Use imported keys only"
-msgstr ""
-
-#: includes/class-keylion-products-admin.php:104
-msgid "Use imported keys, generate when they run out"
+#: includes/class-keylion-products-admin.php:101
+msgid "Sell license keys for this product"
 msgstr ""
 
 #: includes/class-keylion-products-admin.php:106
-msgid "Key source"
+msgid "Generate keys"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:107
+msgid "Use imported keys only"
 msgstr ""
 
 #: includes/class-keylion-products-admin.php:108
+msgid "Use imported keys, generate when they run out"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:110
+msgid "Key source"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:112
 msgid "Keys per purchase"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:110
+#: includes/class-keylion-products-admin.php:114
 msgid "Create formats under Generators."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:110
+#: includes/class-keylion-products-admin.php:114
 msgid "Key format"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:116
+#: includes/class-keylion-products-admin.php:120
 msgid "Expires after a period"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:117
+#: includes/class-keylion-products-admin.php:121
 msgid "Lifetime (never expires)"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:118
+#: includes/class-keylion-products-admin.php:122
 msgid "Expires on a fixed date"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:120
+#: includes/class-keylion-products-admin.php:124
 msgid "License length"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:123
+#: includes/class-keylion-products-admin.php:127
 msgid "Length"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:124
+#: includes/class-keylion-products-admin.php:128
 msgid "Days"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:124
+#: includes/class-keylion-products-admin.php:128
 msgid "Months"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:124
+#: includes/class-keylion-products-admin.php:128
 msgid "Unit"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:124
+#: includes/class-keylion-products-admin.php:128
 msgid "Weeks"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:124
+#: includes/class-keylion-products-admin.php:128
 msgid "Years"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:126
+#: includes/class-keylion-products-admin.php:130
 msgid "Expiry date"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:128
+#: includes/class-keylion-products-admin.php:132
 msgid "Staging and local sites are free"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:129
+#: includes/class-keylion-products-admin.php:133
 msgid "Grace period in days (empty = store setting)"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:130 includes/class-keylion-settings.php:55
+#: includes/class-keylion-products-admin.php:134 includes/class-keylion-settings.php:55
 msgid "Allow downloads after expiry"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:136
+#: includes/class-keylion-products-admin.php:140
 msgid "Tier"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:140
+#: includes/class-keylion-products-admin.php:144
 msgid ""
 "Added in WooCommerce. Fill in its license settings and save; it cannot be sold until then."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:143
+#: includes/class-keylion-products-admin.php:147
 msgid "Tier name"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:145 includes/class-keylion-products-admin.php:198
+#: includes/class-keylion-products-admin.php:149 includes/class-keylion-products-admin.php:202
 msgid "Sale price"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:146 includes/class-keylion-products-admin.php:199
+#: includes/class-keylion-products-admin.php:150 includes/class-keylion-products-admin.php:203
 msgid "SKU"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:168 includes/class-keylion-products-admin.php:308
+#: includes/class-keylion-products-admin.php:172 includes/class-keylion-products-admin.php:312
 msgid "Product not found."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:176
+#: includes/class-keylion-products-admin.php:180
 msgid "All products"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:189
+#: includes/class-keylion-products-admin.php:193
 msgid "This product has a single price."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:189
+#: includes/class-keylion-products-admin.php:193
 msgid "This product sells in tiers."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:192
+#: includes/class-keylion-products-admin.php:196
 msgid "How is it sold?"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:192
+#: includes/class-keylion-products-admin.php:196
 msgid "Tiers (for example 1 site, 5 sites, unlimited)"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:194
+#: includes/class-keylion-products-admin.php:198
 msgid "Description"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:202
+#: includes/class-keylion-products-admin.php:206
 msgid ""
 "A file customers can download after buying. Plugin updates are uploaded under Releases."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:202
+#: includes/class-keylion-products-admin.php:206
 msgid "Download file URL (optional)"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:214
+#: includes/class-keylion-products-admin.php:218
 msgid "Add tier"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:217
+#: includes/class-keylion-products-admin.php:221
 msgid "License settings"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:217
+#: includes/class-keylion-products-admin.php:221
 msgid "License settings (defaults for every tier)"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:221
+#: includes/class-keylion-products-admin.php:225
 msgid "Software and updates"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:222
-msgid "Other software"
-msgstr ""
-
-#: includes/class-keylion-products-admin.php:222
-msgid "What do you sell?"
-msgstr ""
-
-#: includes/class-keylion-products-admin.php:222
-msgid "WordPress plugin"
-msgstr ""
-
-#: includes/class-keylion-products-admin.php:222
-msgid "WordPress theme"
-msgstr ""
-
-#: includes/class-keylion-products-admin.php:223
+#: includes/class-keylion-products-admin.php:226
 msgid ""
-"For a plugin, the path WordPress uses, for example my-plugin/my-plugin.php."
-msgstr ""
-
-#: includes/class-keylion-products-admin.php:223
-msgid "Plugin file or theme folder"
-msgstr ""
-
-#: includes/class-keylion-products-admin.php:225
-msgid "Requires WordPress"
+"Plugins and themes get updates through WordPress. A web app gets licensing only: you deploy updates yourself."
 msgstr ""
 
 #: includes/class-keylion-products-admin.php:226
-msgid "Requires PHP"
+msgid "Web app or other software (for example Next.js)"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:226
+msgid "What do you sell?"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:226
+msgid "WordPress plugin"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:226
+msgid "WordPress theme"
 msgstr ""
 
 #: includes/class-keylion-products-admin.php:227
-msgid "Tested up to"
+msgid ""
+"For a plugin, the path WordPress uses, for example my-plugin/my-plugin.php. For a theme, its folder name. Not used for a web app."
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:227
+msgid "Plugin file or theme folder"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:229
+msgid "Requires WordPress"
 msgstr ""
 
 #: includes/class-keylion-products-admin.php:23
 msgid "Product archived. Existing keys keep working."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:232
+#: includes/class-keylion-products-admin.php:230
+msgid "Requires PHP"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:231
+msgid "Tested up to"
+msgstr ""
+
+#: includes/class-keylion-products-admin.php:236
 msgid ""
 "Add-ons or other products covered by this license (used for passes and KeyLion Pro)."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:232
+#: includes/class-keylion-products-admin.php:236
 msgid "What this key also unlocks"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:239
+#: includes/class-keylion-products-admin.php:243
 msgid "Save product"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:29
+#: includes/class-keylion-products-admin.php:29 includes/class-keylion-products-admin.php:54
 msgid "Products"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:300
+#: includes/class-keylion-products-admin.php:304
 msgid "Give the product a name."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:347
+#: includes/class-keylion-products-admin.php:351
 msgid "Add at least one tier."
 msgstr ""
 
@@ -825,220 +932,263 @@ msgstr ""
 msgid "Add product"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:60
+#: includes/class-keylion-products-admin.php:59
 msgid "No products yet. Add your first one to start selling keys."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:65
+#: includes/class-keylion-products-admin.php:64
 msgid "Keys sold"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:65
+#: includes/class-keylion-products-admin.php:64
 msgid "Latest version"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:65 includes/class-keylion-products-admin.php:144 includes/class-keylion-products-admin.php:197
+#: includes/class-keylion-products-admin.php:64 includes/class-keylion-products-admin.php:148 includes/class-keylion-products-admin.php:201
 msgid "Price"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:77 includes/class-keylion-products-admin.php:192
+#: includes/class-keylion-products-admin.php:78 includes/class-keylion-products-admin.php:196
 msgid "Single price"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:77 includes/class-keylion-products-admin.php:206
+#: includes/class-keylion-products-admin.php:78 includes/class-keylion-products-admin.php:210
 msgid "Tiers"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:82 includes/class-keylion-products-admin.php:178
+#: includes/class-keylion-products-admin.php:83 includes/class-keylion-products-admin.php:182
 msgid "Open in WooCommerce"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:83
+#: includes/class-keylion-products-admin.php:84
 msgid "Archive"
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:83
+#: includes/class-keylion-products-admin.php:84
 msgid ""
 "Archive this product? It is hidden from the shop. Keys already sold keep working."
 msgstr ""
 
-#: includes/class-keylion-products-admin.php:97
-msgid "Sell license keys for this product"
-msgstr ""
-
 #. %d: number of tiers
-#: includes/class-keylion-products.php:249
+#: includes/class-keylion-products.php:267
 msgid "%d tier has no license settings and cannot be sold"
 msgid_plural "%d tiers have no license settings and cannot be sold"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-keylion-products.php:252
+#: includes/class-keylion-products.php:270
 msgid "Open the product in KeyLion and save it."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:101
+#: includes/class-keylion-releases-admin.php:102
+msgid "Version history"
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:109
+msgid "No versions uploaded yet."
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:112
+msgid "Requires"
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:112 includes/class-keylion-releases-admin.php:153
+msgid "Size"
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:112
+msgid "Uploaded (UTC)"
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:119
 msgid "Current"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:105
+#: includes/class-keylion-releases-admin.php:123
 msgid ""
 "Make this the current version? Sites will be offered it as their update."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:105
+#: includes/class-keylion-releases-admin.php:123
 msgid "Roll back to this"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:106
+#: includes/class-keylion-releases-admin.php:127
+msgid ""
+"Delete the current version and its file? The newest remaining version becomes current and sites will be offered it as their update."
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:128
+msgid ""
+"Delete the only version and its file? Sites will be offered no update until you upload a new one."
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:130
 msgid "Delete this version and its file?"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:122
+#: includes/class-keylion-releases-admin.php:148
 msgid "Publish this version?"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:124
+#: includes/class-keylion-releases-admin.php:150
 msgid "Detected name"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:125
+#: includes/class-keylion-releases-admin.php:151
 msgid "Detected version"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:126
+#: includes/class-keylion-releases-admin.php:152
 msgid "Current version"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:129
+#: includes/class-keylion-releases-admin.php:155
 msgid ""
 "This version is not higher than the current one. Sites will not see it as an update unless you publish it anyway and they are on an older version."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:134
+#: includes/class-keylion-releases-admin.php:160
 msgid "Publish"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:148
+#: includes/class-keylion-releases-admin.php:174
 msgid "The release folder could not be created."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:152
+#: includes/class-keylion-releases-admin.php:178
 msgid "The upload failed. Check the file size limit and try again."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:156
+#: includes/class-keylion-releases-admin.php:182
 msgid "Please choose a .zip file."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:161
+#: includes/class-keylion-releases-admin.php:187
 msgid "The file could not be stored."
-msgstr ""
-
-#: includes/class-keylion-releases-admin.php:183
-msgid "That upload expired. Please upload the file again."
 msgstr ""
 
 #: includes/class-keylion-releases-admin.php:21
 msgid "Version published. It is now the current release."
 msgstr ""
 
+#: includes/class-keylion-releases-admin.php:214
+msgid "That upload expired. Please upload the file again."
+msgstr ""
+
 #: includes/class-keylion-releases-admin.php:22
-msgid "That version is now the current release."
+msgid ""
+"Version saved. It is not the current release, so customers keep getting the stable version."
 msgstr ""
 
 #: includes/class-keylion-releases-admin.php:23
-msgid "Version removed."
+msgid "That version is now the current release."
 msgstr ""
 
 #: includes/class-keylion-releases-admin.php:24
+msgid "Version removed."
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:25
 msgid "Upload cancelled."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:61
+#: includes/class-keylion-releases-admin.php:26
+msgid "Update check wait time saved."
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:63
 msgid "Add a product first. Releases are uploaded per product."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:80
+#: includes/class-keylion-releases-admin.php:82
+msgid "Update check wait time"
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:86
+msgid "Minutes between update checks"
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:88
+msgid "Save"
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:89
+msgid ""
+"How long a customer site waits before asking this store for the latest version again. From 5 to 1440 minutes (24 hours). It applies to every product. KeyLion Pro 0.1.09 and later follow it; older versions use their own built-in wait."
+msgstr ""
+
+#: includes/class-keylion-releases-admin.php:91
 msgid "Upload a new version"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:84
+#: includes/class-keylion-releases-admin.php:95
 msgid "Plugin or theme zip"
 msgstr ""
 
+#: includes/class-keylion-releases-admin.php:97
+msgid "Upload and review"
+msgstr ""
+
 #. %s: maximum upload size.
-#: includes/class-keylion-releases-admin.php:87
+#: includes/class-keylion-releases-admin.php:99
 msgid ""
 "KeyLion reads the version and changelog from the file. Largest upload allowed here: %s."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:88
-msgid "Upload and review"
+#. 1: folder in the uploaded zip, 2: folder this product uses
+#: includes/class-keylion-releases.php:153
+msgid ""
+"Not published: the zip folder is \"%1$s\" but this product uses \"%2$s\". Upload the right plugin zip."
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:90
-msgid "Version history"
+#. 1: folder in the uploaded zip, 2: folder this product uses
+#: includes/class-keylion-releases.php:154
+msgid "(none)"
 msgstr ""
 
-#: includes/class-keylion-releases-admin.php:93
-msgid "No versions uploaded yet."
-msgstr ""
-
-#: includes/class-keylion-releases-admin.php:96
-msgid "Requires"
-msgstr ""
-
-#: includes/class-keylion-releases-admin.php:96 includes/class-keylion-releases-admin.php:127
-msgid "Size"
-msgstr ""
-
-#: includes/class-keylion-releases-admin.php:96
-msgid "Uploaded (UTC)"
-msgstr ""
-
-#: includes/class-keylion-releases.php:124
-msgid "No plugin or theme header with a Version was found in the zip."
-msgstr ""
-
-#: includes/class-keylion-releases.php:158
-msgid "The file could not be saved to the release folder."
-msgstr ""
-
-#: includes/class-keylion-releases.php:268
-msgid "This download link is not valid."
-msgstr ""
-
-#: includes/class-keylion-releases.php:272
-msgid "This download link has expired. Check for updates again."
-msgstr ""
-
-#: includes/class-keylion-releases.php:275
-msgid "This download link was made for a different site."
-msgstr ""
-
-#: includes/class-keylion-releases.php:281
-msgid "This download is no longer available."
-msgstr ""
-
-#: includes/class-keylion-releases.php:284
-msgid "Your license does not include this download."
-msgstr ""
-
-#: includes/class-keylion-releases.php:289
-msgid "The file could not be found."
-msgstr ""
-
-#: includes/class-keylion-releases.php:83
+#: includes/class-keylion-releases.php:167
 msgid "This server cannot read zip files (the PHP zip extension is missing)."
 msgstr ""
 
-#: includes/class-keylion-releases.php:87
+#: includes/class-keylion-releases.php:171
 msgid "That file is not a valid zip."
 msgstr ""
 
-#: includes/class-keylion-releases.php:97
+#: includes/class-keylion-releases.php:183
 msgid "The zip contains unsafe file paths."
+msgstr ""
+
+#: includes/class-keylion-releases.php:222
+msgid "No plugin or theme header with a Version was found in the zip."
+msgstr ""
+
+#: includes/class-keylion-releases.php:256
+msgid "The file could not be saved to the release folder."
+msgstr ""
+
+#: includes/class-keylion-releases.php:385
+msgid "This download link is not valid."
+msgstr ""
+
+#: includes/class-keylion-releases.php:389
+msgid "This download link has expired. Check for updates again."
+msgstr ""
+
+#: includes/class-keylion-releases.php:392
+msgid "This download link was made for a different site."
+msgstr ""
+
+#: includes/class-keylion-releases.php:398
+msgid "This download is no longer available."
+msgstr ""
+
+#: includes/class-keylion-releases.php:401
+msgid "Your license does not include this download."
+msgstr ""
+
+#: includes/class-keylion-releases.php:406 includes/class-keylion-releases.php:424
+msgid "The file could not be found."
 msgstr ""
 
 #: includes/class-keylion-rest.php:108
@@ -1049,15 +1199,15 @@ msgstr ""
 msgid "This key is for a different product."
 msgstr ""
 
-#: includes/class-keylion-rest.php:164
+#: includes/class-keylion-rest.php:165
 msgid "Please activate this site again."
 msgstr ""
 
-#: includes/class-keylion-rest.php:293
+#: includes/class-keylion-rest.php:297
 msgid "Your license no longer includes updates."
 msgstr ""
 
-#: includes/class-keylion-rest.php:305
+#: includes/class-keylion-rest.php:309
 msgid "Downloads are not available."
 msgstr ""
 
@@ -1073,8 +1223,28 @@ msgstr ""
 msgid "Too many failed attempts. Try again later."
 msgstr ""
 
-#: includes/class-keylion-settings.php:193
+#: includes/class-keylion-settings.php:197
 msgid "Save settings"
+msgstr ""
+
+#: includes/class-keylion-settings.php:209
+msgid "Store"
+msgstr ""
+
+#: includes/class-keylion-settings.php:210
+msgid "Admin"
+msgstr ""
+
+#: includes/class-keylion-settings.php:211
+msgid "Storefront"
+msgstr ""
+
+#: includes/class-keylion-settings.php:212
+msgid "System"
+msgstr ""
+
+#: includes/class-keylion-settings.php:214
+msgid "Settings sections"
 msgstr ""
 
 #: includes/class-keylion-settings.php:26
@@ -1186,6 +1356,10 @@ msgid "Allow duplicate keys when importing"
 msgstr ""
 
 #: includes/class-keylion-settings.php:59
+msgid "Fallback used when no store logo is chosen on the Theme page."
+msgstr ""
+
+#: includes/class-keylion-settings.php:59
 msgid "Logo URL for emails and certificates"
 msgstr ""
 
@@ -1247,48 +1421,340 @@ msgstr ""
 msgid "Tab title"
 msgstr ""
 
-#: includes/class-keylion-settings.php:75
-msgid "Activity (recommended)"
+#: includes/class-keylion-settings.php:74
+msgid "Lists the release files each license may download."
+msgstr ""
+
+#: includes/class-keylion-settings.php:74
+msgid "Show a software downloads tab in My Account"
 msgstr ""
 
 #: includes/class-keylion-settings.php:75
-msgid "Errors only"
-msgstr ""
-
-#: includes/class-keylion-settings.php:75
-msgid "Everything"
-msgstr ""
-
-#: includes/class-keylion-settings.php:75
-msgid "Log level"
-msgstr ""
-
-#: includes/class-keylion-settings.php:75
-msgid "Warnings and errors"
+msgid "Downloads tab title"
 msgstr ""
 
 #: includes/class-keylion-settings.php:76
+msgid "Hide the WooCommerce Downloads tab"
+msgstr ""
+
+#: includes/class-keylion-settings.php:76
+msgid ""
+"Removes the default Downloads tab from My Account. Use it when customers get their files from the Software tab."
+msgstr ""
+
+#: includes/class-keylion-settings.php:78
+msgid "Activity (recommended)"
+msgstr ""
+
+#: includes/class-keylion-settings.php:78
+msgid "Errors only"
+msgstr ""
+
+#: includes/class-keylion-settings.php:78
+msgid "Everything"
+msgstr ""
+
+#: includes/class-keylion-settings.php:78
+msgid "Log level"
+msgstr ""
+
+#: includes/class-keylion-settings.php:78
+msgid "Warnings and errors"
+msgstr ""
+
+#: includes/class-keylion-settings.php:79
 msgid "Keep logs for (days)"
 msgstr ""
 
-#: includes/class-keylion-settings.php:78
+#: includes/class-keylion-settings.php:81
 msgid "Delete all KeyLion data when the plugin is deleted"
 msgstr ""
 
-#: includes/class-keylion-settings.php:78
+#: includes/class-keylion-settings.php:81
 msgid "Licenses, activations, releases and logs. This cannot be undone."
 msgstr ""
 
+#: includes/class-keylion-theme.php:314
+msgid "Choose store logo"
+msgstr ""
+
+#: includes/class-keylion-theme.php:315
+msgid "Use this logo"
+msgstr ""
+
+#: includes/class-keylion-theme.php:316 includes/class-keylion-theme.php:402
+msgid "No logo chosen"
+msgstr ""
+
+#: includes/class-keylion-theme.php:33 includes/class-keylion-theme.php:383
+msgid "Brand color"
+msgstr ""
+
+#: includes/class-keylion-theme.php:33
+msgid "Buttons, switches, links and the current tab."
+msgstr ""
+
+#: includes/class-keylion-theme.php:336
+msgid "Theme"
+msgstr ""
+
+#: includes/class-keylion-theme.php:34
+msgid "Sidebar color"
+msgstr ""
+
+#: includes/class-keylion-theme.php:34
+msgid "The panel on the left. Light text is chosen to match."
+msgstr ""
+
+#: includes/class-keylion-theme.php:344
+msgid "Theme reset to the KeyLion defaults."
+msgstr ""
+
+#: includes/class-keylion-theme.php:35
+msgid "Text"
+msgstr ""
+
+#: includes/class-keylion-theme.php:36
+msgid "Descriptions and table headings."
+msgstr ""
+
+#: includes/class-keylion-theme.php:36
+msgid "Muted text"
+msgstr ""
+
+#: includes/class-keylion-theme.php:37
+msgid "Page background"
+msgstr ""
+
+#: includes/class-keylion-theme.php:38
+msgid "Card background"
+msgstr ""
+
+#: includes/class-keylion-theme.php:384
+msgid "Text and surfaces"
+msgstr ""
+
+#: includes/class-keylion-theme.php:385
+msgid "Status colors"
+msgstr ""
+
+#: includes/class-keylion-theme.php:39
+msgid "Borders"
+msgstr ""
+
+#: includes/class-keylion-theme.php:397
+msgid "Store logo"
+msgstr ""
+
+#: includes/class-keylion-theme.php:40
+msgid "Active keys and confirmations."
+msgstr ""
+
+#: includes/class-keylion-theme.php:40
+msgid "Success"
+msgstr ""
+
+#: includes/class-keylion-theme.php:407
+msgid "Choose logo"
+msgstr ""
+
+#: includes/class-keylion-theme.php:41
+msgid "Expired keys and cautions."
+msgstr ""
+
+#: includes/class-keylion-theme.php:41
+msgid "Warning"
+msgstr ""
+
+#: includes/class-keylion-theme.php:410
+msgid "Your account cannot upload files, so the logo cannot be changed here."
+msgstr ""
+
+#: includes/class-keylion-theme.php:413
+msgid "Logo height in the KeyLion header (px)"
+msgstr ""
+
+#: includes/class-keylion-theme.php:414
+msgid "Off shows the KeyLion logo instead."
+msgstr ""
+
+#: includes/class-keylion-theme.php:414
+msgid "Show the logo in the KeyLion header"
+msgstr ""
+
+#: includes/class-keylion-theme.php:42
+msgid "Disabled keys, errors and delete buttons."
+msgstr ""
+
+#: includes/class-keylion-theme.php:42
+msgid "Error"
+msgstr ""
+
+#: includes/class-keylion-theme.php:429
+msgid "Shape and type"
+msgstr ""
+
+#: includes/class-keylion-theme.php:43
+msgid "Inactive keys and log details."
+msgstr ""
+
+#: includes/class-keylion-theme.php:43
+msgid "Info"
+msgstr ""
+
+#: includes/class-keylion-theme.php:430
+msgid "0 is square. The default is 8."
+msgstr ""
+
+#: includes/class-keylion-theme.php:430
+msgid "Corner radius (px)"
+msgstr ""
+
+#: includes/class-keylion-theme.php:431
+msgid "Font"
+msgstr ""
+
+#: includes/class-keylion-theme.php:432
+msgid "Between 12 and 16. The default is 13."
+msgstr ""
+
+#: includes/class-keylion-theme.php:432
+msgid "Text size (px)"
+msgstr ""
+
+#: includes/class-keylion-theme.php:436
+msgid "Where it applies"
+msgstr ""
+
+#: includes/class-keylion-theme.php:437
+msgid "The theme always applies to the KeyLion admin screens and to add-ons."
+msgstr ""
+
+#: includes/class-keylion-theme.php:438
+msgid "Full-screen layout"
+msgstr ""
+
+#: includes/class-keylion-theme.php:438
+msgid ""
+"Shows KeyLion with its own sidebar and hides the WordPress menu on KeyLion screens. A Back to WordPress link stays at the bottom of the sidebar."
+msgstr ""
+
+#: includes/class-keylion-theme.php:439
+msgid "Apply the theme to the My Account license keys tab"
+msgstr ""
+
+#: includes/class-keylion-theme.php:439
+msgid "Turn off to leave that tab in KeyLion default styling."
+msgstr ""
+
+#: includes/class-keylion-theme.php:442
+msgid "Save theme"
+msgstr ""
+
+#: includes/class-keylion-theme.php:443
+msgid ""
+"Reset every theme setting, including the logo, to the KeyLion defaults?"
+msgstr ""
+
+#: includes/class-keylion-theme.php:443
+msgid "Reset to defaults"
+msgstr ""
+
+#: includes/class-keylion-theme.php:453
+msgid "Live preview"
+msgstr ""
+
+#: includes/class-keylion-theme.php:461
+msgid "Pro License"
+msgstr ""
+
+#: includes/class-keylion-theme.php:462
+msgid "Changes show here before you save."
+msgstr ""
+
+#: includes/class-keylion-theme.php:463
+msgid "New"
+msgstr ""
+
+#: includes/class-keylion-theme.php:465
+msgid "Auto-renew"
+msgstr ""
+
+#: includes/class-keylion-theme.php:466 sdk/keylion-sdk.php:217 sdk/keylion-sdk.php:243
+msgid "Activate"
+msgstr ""
+
+#: includes/class-keylion-theme.php:466
+msgid "Details"
+msgstr ""
+
+#: includes/class-keylion-theme.php:466
+msgid "Revoke"
+msgstr ""
+
+#: includes/class-keylion-theme.php:50
+msgid "KeyLion default"
+msgstr ""
+
+#: includes/class-keylion-theme.php:51
+msgid "System font"
+msgstr ""
+
+#: includes/class-keylion-theme.php:52
+msgid "Same as the site or WordPress admin"
+msgstr ""
+
+#: includes/class-keylion-theme.php:53
+msgid "Serif"
+msgstr ""
+
+#: includes/class-keylion-theme.php:54
+msgid "Monospace"
+msgstr ""
+
+#: includes/class-keylion-tools.php:100
+msgid "Skipped (already exist)"
+msgstr ""
+
 #: includes/class-keylion-tools.php:101
+msgid "Skipped (invalid)"
+msgstr ""
+
+#: includes/class-keylion-tools.php:106
 msgid "Import"
 msgstr ""
 
-#: includes/class-keylion-tools.php:114
+#: includes/class-keylion-tools.php:119
 msgid "Choose a product to assign the keys to."
 msgstr ""
 
-#: includes/class-keylion-tools.php:157
+#: includes/class-keylion-tools.php:162
 msgid "That import expired. Please start again."
+msgstr ""
+
+#: includes/class-keylion-tools.php:217
+msgid "Import files from Easy Digital Downloads"
+msgstr ""
+
+#: includes/class-keylion-tools.php:218
+msgid ""
+"Copies the zip files attached to an EDD download into KeyLion as releases. The version is read from the zip. Files stored on other sites and versions KeyLion already has are skipped. Your EDD files are left untouched."
+msgstr ""
+
+#: includes/class-keylion-tools.php:221
+msgid "EDD download"
+msgstr ""
+
+#: includes/class-keylion-tools.php:222
+msgid "Import into product"
+msgstr ""
+
+#: includes/class-keylion-tools.php:223
+msgid "Import files"
+msgstr ""
+
+#: includes/class-keylion-tools.php:250
+msgid "Choose a download and a product."
 msgstr ""
 
 #: includes/class-keylion-tools.php:27
@@ -1313,91 +1779,144 @@ msgstr[1] ""
 msgid "Import cancelled."
 msgstr ""
 
-#: includes/class-keylion-tools.php:67
+#. 1: versions imported, 2: files skipped.
+#: includes/class-keylion-tools.php:43
+msgid ""
+"%1$d version(s) imported from Easy Digital Downloads, %2$d file(s) skipped."
+msgstr ""
+
+#: includes/class-keylion-tools.php:70
 msgid "Import keys you already have"
 msgstr ""
 
-#: includes/class-keylion-tools.php:69
+#: includes/class-keylion-tools.php:72
 msgid "Add a product first."
 msgstr ""
 
-#: includes/class-keylion-tools.php:73 includes/class-keylion-tools.php:93
+#: includes/class-keylion-tools.php:76 includes/class-keylion-tools.php:98
 msgid "Assign to"
 msgstr ""
 
-#: includes/class-keylion-tools.php:73
+#: includes/class-keylion-tools.php:76
 msgid "Imported keys are handed out one by one as orders come in."
 msgstr ""
 
-#: includes/class-keylion-tools.php:74
+#: includes/class-keylion-tools.php:77
 msgid "Keys, one per line"
 msgstr ""
 
-#: includes/class-keylion-tools.php:74
+#: includes/class-keylion-tools.php:77
 msgid ""
 "Or upload a .csv or .txt file below. For CSV the first column is the key."
 msgstr ""
 
-#: includes/class-keylion-tools.php:76
+#: includes/class-keylion-tools.php:79
 msgid "Preview import"
 msgstr ""
 
-#: includes/class-keylion-tools.php:80
+#: includes/class-keylion-tools.php:85
 msgid "Export"
 msgstr ""
 
-#: includes/class-keylion-tools.php:81
+#: includes/class-keylion-tools.php:86
 msgid ""
 "Downloads every license as a CSV, including the keys. Keep the file private."
 msgstr ""
 
-#: includes/class-keylion-tools.php:82
+#: includes/class-keylion-tools.php:87
 msgid "Export licenses (CSV)"
 msgstr ""
 
-#: includes/class-keylion-tools.php:84
+#: includes/class-keylion-tools.php:89
 msgid "Past orders"
 msgstr ""
 
-#: includes/class-keylion-tools.php:85
+#: includes/class-keylion-tools.php:90
 msgid ""
 "Issue keys for paid orders placed before KeyLion was set up. Orders that already have keys are skipped. Up to 100 orders per run."
 msgstr ""
 
-#: includes/class-keylion-tools.php:88
+#: includes/class-keylion-tools.php:93
 msgid "Create keys for past paid orders? Customers are not emailed."
 msgstr ""
 
-#: includes/class-keylion-tools.php:88
+#: includes/class-keylion-tools.php:93
 msgid "Issue keys for past orders"
 msgstr ""
 
-#: includes/class-keylion-tools.php:91
+#: includes/class-keylion-tools.php:96
 msgid "Review the import"
 msgstr ""
 
-#: includes/class-keylion-tools.php:94
+#: includes/class-keylion-tools.php:99
 msgid "Ready to import"
 msgstr ""
 
-#: includes/class-keylion-tools.php:95
-msgid "Skipped (already exist)"
+#: includes/class-keylion-ui.php:110
+msgid "Close"
 msgstr ""
 
-#: includes/class-keylion-tools.php:96
-msgid "Skipped (invalid)"
+#: includes/class-keylion-ui.php:130
+msgid "Hide"
 msgstr ""
 
-#: includes/class-keylion-ui.php:120 includes/class-keylion-ui.php:125
-msgid "Copied"
-msgstr ""
-
-#: includes/class-keylion-ui.php:120 includes/class-keylion-ui.php:125
-msgid "Copy"
-msgstr ""
-
-#: includes/class-keylion-ui.php:124
+#: includes/class-keylion-ui.php:130
 msgid "Show"
+msgstr ""
+
+#: includes/class-keylion-ui.php:147
+msgid "Copy key"
+msgstr ""
+
+#: includes/class-keylion-ui.php:154
+msgid "Hide key"
+msgstr ""
+
+#: includes/class-keylion-ui.php:154
+msgid "Show key"
+msgstr ""
+
+#: includes/class-keylion-ui.php:220
+msgid "Rows per page"
+msgstr ""
+
+#. %s: drop-down menu with the page size.
+#: includes/class-keylion-ui.php:228
+msgid "Show %s per page"
+msgstr ""
+
+#. 1: first row on this page, 2: last row on this page, 3: total rows.
+#: includes/class-keylion-ui.php:231
+msgid "%1$s–%2$s of %3$s"
+msgstr ""
+
+#: includes/class-keylion-ui.php:235
+msgid "Pagination"
+msgstr ""
+
+#: includes/class-keylion-ui.php:237
+msgid "Previous page"
+msgstr ""
+
+#. %s: page number.
+#: includes/class-keylion-ui.php:257
+msgid "Page %s"
+msgstr ""
+
+#: includes/class-keylion-ui.php:262
+msgid "Next page"
+msgstr ""
+
+#: includes/class-keylion-ui.php:286
+msgid "Add"
+msgstr ""
+
+#: includes/class-keylion-ui.php:287
+msgid "Search..."
+msgstr ""
+
+#: includes/class-keylion-ui.php:288
+msgid "Nothing left to add."
 msgstr ""
 
 #. Plugin Name of the plugin
@@ -1412,50 +1931,76 @@ msgid ""
 "License manager for WooCommerce. Sell software, issue license keys, limit activations and deliver updates, all from one admin."
 msgstr ""
 
-#: sdk/keylion-sdk.php:123
-msgid "The license server sent an answer that could not be verified."
+#. %d: HTTP status code
+#: sdk/keylion-sdk.php:142
+msgid ""
+"The license server sent an answer that could not be verified (HTTP %d)."
 msgstr ""
 
-#: sdk/keylion-sdk.php:126
+#: sdk/keylion-sdk.php:144
+msgid ""
+"The store site was in maintenance mode or unavailable. Try the update again in a minute."
+msgstr ""
+
+#: sdk/keylion-sdk.php:148
 msgid "The license server answer failed its signature check."
 msgstr ""
 
-#: sdk/keylion-sdk.php:130
+#: sdk/keylion-sdk.php:152
 msgid "The license server answer did not match this request."
 msgstr ""
 
-#: sdk/keylion-sdk.php:133
+#: sdk/keylion-sdk.php:155
 msgid "The license server answer is out of date. Check this site's clock."
 msgstr ""
 
-#: sdk/keylion-sdk.php:183
-msgid "License key"
-msgstr ""
-
-#: sdk/keylion-sdk.php:192
-msgid "Activate"
-msgstr ""
-
-#: sdk/keylion-sdk.php:192
+#: sdk/keylion-sdk.php:217 sdk/keylion-sdk.php:243
 msgid "Deactivate on this site"
 msgstr ""
 
-#: sdk/keylion-sdk.php:213
+#. %s: date
+#: sdk/keylion-sdk.php:231
+msgid "Expires %s"
+msgstr ""
+
+#: sdk/keylion-sdk.php:270
 msgid "Activation failed."
 msgstr ""
 
-#: sdk/keylion-sdk.php:226
+#: sdk/keylion-sdk.php:283
 msgid "License activated."
 msgstr ""
 
-#: sdk/keylion-sdk.php:236
+#: sdk/keylion-sdk.php:293
 msgid "License deactivated on this site."
 msgstr ""
 
-#: sdk/keylion-sdk.php:343
+#: sdk/keylion-sdk.php:347
+msgid "No license key is saved on this site."
+msgstr ""
+
+#. %s: license status
+#: sdk/keylion-sdk.php:352
+msgid "The license on this site is not active (status: %s)."
+msgstr ""
+
+#: sdk/keylion-sdk.php:361
+msgid "The license server refused the request."
+msgstr ""
+
+#: sdk/keylion-sdk.php:438
+msgid "The store has no checksum saved for this release."
+msgstr ""
+
+#: sdk/keylion-sdk.php:440
 msgid "Your license does not include this update."
 msgstr ""
 
-#: sdk/keylion-sdk.php:354
+#. %s: reason the update could not be downloaded
+#: sdk/keylion-sdk.php:443
+msgid "Could not get the update: %s"
+msgstr ""
+
+#: sdk/keylion-sdk.php:459
 msgid "The downloaded update did not match its checksum and was discarded."
 msgstr ""
