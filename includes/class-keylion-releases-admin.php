@@ -19,6 +19,7 @@ class KeyLion_Releases_Admin {
 
 	public static function messages( $m ) {
 		$m['release_added']   = __( 'Version published. It is now the current release.', 'keylion' );
+		$m['release_stored']  = __( 'Version saved. It is not the current release, so customers keep getting the stable version.', 'keylion' );
 		$m['release_current'] = __( 'That version is now the current release.', 'keylion' );
 		$m['release_removed'] = __( 'Version removed.', 'keylion' );
 		$m['release_cancel']  = __( 'Upload cancelled.', 'keylion' );
@@ -82,18 +83,21 @@ class KeyLion_Releases_Admin {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		KeyLion_Admin::nonce_fields( 'release_wait' );
 		echo '<input type="hidden" name="product_id" value="' . (int) $product_id . '" />';
-		KeyLion_UI::input( 'update_wait', KeyLion_Releases::update_wait(), __( 'Minutes between update checks', 'keylion' ), __( 'How long a customer site waits before asking this store for the latest version again. From 5 to 1440 minutes (24 hours). It applies to every product. KeyLion Pro 0.1.09 and later follow it; older versions use their own built-in wait.', 'keylion' ), array( 'type' => 'number', 'min' => 5, 'max' => 1440, 'step' => 1, 'small' => true, 'required' => true ) );
-		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save', 'keylion' ) . '</button></form></div>';
+		echo '<div class="kl-field"><label class="kl-label" for="kl-update-wait">' . esc_html__( 'Minutes between update checks', 'keylion' ) . '</label>';
+		echo '<div class="kl-inline"><input class="kl-input kl-input--sm" type="number" id="kl-update-wait" name="update_wait" value="' . esc_attr( KeyLion_Releases::update_wait() ) . '" min="5" max="1440" step="1" required="required" />';
+		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Save', 'keylion' ) . '</button></div>';
+		echo '<span class="kl-desc">' . esc_html__( 'How long a customer site waits before asking this store for the latest version again. From 5 to 1440 minutes (24 hours). It applies to every product. KeyLion Pro 0.1.09 and later follow it; older versions use their own built-in wait.', 'keylion' ) . '</span></div></form></div>';
 
 		echo '<div class="kl-card"><h2 class="kl-card__title">' . esc_html__( 'Upload a new version', 'keylion' ) . '</h2>';
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		KeyLion_Admin::nonce_fields( 'release_upload' );
 		echo '<input type="hidden" name="product_id" value="' . (int) $product_id . '" />';
 		echo '<div class="kl-field"><label class="kl-label" for="kl-release-zip">' . esc_html__( 'Plugin or theme zip', 'keylion' ) . '</label>';
-		echo '<input type="file" id="kl-release-zip" name="release_zip" accept=".zip,application/zip" required />';
+		echo '<div class="kl-filebox"><input type="file" id="kl-release-zip" name="release_zip" accept=".zip,application/zip" required />';
+		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Upload and review', 'keylion' ) . '</button></div>';
 		/* translators: %s: maximum upload size. */
 		echo '<span class="kl-desc">' . esc_html( sprintf( __( 'KeyLion reads the version and changelog from the file. Largest upload allowed here: %s.', 'keylion' ), size_format( wp_max_upload_size() ) ) ) . '</span></div>';
-		echo '<button type="submit" class="kl-btn kl-btn--primary">' . esc_html__( 'Upload and review', 'keylion' ) . '</button></form></div>';
+		echo '</form></div>';
 
 		echo '<div class="kl-card kl-card--table"><h2 class="kl-card__title">' . esc_html__( 'Version history', 'keylion' ) . '</h2>';
 		$history = KeyLion_Releases::history( $product_id );
@@ -218,7 +222,9 @@ class KeyLion_Releases_Admin {
 		if ( is_wp_error( $result ) ) {
 			self::back( $pending['product_id'], array( 'kl_error' => $result->get_error_message() ) );
 		}
-		self::back( $pending['product_id'], array( 'kl_notice' => 'release_added' ) );
+		$added = KeyLion_Releases::get( (int) $result );
+		$kept = is_array( $added ) && empty( $added['is_current'] );
+		self::back( $pending['product_id'], array( 'kl_notice' => $kept ? 'release_stored' : 'release_added' ) );
 	}
 
 	public static function handle_release_cancel() {

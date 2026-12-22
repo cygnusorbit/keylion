@@ -61,17 +61,37 @@ class KeyLion_Admin {
 		return $args ? add_query_arg( $args, $url ) : $url;
 	}
 
+	/** The KeyLion logo shown in the admin header when no store logo is chosen. */
+	public static function default_logo() {
+		return '<img class="kl-header__logo-img kl-header__logo-img--default" src="' . esc_url( KEYLION_URL . 'assets/img/keylion-logo.png' ) . '" alt="KeyLion" width="146" height="32" style="height:32px" />';
+	}
+
+	/** The sidebar menu icon: the KeyLion SVG as a data URI, so WordPress can colour it like its own icons. */
+	private static function menu_icon() {
+		$file = KEYLION_PATH . 'assets/img/keylion-icon.svg';
+		$svg  = is_readable( $file ) ? file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local plugin file.
+		if ( ! $svg ) {
+			return 'dashicons-admin-network';
+		}
+		return 'data:image/svg+xml;base64,' . base64_encode( str_replace( '#fff', '#a7aaad', $svg ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- the documented way to pass an SVG menu icon.
+	}
+
 	public static function menu() {
 		$pages = self::pages();
 		if ( ! $pages ) {
 			return;
 		}
-		add_menu_page( 'KeyLion', 'KeyLion', self::cap(), 'keylion', '__return_null', 'dashicons-admin-network', 56 );
+		add_menu_page( 'KeyLion', 'KeyLion', self::cap(), 'keylion', '__return_null', self::menu_icon(), 56 );
+		$own = self::own_slugs();
+		// Opened from KeyLion's own navigation, so left out of the WordPress side menu.
+		$not_in_sidebar = array( 'tools', 'logs', 'theme' );
 		foreach ( $pages as $slug => $page ) {
 			$title = $page['title'];
 			// A hidden page is registered under options.php, which has no visible menu, so WordPress
 			// still allows admin.php?page=... but nothing is listed. (Removing the entry afterwards breaks access.)
-			$parent = empty( $page['hidden'] ) ? 'keylion' : 'options.php';
+			// Add-on pages (anything not KeyLion's own) are handled the same way.
+			$tabs_only = in_array( $slug, $not_in_sidebar, true ) || ! in_array( $slug, $own, true );
+			$parent    = ( empty( $page['hidden'] ) && ! $tabs_only ) ? 'keylion' : 'options.php';
 			add_submenu_page( $parent, $title, $title, self::cap(), self::page_slug( $slug ), self::callback_for( $slug ) );
 		}
 	}
@@ -130,9 +150,10 @@ class KeyLion_Admin {
 		}
 		echo '<div class="wrap kl-wrap">';
 		echo '<div class="kl-header"><div class="kl-header__brand">';
-		echo class_exists( 'KeyLion_Theme', false ) ? KeyLion_Theme::header_logo() : '<span class="kl-header__logo" aria-hidden="true">K</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		echo '<div><h1 class="kl-header__title">' . esc_html( $pages[ $slug ]['title'] ) . '</h1>';
-		echo '<span class="kl-header__version">KeyLion ' . esc_html( KEYLION_VERSION ) . '</span></div></div>';
+		echo '<div class="kl-header__id">';
+		echo class_exists( 'KeyLion_Theme', false ) ? KeyLion_Theme::header_logo() : self::default_logo(); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<span class="kl-header__version">v' . esc_html( KEYLION_VERSION ) . '</span></div>';
+		echo '<h1 class="kl-header__title">' . esc_html( $pages[ $slug ]['title'] ) . '</h1></div>';
 		echo '<div class="kl-toolbar__actions">';
 		do_action( 'keylion_header_actions', $slug );
 		echo '</div></div><hr class="wp-header-end" />';
@@ -249,7 +270,7 @@ class KeyLion_Admin {
 	}
 
 	private static function brand_mark() {
-		$logo = class_exists( 'KeyLion_Theme', false ) ? KeyLion_Theme::header_logo() : '<span class="kl-header__logo" aria-hidden="true">K</span>';
+		$logo = class_exists( 'KeyLion_Theme', false ) ? KeyLion_Theme::header_logo() : self::default_logo();
 		return '<span class="kl-brand__logo">' . $logo . '</span>';
 	}
 

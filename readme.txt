@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.08
+Stable tag: 0.1.09
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,13 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 
 == Changelog ==
 
+= 0.1.09 =
+* Fix: publishing a pre-release version now says it was saved and is not the current release, instead of saying it is the current release.
+* Change: the WordPress side menu is shorter. Tools, Logs, Theme and add-on pages are no longer listed there; open them from KeyLion's own navigation.
+
 = 0.1.08 =
+* Design: on a product, "What do you sell?" now says that themes and web apps (for example Next.js) are supported.
+* Design: the KeyLion logo is the default logo in the admin header, and the KeyLion icon is the menu icon.
 * New: two hooks for add-ons that offer pre-release versions. keylion_release_is_current lets an add-on keep a new upload from becoming the current release, and keylion_update_release lets it offer a different version to a license (for example a beta it opted in to). Nothing changes unless an add-on uses them. The KeyLion Betas add-on needs this release.
 * Fix: add-on pages: text inside table cards now has side padding, long dropdown labels fit, sub-headings in table cards are styled, and the Save row has the same spacing as a card.
 * Change: add-on pages (All Access, Upgrades, Reports and the rest) now sit in a second row of tabs under the main tab bar. The row shows on the Add-ons page and on every add-on page.

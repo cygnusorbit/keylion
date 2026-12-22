@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103.36 90.35">
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path d="M12.92,25.84v16.15H0V0h12.92v16.15h6.46V0h12.92v16.15l-4.84,4.84,4.84,4.85v16.15h-12.92v-16.15h-6.46Z" style="fill: #fff;"/>
+      <path d="M67.83,12.92v9.69h-19.38v3.23h19.38v9.69h-32.3V0h32.3v9.69h-19.38v3.23h19.38M67.83,38.76v9.69h-32.3v-9.69h32.3Z" style="fill: #fff;"/>
+      <path d="M80.75,25.84h-9.69V0h12.92v16.15h6.46V0h12.92v25.84h-9.69v16.15h-12.92v-16.15Z" style="fill: #fff;"/>
+    </g>
+    <g>
+      <path d="M0,84.77v-36.32h11.17v27.94h5.59v-5.59h11.17v13.97H0Z" style="fill: #fff;"/>
+      <path d="M41.9,48.45v30.73h-11.17v-30.73h11.17ZM41.9,81.97v8.38h-11.17v-8.38h11.17Z" style="fill: #fff;"/>
+      <path d="M44.7,79.18v-30.73h27.94v30.73h-27.94ZM72.63,81.97v8.38h-27.94v-8.38h27.94ZM55.87,70.8h5.59v-13.97h-5.59v13.97Z" style="fill: #fff;"/>
+      <path d="M103.36,48.45v36.32h-11.17v-27.93h-5.59v27.93h-11.17v-36.32h27.94Z" style="fill: #fff;"/>
+    </g>
+  </g></svg>

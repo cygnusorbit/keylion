@@ -272,7 +272,7 @@ class KeyLion_Theme {
 	public static function header_logo() {
 		$url = self::get( 'logo_in_header' ) ? self::logo_url() : '';
 		if ( '' === $url ) {
-			return '<span class="kl-header__logo" aria-hidden="true">K</span>';
+			return KeyLion_Admin::default_logo();
 		}
 		return '<img class="kl-header__logo-img" src="' . esc_url( $url ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" style="height:' . (int) self::get( 'logo_height', 36 ) . 'px" />';
 	}
@@ -411,7 +411,7 @@ class KeyLion_Theme {
 		}
 		echo '</div>';
 		KeyLion_UI::input( 'keylion_theme[logo_height]', $v['logo_height'], __( 'Logo height in the KeyLion header (px)', 'keylion' ), '', array( 'type' => 'number', 'min' => 24, 'max' => 64, 'small' => true ) );
-		KeyLion_UI::toggle( 'keylion_theme[logo_in_header]', $v['logo_in_header'], __( 'Show the logo in the KeyLion header', 'keylion' ), __( 'Off shows the KeyLion mark instead.', 'keylion' ) );
+		KeyLion_UI::toggle( 'keylion_theme[logo_in_header]', $v['logo_in_header'], __( 'Show the logo in the KeyLion header', 'keylion' ), __( 'Off shows the KeyLion logo instead.', 'keylion' ) );
 		echo '</div>';
 
 		// Colors.

@@ -224,8 +224,8 @@ class KeyLion_Products_Admin {
 		echo '</div></div>';
 
 		echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Software and updates', 'keylion' ) . '</h2></div><div class="kl-card__body kl-form-rows">';
-		KeyLion_UI::select( 's[software_type]', $settings['software_type'], array( 'plugin' => __( 'WordPress plugin', 'keylion' ), 'theme' => __( 'WordPress theme', 'keylion' ), 'other' => __( 'Other software', 'keylion' ) ), __( 'What do you sell?', 'keylion' ) );
-		KeyLion_UI::input( 's[software_slug]', $settings['software_slug'], __( 'Plugin file or theme folder', 'keylion' ), __( 'For a plugin, the path WordPress uses, for example my-plugin/my-plugin.php.', 'keylion' ) );
+		KeyLion_UI::select( 's[software_type]', $settings['software_type'], array( 'plugin' => __( 'WordPress plugin', 'keylion' ), 'theme' => __( 'WordPress theme', 'keylion' ), 'other' => __( 'Web app or other software (for example Next.js)', 'keylion' ) ), __( 'What do you sell?', 'keylion' ), __( 'Plugins and themes get updates through WordPress. A web app gets licensing only: you deploy updates yourself.', 'keylion' ) );
+		KeyLion_UI::input( 's[software_slug]', $settings['software_slug'], __( 'Plugin file or theme folder', 'keylion' ), __( 'For a plugin, the path WordPress uses, for example my-plugin/my-plugin.php. For a theme, its folder name. Not used for a web app.', 'keylion' ) );
 		echo '<div class="kl-row">';
 		KeyLion_UI::input( 's[requires_wp]', $settings['requires_wp'], __( 'Requires WordPress', 'keylion' ), '', array( 'small' => true ) );
 		KeyLion_UI::input( 's[requires_php]', $settings['requires_php'], __( 'Requires PHP', 'keylion' ), '', array( 'small' => true ) );
