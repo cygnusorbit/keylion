@@ -327,7 +327,9 @@ class KeyLion_Products_Admin {
 
 			$product->set_name( $name );
 			$product->set_description( isset( $p['description'] ) ? wp_kses_post( $p['description'] ) : '' );
-			$product->set_status( 'publish' );
+			if ( ! $id ) {
+				$product->set_status( 'publish' ); // An existing product keeps its status.
+			}
 			$product->set_virtual( true );
 			if ( 'simple' === $type ) {
 				$product->set_regular_price( isset( $p['price'] ) ? wc_format_decimal( $p['price'] ) : '' );

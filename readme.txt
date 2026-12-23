@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.13
+Stable tag: 0.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ In your database, encrypted. Add a `KEYLION_SECRET` constant to wp-config.php to
 Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is plain, readable code.
 
 == Changelog ==
+
+= 0.1.14 =
+* Fix: saving an existing product in KeyLion keeps its status. A private or draft product is no longer published.
 
 = 0.1.13 =
 * New: search box at the top of every KeyLion screen for pages, products, licenses, sites, releases, generators and logs.
@@ -115,6 +118,9 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 * First release.
 
 == Upgrade Notice ==
+
+= 0.1.14 =
+Important if you have private or draft products: saving one in KeyLion no longer publishes it.
 
 = 0.1.13 =
 Adds a search box, product categories on the product screen and grouped add-on switches.
