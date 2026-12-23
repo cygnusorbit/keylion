@@ -1,0 +1,15 @@
+.kl-wrap .kl-gsearch { position: relative; width: 300px; max-width: 100%; }
+.kl-wrap .kl-gsearch__input { width: 100%; max-width: none; margin: 0; }
+.kl-wrap .kl-gsearch__results { position: absolute; z-index: 1000; top: 100%; right: 0; width: 380px; max-width: 90vw; max-height: 420px; overflow-y: auto; margin-top: 6px; padding: 6px; background: var(--kl-card); border: 1px solid var(--kl-border); border-radius: var(--kl-radius); box-shadow: var(--kl-shadow-lg); }
+.rtl .kl-wrap .kl-gsearch__results { right: auto; left: 0; }
+.kl-wrap .kl-gsearch__results[hidden] { display: none; }
+.kl-wrap .kl-gsearch__group { margin: 8px 10px 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--kl-muted); }
+.kl-wrap .kl-gsearch__item { display: block; padding: 7px 10px; text-decoration: none; color: var(--kl-ink); border-radius: var(--kl-radius-sm); }
+.kl-wrap .kl-gsearch__item:hover, .kl-wrap .kl-gsearch__item.is-active { background: var(--kl-secondary); color: var(--kl-ink); }
+.kl-wrap .kl-gsearch__title { display: block; font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.kl-wrap .kl-gsearch__meta { display: block; font-size: 12px; color: var(--kl-muted); }
+.kl-wrap .kl-gsearch__none { margin: 8px 10px; color: var(--kl-muted); }
+/* Stacked header: the box sits on the left, so the list opens to the right of it. */
+@media screen and (max-width: 782px) {
+	.kl-wrap .kl-gsearch__results, .rtl .kl-wrap .kl-gsearch__results { left: 0; right: auto; width: 100%; }
+}

@@ -1,0 +1,12 @@
+.kl-wrap .kl-unlocks__head { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--kl-border); }
+.kl-wrap .kl-unlocks__head .kl-toggle { align-items: center; margin: 0; }
+.kl-wrap .kl-unlocks__body { border-bottom: 1px solid var(--kl-border); }
+.kl-wrap .kl-unlocks:last-child .kl-unlocks__head:last-child, .kl-wrap .kl-unlocks:last-child .kl-unlocks__body { border-bottom: 0; }
+.kl-wrap .kl-unlocks__btn { display: flex; flex: 1; align-items: center; gap: 8px; min-height: 48px; margin: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; text-align: left; color: var(--kl-ink); background: none; border: 0; cursor: pointer; }
+.rtl .kl-wrap .kl-unlocks__btn { text-align: right; }
+.kl-wrap .kl-unlocks__btn:focus-visible { outline: 2px solid var(--kl-primary); outline-offset: 2px; }
+.kl-wrap .kl-unlocks__arrow { width: 7px; height: 7px; margin: 0 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.rtl .kl-wrap .kl-unlocks__arrow { transform: rotate(135deg); }
+.kl-wrap .kl-unlocks__btn[aria-expanded="true"] .kl-unlocks__arrow { transform: rotate(45deg); }
+.kl-wrap .kl-unlocks__count { padding: 1px 8px; font-size: 12px; font-weight: 500; color: var(--kl-muted); background: var(--kl-secondary); border-radius: 999px; }
+.kl-wrap .kl-unlocks__body[hidden] { display: none; }

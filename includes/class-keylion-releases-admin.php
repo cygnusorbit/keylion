@@ -72,8 +72,9 @@ class KeyLion_Releases_Admin {
 		$pending       = $pending_token ? get_transient( 'keylion_pending_' . $pending_token ) : false;
 		$current       = KeyLion_Releases::current_version( $product_id );
 
-		echo '<div class="kl-toolbar"><form method="get"><input type="hidden" name="page" value="keylion-releases" />';
-		echo '<select class="kl-select" name="product_id" onchange="this.form.submit()">';
+		echo '<div class="kl-toolbar"><form method="get" class="kl-inline"><input type="hidden" name="page" value="keylion-releases" />';
+		echo '<label class="kl-label" for="kl-release-product" style="margin:0;white-space:nowrap">' . esc_html__( 'Select Product:', 'keylion' ) . '</label>';
+		echo '<select class="kl-select" id="kl-release-product" name="product_id" onchange="this.form.submit()">';
 		foreach ( $products as $id => $name ) {
 			echo '<option value="' . (int) $id . '"' . selected( $product_id, $id, false ) . '>' . esc_html( $name ) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}

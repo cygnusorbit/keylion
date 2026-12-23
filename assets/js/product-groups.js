@@ -20,3 +20,29 @@
 		});
 	});
 }());
+
+/* "Hide $0.00 Product" switch. Also updates each group's count and hides groups left empty. */
+(function () {
+	'use strict';
+	var KEY = 'keylion_hide_free';
+	var box = document.querySelector('input[type="checkbox"][name="kl_hide_free"]');
+	if (!box) { return; }
+	function apply() {
+		Array.prototype.forEach.call(document.querySelectorAll('.kl-group'), function (group) {
+			var shown = 0;
+			Array.prototype.forEach.call(group.querySelectorAll('tr:not(.kl-group__head)'), function (row) {
+				var hide = box.checked && row.hasAttribute('data-kl-free');
+				row.classList.toggle('is-hidden-free', hide);
+				if (!hide) { shown += 1; }
+			});
+			group.classList.toggle('is-all-free', shown === 0);
+			group.querySelector('.kl-group__count').textContent = shown;
+		});
+	}
+	try { box.checked = window.localStorage.getItem(KEY) === '1'; } catch (e) {}
+	box.addEventListener('change', function () {
+		try { window.localStorage.setItem(KEY, box.checked ? '1' : '0'); } catch (e) {}
+		apply();
+	});
+	apply();
+}());

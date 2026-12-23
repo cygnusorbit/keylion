@@ -361,3 +361,11 @@ body.kl-app .kl-wrap.kl-shell { margin: 0; max-width: none; min-height: 100vh; }
 .kl-wrap .kl-pair .kl-table td { padding: 0 0 10px; }
 .kl-wrap .kl-pair .kl-code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 1100px) { .kl-pair { grid-template-columns: minmax(0, 1fr); } }
+
+.kl-form-rows .kl-field.kl-ms .kl-ms__pop { grid-column: 1 / -1; }
+
+/* Current tab: brand color. */
+.kl-wrap .kl-nav a.is-current,
+.kl-wrap .kl-nav a.is-current:hover { background: var(--kl-primary); color: var(--kl-primary-foreground); }
+.kl-wrap .kl-nav--sub a.is-current,
+.kl-wrap .kl-nav--sub a.is-current:hover { background: var(--kl-primary-soft); color: var(--kl-primary-dark); box-shadow: inset 0 0 0 1px var(--kl-primary-line); }

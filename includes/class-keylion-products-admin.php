@@ -1,7 +1,7 @@
 <?php
 /**
  * The KeyLion product screen: create and edit a WooCommerce product and its license settings in one place.
- * Common fields only; images, categories, SEO and plugin fields stay in the WooCommerce editor ("Open in WooCommerce").
+ * Common fields only; images, SEO and plugin fields stay in the WooCommerce editor ("Open in WooCommerce").
  *
  * @package KeyLion
  */
@@ -52,21 +52,27 @@ class KeyLion_Products_Admin {
 	public static function render_list() {
 		global $wpdb;
 		echo '<div class="kl-card kl-card--table"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'Products', 'keylion' ) . '</h2><span class="kl-muted kl-card__sub">' . esc_html__( 'Products you sell with license keys. KeyLion creates and keeps the WooCommerce product in sync.', 'keylion' ) . '</span>';
-		echo '<a class="kl-btn kl-btn--primary" href="' . esc_url( KeyLion_Admin::url( 'product' ) ) . '">' . esc_html__( 'Add product', 'keylion' ) . '</a></div>';
-
 		$rows = KeyLion_Products::managed();
+		echo '<div class="kl-head-actions"><a class="kl-btn kl-btn--primary" href="' . esc_url( KeyLion_Admin::url( 'product' ) ) . '">' . esc_html__( 'Add product', 'keylion' ) . '</a>';
+		if ( $rows ) {
+			$zero = html_entity_decode( wp_strip_all_tags( wc_price( 0 ) ), ENT_QUOTES, 'UTF-8' );
+			/* translators: %s: a zero price, for example $0.00 */
+			KeyLion_UI::toggle( 'kl_hide_free', false, sprintf( __( 'Hide %s Product', 'keylion' ), $zero ) );
+		}
+		echo '</div></div>';
+
 		if ( ! $rows ) {
 			KeyLion_UI::empty_state( __( 'No products yet. Add your first one to start selling keys.', 'keylion' ) );
 			echo '</div>';
 			return;
 		}
 		echo '<div class="kl-table-wrap"><table class="kl-table"><thead><tr>';
-		foreach ( array( __( 'Product', 'keylion' ), __( 'Type', 'keylion' ), __( 'Price', 'keylion' ), __( 'Keys sold', 'keylion' ), __( 'Latest version', 'keylion' ), '' ) as $heading ) {
+		foreach ( array( __( 'Product', 'keylion' ), __( 'Type', 'keylion' ), __( 'Price', 'keylion' ), __( 'Keys sold', 'keylion' ), __( 'Latest version', 'keylion' ), __( 'Updated', 'keylion' ), '' ) as $heading ) {
 			echo '<th>' . esc_html( $heading ) . '</th>';
 		}
 		echo '</tr></thead>';
 		foreach ( KeyLion_Product_Groups::group( $rows ) as $group ) {
-		KeyLion_Product_Groups::open( $group, 6 );
+		KeyLion_Product_Groups::open( $group, 7 );
 			foreach ( $group['rows'] as $row ) {
 				$product = wc_get_product( $row['product_id'] );
 				if ( ! $product ) {
@@ -74,11 +80,15 @@ class KeyLion_Products_Admin {
 				}
 				$sold    = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . KeyLion_DB::t( 'licenses' ) . ' WHERE product_id = %d', (int) $row['product_id'] ) ); // phpcs:ignore WordPress.DB
 				$version = class_exists( 'KeyLion_Releases', false ) ? KeyLion_Releases::current_version( $row['product_id'] ) : null;
-				echo '<tr><td><strong>' . esc_html( $product->get_name() ) . '</strong></td>';
+				$price = $product->is_type( 'variable' ) ? $product->get_variation_price( 'max' ) : $product->get_price();
+				$free  = is_numeric( $price ) && 0.0 === (float) $price;
+				echo '<tr' . ( $free ? ' data-kl-free="1"' : '' ) . '><td><strong>' . esc_html( $product->get_name() ) . '</strong></td>';
 				echo '<td>' . esc_html( $product->is_type( 'variable' ) ? __( 'Tiers', 'keylion' ) : __( 'Single price', 'keylion' ) ) . '</td>';
 				echo '<td>' . wp_kses_post( $product->get_price_html() ) . '</td>';
 				echo '<td>' . esc_html( number_format_i18n( $sold ) ) . '</td>';
-				echo '<td>' . ( $version ? esc_html( $version['version'] ) : '&mdash;' ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<td>' . ( $version ? esc_html( $version['version'] ) : '&mdash;' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				$modified = $product->get_date_modified();
+				echo '<td style="white-space:nowrap">' . ( $modified ? esc_html( wc_format_datetime( $modified ) ) : '&mdash;' ) . '</td><td>'; // phpcs:ignore WordPress.Security.EscapeOutput
 				echo '<a class="kl-btn kl-btn--sm" href="' . esc_url( KeyLion_Admin::url( 'product', array( 'id' => (int) $row['product_id'] ) ) ) . '">' . esc_html__( 'Edit', 'keylion' ) . '</a> ';
 				echo '<a class="kl-btn kl-btn--sm" href="' . esc_url( get_edit_post_link( $row['product_id'], 'raw' ) ) . '">' . esc_html__( 'Open in WooCommerce', 'keylion' ) . '</a> ';
 				echo '<a class="kl-btn kl-btn--sm kl-btn--danger" data-kl-confirm="' . esc_attr__( 'Archive this product? It is hidden from the shop. Keys already sold keep working.', 'keylion' ) . '" href="' . esc_url( KeyLion_Admin::action_url( 'product_archive', array( 'id' => (int) $row['product_id'] ) ) ) . '">' . esc_html__( 'Archive', 'keylion' ) . '</a>';
@@ -196,6 +206,7 @@ class KeyLion_Products_Admin {
 			KeyLion_UI::select( 'p[type]', 'simple', array( 'simple' => __( 'Single price', 'keylion' ), 'variable' => __( 'Tiers (for example 1 site, 5 sites, unlimited)', 'keylion' ) ), __( 'How is it sold?', 'keylion' ) );
 		}
 		KeyLion_UI::textarea( 'p[description]', $product ? $product->get_description() : '', __( 'Description', 'keylion' ), '', array( 'rows' => 4 ) );
+		KeyLion_Product_Categories::field( $product );
 		if ( ! $is_variable ) {
 			echo '<div class="kl-row" data-kl-depends="p[type]=simple">';
 			KeyLion_UI::input( 'p[price]', $product ? $product->get_regular_price() : '', __( 'Price', 'keylion' ), '', array( 'small' => true ) );
@@ -234,9 +245,7 @@ class KeyLion_Products_Admin {
 		$others = self::other_products( $id );
 		if ( $others ) {
 			echo '<div class="kl-card kl-card--table kl-card--form"><div class="kl-toolbar kl-card__head"><h2 class="kl-card__title">' . esc_html__( 'What this key also unlocks', 'keylion' ) . '</h2></div><div class="kl-card__body kl-form-rows"><p class="kl-muted">' . esc_html__( 'Add-ons or other products covered by this license (used for passes and KeyLion Pro).', 'keylion' ) . '</p>';
-			foreach ( $others as $other_id => $name ) {
-				KeyLion_UI::toggle( 's[covers][' . $other_id . ']', in_array( $other_id, (array) $settings['covers'], true ), $name );
-			}
+			KeyLion_Unlocks::render( $others, $settings['covers'] );
 			echo '</div></div>';
 		}
 
@@ -359,6 +368,7 @@ class KeyLion_Products_Admin {
 				$product->set_attributes( array( $attribute ) );
 			}
 
+			KeyLion_Product_Categories::apply( $product, $p );
 			$product_id = $product->save();
 			$settings   = KeyLion_Products::sanitize_settings( $s );
 			KeyLion_Products::save_settings( $product_id, $settings, 0, 'active' );
