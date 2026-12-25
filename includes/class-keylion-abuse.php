@@ -46,19 +46,24 @@ class KeyLion_Abuse {
 		if ( ! $license || $license['flagged'] ) {
 			return false;
 		}
-		$sites_limit = max( 2, (int) KeyLion_Settings::get( 'abuse_site_threshold', 10 ) );
-		$fail_limit  = max( 3, (int) KeyLion_Settings::get( 'abuse_fail_threshold', 20 ) );
+		// Judged against the sites this license allows. Unlimited (0) has no limit to pass.
+		$limit = (int) $license['activation_limit'];
+		if ( $limit < 1 ) {
+			return false;
+		}
+		$fail_limit = max( 3, (int) KeyLion_Settings::get( 'abuse_fail_threshold', 20 ) );
+		$counted    = KeyLion_Settings::on( 'ignore_staging' ) ? ' AND is_staging = 0' : '';
 
-		$sites = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(DISTINCT site_url) FROM ' . KeyLion_DB::t( 'activations' ) . ' WHERE license_id = %d AND last_check_at >= %s', (int) $license_id, gmdate( 'Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB
-		$fails = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . KeyLion_DB::t( 'logs' ) . " WHERE license_id = %d AND type = 'security' AND message LIKE %s AND created_at >= %s", (int) $license_id, 'API failure%', gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB
+		$sites = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(DISTINCT site_url) FROM ' . KeyLion_DB::t( 'activations' ) . ' WHERE license_id = %d AND last_check_at >= %s' . $counted, (int) $license_id, gmdate( 'Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB
+		$fails = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . KeyLion_DB::t( 'logs' ) . " WHERE license_id = %d AND type = 'security' AND message LIKE %s AND created_at >= %s", (int) $license_id, 'API failure: limit_reached%', gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB
 
 		$reason = '';
-		if ( $sites >= $sites_limit ) {
-			/* translators: %d: number of sites. */
-			$reason = sprintf( __( 'Seen from %d different sites in 7 days', 'keylion' ), $sites );
+		if ( $sites > $limit ) {
+			/* translators: 1: sites seen, 2: sites allowed. */
+			$reason = sprintf( __( 'Seen on %1$d sites, license allows %2$d', 'keylion' ), $sites, $limit );
 		} elseif ( $fails >= $fail_limit ) {
-			/* translators: %d: number of failures. */
-			$reason = sprintf( __( '%d failed attempts in 24 hours', 'keylion' ), $fails );
+			/* translators: %d: number of attempts. */
+			$reason = sprintf( __( '%d attempts over the site limit in 24 hours', 'keylion' ), $fails );
 		}
 		if ( '' === $reason ) {
 			return false;

@@ -64,13 +64,14 @@ class KeyLion_Logger {
 		if ( ! isset( self::$levels[ $level ], self::$levels[ $wanted ] ) || self::$levels[ $level ] > self::$levels[ $wanted ] ) {
 			return;
 		}
+		$context = self::add_product( self::redact( $context ), $license_id );
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			KeyLion_DB::t( 'logs' ),
 			array(
 				'level'       => $level,
 				'type'        => substr( sanitize_key( $type ), 0, 32 ),
 				'message'     => wp_strip_all_tags( (string) $message ),
-				'context'     => wp_json_encode( self::redact( $context ) ),
+				'context'     => wp_json_encode( $context ),
 				'license_id'  => (int) $license_id,
 				'ip'          => self::ip(),
 				'route'       => substr( sanitize_text_field( $route ), 0, 64 ),
@@ -79,6 +80,46 @@ class KeyLion_Logger {
 			),
 			array( '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%d', '%s' )
 		);
+	}
+
+	private static function add_product( $context, $license_id ) {
+		if ( ! $license_id || ! empty( $context['product_id'] ) || ! empty( $context['product'] ) || ! class_exists( 'KeyLion_Licenses', false ) ) {
+			return $context;
+		}
+		$license = KeyLion_Licenses::get( (int) $license_id );
+		if ( $license ) {
+			$context['product_id']   = (int) $license['product_id'];
+			$context['variation_id'] = (int) $license['variation_id'];
+		}
+		return $context;
+	}
+
+	/** Product name for a log row, or an empty string if the row has no product. */
+	private static function product_label( $row ) {
+		static $names = array();
+
+		$context = json_decode( isset( $row['context'] ) ? (string) $row['context'] : '', true );
+		$context = is_array( $context ) ? $context : array();
+		// Older rows have no stored product: look it up through the license.
+		if ( empty( $context['product_id'] ) && empty( $context['product'] ) && empty( $context['variation'] ) && ! empty( $row['license_id'] ) ) {
+			$context = self::add_product( $context, $row['license_id'] );
+		}
+
+		$id = 0;
+		foreach ( array( 'variation_id', 'variation', 'product_id', 'product' ) as $field ) {
+			if ( ! empty( $context[ $field ] ) ) {
+				$id = (int) $context[ $field ];
+				break;
+			}
+		}
+		if ( ! $id ) {
+			return '';
+		}
+		if ( ! isset( $names[ $id ] ) ) {
+			$product      = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
+			$names[ $id ] = $product ? wp_strip_all_tags( $product->get_name() ) : '#' . $id;
+		}
+		return $names[ $id ];
 	}
 
 	public static function recent( $limit = 10 ) {
@@ -152,7 +193,7 @@ class KeyLion_Logger {
 			return;
 		}
 		echo '<div class="kl-table-wrap"><table class="kl-table"><thead><tr>';
-		foreach ( array( __( 'Time (UTC)', 'keylion' ), __( 'Level', 'keylion' ), __( 'Type', 'keylion' ), __( 'Message', 'keylion' ), __( 'IP', 'keylion' ), __( 'Route', 'keylion' ), __( 'ms', 'keylion' ) ) as $heading ) {
+		foreach ( array( __( 'Time (UTC)', 'keylion' ), __( 'Level', 'keylion' ), __( 'Type', 'keylion' ), __( 'Message', 'keylion' ), __( 'Product', 'keylion' ), __( 'IP', 'keylion' ), __( 'Route', 'keylion' ), __( 'ms', 'keylion' ) ) as $heading ) {
 			echo '<th>' . esc_html( $heading ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
@@ -160,6 +201,8 @@ class KeyLion_Logger {
 			echo '<tr><td>' . esc_html( $row['created_at'] ) . '</td>';
 			echo '<td>' . KeyLion_UI::badge( 'warning' === $row['level'] ? 'warn' : $row['level'], $row['level'] ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			echo '<td>' . esc_html( $row['type'] ) . '</td><td class="kl-wrap-cell">' . esc_html( $row['message'] ) . '</td>';
+			$product = self::product_label( $row );
+			echo '<td class="kl-wrap-cell">' . esc_html( '' !== $product ? $product : '—' ) . '</td>';
 			echo '<td>' . esc_html( $row['ip'] ) . '</td><td>' . esc_html( $row['route'] ) . '</td><td>' . esc_html( $row['duration_ms'] ? $row['duration_ms'] : '' ) . '</td></tr>';
 		}
 		echo '</tbody></table></div>';

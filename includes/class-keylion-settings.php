@@ -66,8 +66,7 @@ class KeyLion_Settings {
 			'route_version'          => array( 'section' => 'api', 'type' => 'bool', 'default' => 1, 'label' => __( 'Route: version (update check)', 'keylion' ) ),
 			'route_download'         => array( 'section' => 'api', 'type' => 'bool', 'default' => 1, 'label' => __( 'Route: download', 'keylion' ) ),
 			'abuse_detection'        => array( 'section' => 'api', 'type' => 'bool', 'default' => 1, 'label' => __( 'Flag keys that look shared', 'keylion' ) ),
-			'abuse_site_threshold'   => array( 'section' => 'api', 'type' => 'int', 'default' => 10, 'min' => 2, 'max' => 1000, 'label' => __( 'Flag a key seen from this many different sites in 7 days', 'keylion' ), 'depends' => 'abuse_detection' ),
-			'abuse_fail_threshold'   => array( 'section' => 'api', 'type' => 'int', 'default' => 20, 'min' => 3, 'max' => 1000, 'label' => __( 'Flag a key after this many failed attempts in 24 hours', 'keylion' ), 'depends' => 'abuse_detection' ),
+			'abuse_fail_threshold'   => array( 'section' => 'api', 'type' => 'int', 'default' => 20, 'min' => 3, 'max' => 1000, 'label' => __( 'Flag a key after this many attempts over its site limit in 24 hours', 'keylion' ), 'depends' => 'abuse_detection' ),
 
 			'account_tab'            => array( 'section' => 'account', 'type' => 'bool', 'default' => 1, 'label' => __( 'Show a license keys tab in My Account', 'keylion' ) ),
 			'account_tab_title'      => array( 'section' => 'account', 'type' => 'text', 'default' => __( 'License Keys', 'keylion' ), 'label' => __( 'Tab title', 'keylion' ), 'depends' => 'account_tab' ),

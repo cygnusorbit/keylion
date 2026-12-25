@@ -339,9 +339,14 @@ class KeyLion_Licenses {
 
 	public static function delete( $id ) {
 		global $wpdb;
+		$license = self::get( (int) $id );
 		$wpdb->delete( KeyLion_DB::t( 'activations' ), array( 'license_id' => (int) $id ), array( '%d' ) ); // phpcs:ignore WordPress.DB
 		$wpdb->delete( KeyLion_DB::t( 'licenses' ), array( 'id' => (int) $id ), array( '%d' ) ); // phpcs:ignore WordPress.DB
-		KeyLion_Logger::log( 'info', 'activity', 'License deleted', array( 'license' => (int) $id ) );
+		KeyLion_Logger::log( 'info', 'activity', 'License deleted', array(
+			'license'      => (int) $id,
+			'product_id'   => $license ? (int) $license['product_id'] : 0,
+			'variation_id' => $license ? (int) $license['variation_id'] : 0,
+		) );
 	}
 
 	/** Daily: record expired keys so reports and queries match what customers see. */
