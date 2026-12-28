@@ -5,7 +5,7 @@ Requires at least: 6.2
 Tested up to: 7.1.5
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.15
+Stable tag: 0.1.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,9 +42,12 @@ No. KeyLion makes no outside requests of its own.
 In your database, encrypted. Add a `KEYLION_SECRET` constant to wp-config.php to keep the secret out of the database.
 
 = How do I protect my own plugin? =
-Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is plain, readable code.
+Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is plain, readable code. For a free plugin hosted on your own store, register it with `'free' => true` to skip the license key.
 
 == Changelog ==
+
+= 0.1.16 =
+* New: the client SDK has a free mode. Register a free plugin with 'free' => true and it checks for updates with no license key and no license screen. It needs the KeyLion Free Updates add-on on your store.
 
 = 0.1.15 =
 * Change: a license is flagged only when it goes past the number of sites it allows. Unlimited licenses are never flagged, and other failed requests no longer count.
@@ -124,6 +127,9 @@ Copy `sdk/keylion-sdk.php` into the plugin you sell and register it. The SDK is 
 * First release.
 
 == Upgrade Notice ==
+
+= 0.1.16 =
+Adds a free mode to the client SDK for plugins that need updates without a license key.
 
 = 0.1.15 =
 Licenses are now flagged only when they go past their own site limit.

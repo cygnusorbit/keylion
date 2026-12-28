@@ -52,6 +52,7 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 					'public_key' => '',
 					'menu'       => 'options-general.php',
 					'grace_days' => 7,
+					'free'       => false, // true: a free plugin, no license key; updates come from the Free Updates add-on.
 				)
 			);
 			$this->basename = plugin_basename( $this->cfg['file'] );
@@ -88,8 +89,16 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 			return 'keylion_sdk_' . $name . '_' . md5( $this->basename );
 		}
 
+		/** A free plugin has no license key: it asks the store's keyless free-version route. */
+		public function is_free() {
+			return ! empty( $this->cfg['free'] );
+		}
+
 		/** True while the license is active. Network trouble does not lock customers out inside the grace period. */
 		public function is_valid() {
+			if ( $this->is_free() ) {
+				return true;
+			}
 			$s = $this->state();
 			if ( 'active' !== $s['status'] ) {
 				return false;
@@ -122,6 +131,14 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 				),
 				$params
 			);
+			if ( $this->is_free() ) { // Nothing about the site or a key is sent.
+				$body  = array(
+					'product_id' => (int) $this->cfg['product_id'],
+					'version'    => $this->cfg['version'],
+					'nonce'      => $nonce,
+				);
+				$route = 'free-' . $route;
+			}
 			$result = wp_remote_post(
 				trailingslashit( $this->cfg['store_url'] ) . 'wp-json/keylion/v1/' . $route,
 				array( 'timeout' => 15, 'body' => $body )
@@ -178,7 +195,7 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 		/* ---------------------------------------------------------- license page */
 
 		public function menu() {
-			if ( empty( $this->cfg['menu'] ) ) {
+			if ( $this->is_free() || empty( $this->cfg['menu'] ) ) {
 				return; // The plugin shows the license form inside its own screen.
 			}
 			add_submenu_page(
@@ -343,11 +360,11 @@ if ( ! class_exists( 'KeyLion_SDK_Client' ) ) :
 			}
 			$this->last_error = '';
 			$s                = $this->state();
-			if ( '' === $s['key'] ) {
+			if ( ! $this->is_free() && '' === $s['key'] ) {
 				$this->last_error = __( 'No license key is saved on this site.', 'keylion' );
 				return array();
 			}
-			if ( 'active' !== $s['status'] ) {
+			if ( ! $this->is_free() && 'active' !== $s['status'] ) {
 				/* translators: %s: license status */
 				$this->last_error = sprintf( __( 'The license on this site is not active (status: %s).', 'keylion' ), $s['status'] );
 				return array();

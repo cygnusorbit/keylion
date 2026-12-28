@@ -1,0 +1,19 @@
+/* Add-ons preview page, shown only while KeyLion Pro is not active. */
+.kl-pro-preview { display: grid; grid-template-columns: minmax(0, 1fr); }
+.kl-pro-preview > * { grid-area: 1 / 1; min-width: 0; }
+.kl-pro-preview__blur { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; align-content: start; overflow: hidden; height: 0; min-height: 100%; padding: 8px; filter: blur(5px); opacity: .7; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.kl-pro-preview__ghost { height: 190px; padding: 20px; border-radius: 10px; background: #fff; }
+.kl-pro-preview__ghost i { display: block; height: 14px; margin-bottom: 14px; border-radius: 4px; background: #c4c4cc; }
+.kl-pro-preview__ghost i:nth-child(1) { width: 50%; height: 20px; background: #71717a; }
+.kl-pro-preview__ghost i:nth-child(3) { width: 75%; }
+.kl-pro-preview__ghost b { display: block; width: 90px; height: 30px; margin-top: 26px; border-radius: 6px; background: #3b82f6; }
+.kl-wrap .kl-pro-preview__panel { position: relative; justify-self: center; align-self: start; box-sizing: border-box; width: 100%; max-width: 880px; margin: 24px 0; padding: 28px; border: 2px solid #f26b21; border-radius: 14px; background: rgba(255, 255, 255, .96); box-shadow: 0 20px 50px rgba(0, 0, 0, .18); text-align: center; }
+.kl-wrap .kl-pro-preview__panel h2 { margin: 0 0 6px; font-size: 22px; }
+.kl-wrap .kl-pro-preview__panel > p { margin: 0 0 20px; color: #52525b; font-size: 14px; }
+.kl-pro-preview__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 0 0 22px; padding: 0; list-style: none; text-align: left; }
+.kl-wrap .kl-pro-preview__list li { margin: 0; padding: 14px; border: 1px solid #e4e4e7; border-radius: 10px; background: #fff; }
+.kl-wrap .kl-pro-preview__list h3 { margin: 0 0 6px; font-size: 14px; }
+.kl-wrap .kl-pro-preview__list p { margin: 0; color: #52525b; font-size: 13px; }
+.kl-pro-preview__tag { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 4px; background: #f26b21; color: #fff; font-size: 10px; line-height: 16px; vertical-align: middle; }
+.kl-wrap .kl-pro-preview__cta { display: inline-block; padding: 12px 28px; border-radius: 8px; background: #f26b21; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+.kl-wrap .kl-pro-preview__cta:hover, .kl-wrap .kl-pro-preview__cta:focus { background: #d9560f; color: #fff; }

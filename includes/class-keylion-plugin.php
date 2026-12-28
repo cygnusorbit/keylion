@@ -54,9 +54,12 @@ final class KeyLion_Plugin {
 			'KeyLion_Releases',
 			'KeyLion_Rest',
 			'KeyLion_Abuse',
+			'KeyLion_Flag_Dot',
 			'KeyLion_Account',
 			'KeyLion_Downloads',
 			'KeyLion_Tools',
+			'KeyLion_Promo',
+			'KeyLion_Promo_Addons',
 		);
 		return apply_filters( 'keylion_modules', $modules );
 	}

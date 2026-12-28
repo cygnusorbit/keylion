@@ -1,0 +1,28 @@
+/* KeyLion Pro promotion. Loaded only while Pro is not active. */
+.kl-wrap .kl-promo-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 0 0 20px; padding: 10px 44px; position: relative; background: #fff; border: 1px solid var(--kl-border, #e4e4e7); border-radius: var(--kl-radius-lg, 10px); font-size: 14px; }
+.kl-wrap .kl-promo-btn { display: inline-block; padding: 6px 14px; border-radius: 6px; background: #f26b21; color: #fff; font-weight: 700; text-decoration: none; }
+.kl-wrap .kl-promo-btn:hover, .kl-wrap .kl-promo-btn:focus { background: #d9560f; color: #fff; }
+.kl-wrap .kl-promo-x { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; line-height: 22px; text-align: center; font-size: 20px; color: #71717a; text-decoration: none; }
+.kl-wrap .kl-promo-x--card { top: 8px; right: 8px; transform: none; color: #fff; z-index: 1; }
+.kl-promo-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.kl-promo-layout__main { min-width: 0; }
+.kl-wrap .kl-promo-slider { position: relative; box-sizing: border-box; display: flex; flex-direction: column; min-height: 380px; max-width: 360px; padding: 28px 24px 16px; border-radius: var(--kl-radius-lg, 10px); background: #f26b21; background-image: linear-gradient(160deg, #ff7f2a 0%, #e2530b 100%); color: #fff; text-align: center; }
+.kl-promo-slide { flex: 1; }
+.kl-promo-slide[hidden] { display: none; }
+.kl-promo-slide__tag { display: inline-block; padding: 4px 10px; border-radius: 6px; background: #14213d; font-weight: 700; font-size: 12px; letter-spacing: .06em; }
+.kl-wrap .kl-promo-slide h2 { margin: 16px 0 10px; padding: 0; color: #fff; font-size: 24px; line-height: 1.2; font-weight: 800; text-transform: uppercase; }
+.kl-wrap .kl-promo-slide p { margin: 0 0 16px; font-size: 14px; }
+.kl-promo-slide ul { margin: 0; padding: 0; list-style: none; }
+.kl-promo-slide li { margin: 0 0 6px; padding: 8px 10px; border-radius: 8px; background: #fff; color: #14213d; font-weight: 600; }
+.kl-wrap .kl-promo-slide__cta { display: block; margin: 14px 0 10px; padding: 11px; border-radius: 8px; background: #14213d; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+.kl-wrap .kl-promo-slide__cta:hover, .kl-wrap .kl-promo-slide__cta:focus { color: #ffd166; }
+.kl-promo-nav { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.kl-promo-nav button { border: 0; background: rgba(0, 0, 0, .2); color: #fff; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1; padding: 0; }
+.kl-promo-dots { display: inline-flex; gap: 6px; }
+.kl-promo-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .45); }
+.kl-promo-dots i.is-current { background: #fff; }
+.kl-side-link.kl-promo-side { color: #ff7f2a; font-weight: 700; }
+@media (min-width: 1280px) {
+	.toplevel_page_keylion .kl-wrap:not(.kl-shell) { max-width: 1540px; }
+	.kl-promo-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+}

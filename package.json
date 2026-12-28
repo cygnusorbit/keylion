@@ -1,0 +1,8 @@
+{
+  "name": "keylion",
+  "private": true,
+  "scripts": {
+    "env:start": "npx -y @wordpress/env start",
+    "env:stop": "npx -y @wordpress/env stop"
+  }
+}
